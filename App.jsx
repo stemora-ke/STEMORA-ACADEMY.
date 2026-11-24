@@ -1,0 +1,1326 @@
+
+import { useState } from 'react'
+import './App.css'
+
+const juniorSubjects = [
+  {
+    name: 'Mathematics',
+    icon: '📐',
+    color: '#38BDF8',
+    description: 'Explore numbers, patterns, shapes and mathematical thinking.'
+  },
+  {
+    name: 'Integrated Science',
+    icon: '🔬',
+    color: '#34D399',
+    description: 'Discover the natural world through scientific investigation.'
+  },
+  {
+    name: 'Pre-Technical Studies',
+    icon: '⚙️',
+    color: '#FBBF24',
+    description: 'Explore design, technology and practical problem-solving.'
+  }
+]
+
+const seniorSubjects = [
+  {
+    name: 'Biology',
+    icon: '🧬',
+    color: '#4ADE80',
+    description: 'Explore living organisms, life processes and the natural world.'
+  },
+  {
+    name: 'Chemistry',
+    icon: '⚗️',
+    color: '#FB7185',
+    description: 'Discover matter, chemical reactions and the world around us.'
+  },
+  {
+    name: 'Physics',
+    icon: '🪐',
+    color: '#60A5FA',
+    description: 'Explore energy, motion, forces and the laws of nature.'
+  },
+  {
+    name: 'Mathematics',
+    icon: '📊',
+    color: '#22D3EE',
+    description: 'Develop mathematical reasoning and problem-solving skills.'
+  },
+  {
+    name: 'Computer Studies',
+    icon: '💻',
+    color: '#A78BFA',
+    description: 'Discover computing, digital systems and technology.'
+  },
+  {
+    name: 'Agriculture',
+    icon: '🌱',
+    color: '#A3E635',
+    description: 'Explore farming, food production and sustainability.'
+  }
+]
+
+const communityIdeas = [
+  {
+    icon: '🧠',
+    title: 'Curious Minds',
+    text: 'Ask questions, share discoveries and explore new ideas.',
+    color: '#7C3AED'
+  },
+  {
+    icon: '🤝',
+    title: 'Study Together',
+    text: 'Find learners who enjoy the same subjects and topics.',
+    color: '#0891B2'
+  },
+  {
+    icon: '🚀',
+    title: 'Future Builders',
+    text: 'Share ambitions, projects and the careers you dream about.',
+    color: '#EA580C'
+  }
+]
+
+// STEMORA character profiles.
+// Character artwork and recorded voices can be added separately.
+const academyCharacters = [
+  {
+    id: 'nova',
+    name: 'Nova',
+    role: 'Academy Guide',
+    emoji: '🧑🏽‍🚀',
+    accent: '#B58CFF',
+    description: 'Your friendly guide through the STEMORA universe.',
+    personality: 'Confident, warm and encouraging.',
+    world: 'Technology and discovery'
+  },
+  {
+    id: 'asha',
+    name: 'Asha',
+    role: 'Biology Explorer',
+    emoji: '👩🏽‍🔬',
+    accent: '#65D98A',
+    description: 'A curious Biology explorer who loves understanding life and the natural world.',
+    personality: 'Thoughtful, observant and curious.',
+    world: 'Biology',
+    identity: 'A Muslim girl, represented naturally as part of STEMORA’s diverse learner community.'
+  },
+  {
+    id: 'zuri',
+    name: 'Zuri',
+    role: 'Chemistry Inventor',
+    emoji: '👩🏾‍🔬',
+    accent: '#FF75C8',
+    description: 'An inventive Chemistry explorer who turns questions into experiments and discoveries.',
+    personality: 'Energetic, creative and playful.',
+    world: 'Chemistry',
+    identity: 'An Indian girl from a Hindu background, represented respectfully and naturally.'
+  },
+  {
+    id: 'kito',
+    name: 'Kito',
+    role: 'Physics Adventurer',
+    emoji: '🧑🏿‍🚀',
+    accent: '#68B9FF',
+    description: 'An analytical adventurer fascinated by motion, energy, forces and space.',
+    personality: 'Analytical, adventurous and thoughtful.',
+    world: 'Physics'
+  },
+  {
+    id: 'ivy',
+    name: 'Ivy',
+    role: 'Academy Custodian',
+    emoji: '👩🏽‍💼',
+    accent: '#D6A36A',
+    description: 'The senior guardian and overseer of STEMORA ACADEMY. Ivy helps guide the community and is a point of contact for questions, concerns and complaints.',
+    personality: 'Intelligent, confident, welcoming and authoritative.',
+    world: 'Academy leadership',
+    identity: 'Natural full Afro hairstyle, caramel-brown complexion, glasses and formal professional outfits.'
+  }
+]
+
+// STEMORA introduction scenes
+const introScenes = [
+  {
+    id: 'arrival',
+    kind: 'opening',
+    eyebrow: 'A NEW UNIVERSE IS CALLING',
+    title: 'Somewhere, curiosity becomes an adventure.',
+    speaker: 'THE STEMORA UNIVERSE',
+    role: 'The journey begins',
+    emoji: '✦',
+    dialogue: 'Beyond the familiar classroom, a universe of questions, discoveries and possibilities is waiting for you.',
+    voice: 'Cinematic narrator · warm and inspiring',
+    accent: '#A78BFA'
+  },
+  {
+    id: 'nova',
+    kind: 'character',
+    eyebrow: 'MEET YOUR ACADEMY GUIDE',
+    title: 'Welcome, explorer. I’m Nova.',
+    speaker: 'NOVA',
+    role: 'Academy Guide',
+    emoji: '🧑🏽‍🚀',
+    dialogue: 'I’ll help you find your way around STEMORA. There are new worlds to explore, ideas to discover and big possibilities ahead. Ready?',
+    voice: 'Confident, warm and encouraging',
+    accent: '#B58CFF'
+  },
+  {
+    id: 'asha',
+    kind: 'character',
+    eyebrow: 'THE BIOLOGY WORLD',
+    title: 'The living world is full of mysteries.',
+    speaker: 'ASHA',
+    role: 'Biology Explorer',
+    emoji: '👩🏽‍🔬',
+    dialogue: 'I’m Asha. I love asking how living things work. Come with me and let’s explore the tiny details and big wonders of life.',
+    voice: 'Curious, thoughtful and observant',
+    accent: '#65D98A'
+  },
+  {
+    id: 'zuri',
+    kind: 'character',
+    eyebrow: 'THE CHEMISTRY WORLD',
+    title: 'Every discovery starts with a little curiosity.',
+    speaker: 'ZURI',
+    role: 'Chemistry Inventor',
+    emoji: '👩🏾‍🔬',
+    dialogue: 'I’m Zuri! I turn questions into experiments and ideas into discoveries. Let’s explore what matter is made of.',
+    voice: 'Energetic, inventive and playful',
+    accent: '#FF75C8'
+  },
+  {
+    id: 'kito',
+    kind: 'character',
+    eyebrow: 'THE PHYSICS WORLD',
+    title: 'There is a universe waiting to be understood.',
+    speaker: 'KITO',
+    role: 'Physics Adventurer',
+    emoji: '🧑🏿‍🚀',
+    dialogue: 'I’m Kito. Motion, energy, forces and space all have stories to tell. Let’s investigate how the universe works.',
+    voice: 'Calm, analytical and adventurous',
+    accent: '#68B9FF'
+  },
+  {
+    id: 'ivy',
+    kind: 'character',
+    eyebrow: 'MEET YOUR ACADEMY CUSTODIAN',
+    title: 'Every great learning world needs a guardian.',
+    speaker: 'IVY',
+    role: 'STEMORA Academy Custodian',
+    emoji: '👩🏽‍💼',
+    dialogue: 'I’m Ivy, the Custodian of STEMORA ACADEMY. I help look after this learning community, guide learners and listen when someone needs help. You belong here.',
+    voice: 'Intelligent, welcoming, confident and authoritative',
+    accent: '#D6A36A'
+  },
+  {
+    id: 'team',
+    kind: 'final',
+    eyebrow: 'YOUR STORY STARTS HERE',
+    title: 'Your universe. Your questions. Your journey.',
+    speaker: 'THE STEMORA TEAM',
+    role: 'Different minds. One learning universe.',
+    emoji: '🌌',
+    dialogue: 'Explore the curriculum, discover learning experiences, create ideas and find your own path. Welcome to STEMORA ACADEMY.',
+    voice: 'The team · curious minds, different perspectives',
+    accent: '#A78BFA'
+  }
+]
+
+const tertiaryFeatures = [
+  {
+    icon: '🧠',
+    title: 'Solution Sessions',
+    text: 'Share problems, compare approaches and explore worked solutions.',
+    color: '#A78BFA'
+  },
+  {
+    icon: '🏆',
+    title: 'Academic Rankings',
+    text: 'Explore achievement boards, academic reports and rankings.',
+    color: '#FBBF24'
+  },
+  {
+    icon: '💬',
+    title: 'Public Forums',
+    text: 'Discuss academic ideas, ask questions and exchange knowledge.',
+    color: '#38BDF8'
+  },
+  {
+    icon: '📚',
+    title: 'Academic Library',
+    text: 'Discover references, open educational resources and legitimate learning materials.',
+    color: '#34D399'
+  },
+  {
+    icon: '🤝',
+    title: 'Study & Meeting Spaces',
+    text: 'Connect with other learners for academic discussions and collaboration.',
+    color: '#FB7185'
+  },
+  {
+    icon: '🌐',
+    title: 'Academic Community',
+    text: 'Connect across institutions, programmes and areas of study.',
+    color: '#F97316'
+  }
+]
+
+function App() {
+  const [screen, setScreen] = useState('intro')
+  const [division, setDivision] = useState('')
+  const [grade, setGrade] = useState('')
+  const [subject, setSubject] = useState(null)
+  const [selectedIdea, setSelectedIdea] = useState('')
+  const [notice, setNotice] = useState('')
+  const [introIndex, setIntroIndex] = useState(0)
+
+  const grades = division === 'Junior School'
+    ? ['Grade 7', 'Grade 8', 'Grade 9']
+    : ['Grade 10', 'Grade 11', 'Grade 12']
+
+  const subjects = division === 'Junior School'
+    ? juniorSubjects
+    : seniorSubjects
+
+  function navigate(nextScreen) {
+    setScreen(nextScreen)
+    setNotice('')
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
+  function selectDivision(name) {
+    setDivision(name)
+    setGrade('')
+    setSubject(null)
+    navigate('grades')
+  }
+
+  function selectGrade(name) {
+    setGrade(name)
+    setSubject(null)
+    navigate('subjects')
+  }
+
+  function selectSubject(item) {
+    setSubject(item)
+    navigate('subject')
+  }
+
+  function showNotice(message) {
+    setNotice(message)
+  }
+
+  function IntroScreen() {
+    const scene = introScenes[introIndex]
+    const isFirst = introIndex === 0
+    const isLast = introIndex === introScenes.length - 1
+
+    function goNext() {
+      setIntroIndex(current => Math.min(current + 1, introScenes.length - 1))
+    }
+
+    function goBack() {
+      setIntroIndex(current => Math.max(current - 1, 0))
+    }
+
+    return (
+      <div className="gateway-intro">
+        <div className="intro-nebula intro-nebula-one"></div>
+        <div className="intro-nebula intro-nebula-two"></div>
+
+        <div className="intro-topbar">
+          <button
+            className="intro-brand"
+            onClick={() => navigate('welcome')}
+            aria-label="Skip to STEMORA homepage"
+          >
+            <span>✦</span>
+            <strong>STEMORA</strong>
+            <small>ACADEMY</small>
+          </button>
+
+          <button className="intro-skip" onClick={() => navigate('welcome')}>
+            Skip introduction ↗
+          </button>
+        </div>
+
+        <main
+          className="intro-main"
+          key={scene.id}
+          style={{ '--intro-accent': scene.accent }}
+        >
+          <section className="intro-copy">
+            <span className="intro-eyebrow">
+              <i></i>{scene.eyebrow}
+            </span>
+
+            <div className="intro-speaker">
+              <span className={`intro-speaker-avatar intro-avatar-${scene.id}`}>
+                {scene.emoji}
+              </span>
+              <span>
+                <strong>{scene.speaker}</strong>
+                <small>{scene.role}</small>
+              </span>
+            </div>
+
+            <h1>{scene.title}</h1>
+            <p className="intro-dialogue">“{scene.dialogue}”</p>
+
+            <div className="intro-voice-note">
+              <span>✧</span> VOICE PROFILE · {scene.voice}
+            </div>
+          </section>
+
+          <section
+            className={`intro-visual intro-visual-${scene.kind}`}
+            aria-label={`${scene.speaker} character scene`}
+          >
+            <div className="intro-portal intro-portal-back"></div>
+            <div className="intro-portal intro-portal-front"></div>
+            <div className="intro-orbit intro-orbit-one"></div>
+            <div className="intro-orbit intro-orbit-two"></div>
+
+            {scene.kind === 'final' ? (
+              <div className="intro-team">
+                {introScenes
+                  .filter(item => item.kind === 'character')
+                  .map((member, index) => (
+                    <div
+                      className={`intro-team-member intro-team-member-${index + 1}`}
+                      key={member.id}
+                      title={member.role}
+                    >
+                      <span>{member.emoji}</span>
+                      <small>{member.speaker}</small>
+                    </div>
+                  ))}
+              </div>
+            ) : (
+              <div className={`intro-hero-character intro-hero-${scene.id}`}>
+                <span className="intro-character-aura"></span>
+                <span className="intro-character-emoji">{scene.emoji}</span>
+                <span className="intro-character-platform"></span>
+              </div>
+            )}
+
+            <span className="intro-floating-symbol intro-symbol-one">✦</span>
+            <span className="intro-floating-symbol intro-symbol-two">✧</span>
+            <span className="intro-floating-symbol intro-symbol-three">·</span>
+          </section>
+        </main>
+
+        <footer className="intro-footer">
+          <div className="intro-progress">
+            <span>YOUR INTRODUCTION</span>
+
+            <strong>
+              {String(introIndex + 1).padStart(2, '0')}
+              {' '}
+              <i>/</i>
+              {' '}
+              {String(introScenes.length).padStart(2, '0')}
+            </strong>
+
+            <div className="intro-progress-track">
+              <span
+                style={{
+                  width: `${((introIndex + 1) / introScenes.length) * 100}%`
+                }}
+              ></span>
+            </div>
+
+            <div className="intro-dots" aria-label="Introduction scenes">
+              {introScenes.map((item, index) => (
+                <button
+                  key={item.id}
+                  className={index === introIndex ? 'active' : ''}
+                  onClick={() => setIntroIndex(index)}
+                  aria-label={`Go to scene ${index + 1}: ${item.eyebrow}`}
+                />
+              ))}
+            </div>
+          </div>
+
+          <div className="intro-controls">
+            {!isFirst && (
+              <button className="intro-back-button" onClick={goBack}>
+                ← Back
+              </button>
+            )}
+
+            {!isLast ? (
+              <button className="primary-button intro-next-button" onClick={goNext}>
+                {isFirst ? 'Meet the explorers' : 'Continue'} →
+              </button>
+            ) : (
+              <>
+                <button
+                  className="primary-button intro-next-button"
+                  onClick={() => navigate('welcome')}
+                >
+                  Explore STEMORA ✦
+                </button>
+
+                <button
+                  className="secondary-button intro-account-button"
+                  onClick={() => navigate('signup')}
+                >
+                  Create account
+                </button>
+
+                <button
+                  className="secondary-button intro-account-button"
+                  onClick={() => navigate('signin')}
+                >
+                  Sign in
+                </button>
+              </>
+            )}
+          </div>
+        </footer>
+      </div>
+    )
+  }
+
+  function Header() {
+    return (
+      <header className="world-header">
+        <button className="world-brand" onClick={() => navigate('welcome')}>
+          <span className="brand-star">✦</span>
+          <span className="brand-gradient">STEMORA</span>
+          <span className="brand-academy">ACADEMY</span>
+        </button>
+
+        <nav className="world-nav">
+          <button onClick={() => navigate('discover')}>Discover</button>
+          <button onClick={() => navigate('curriculum')}>Explore</button>
+          <button onClick={() => navigate('create')}>Create</button>
+          <button onClick={() => navigate('community')}>Community</button>
+          <button onClick={() => navigate('tertiary')}>University</button>
+        </nav>
+
+        <button className="header-enter" onClick={() => navigate('gateway')}>
+          Enter STEMORA →
+        </button>
+      </header>
+    )
+  }
+
+  function PageShell({ children }) {
+    return (
+      <div className="cosmic-world">
+        <Header />
+
+        <main className="world-content">
+          {children}
+        </main>
+
+        <footer className="world-footer">
+          <span>✦ STEMORA ACADEMY</span>
+          <span>LEARN. CREATE. SHARE. EXCEL.</span>
+          <span>MADE FOR CURIOUS MINDS</span>
+        </footer>
+      </div>
+    )
+  }
+
+  function BackButton({ destination, children = '← Go back' }) {
+    return (
+      <button className="world-back" onClick={() => navigate(destination)}>
+        {children}
+      </button>
+    )
+  }
+
+  function WelcomeScreen() {
+    return (
+      <div className="stemora-welcome vibrant-home">
+        <nav className="welcome-nav">
+          <button
+            className="brand home-brand"
+            onClick={() => navigate('welcome')}
+          >
+            <span className="brand-symbol">✦</span>
+            <span className="brand-gradient">STEMORA</span>
+            <strong className="brand-academy">ACADEMY</strong>
+          </button>
+
+          <div className="welcome-nav-links">
+            <button onClick={() => navigate('discover')}>Discover</button>
+            <button onClick={() => navigate('curriculum')}>Explore</button>
+            <button onClick={() => navigate('community')}>Community</button>
+            <button onClick={() => navigate('create')}>Create</button>
+            <button onClick={() => navigate('tertiary')}>University</button>
+          </div>
+
+          <button
+            className="primary-button nav-join"
+            onClick={() => navigate('gateway')}
+          >
+            Join the adventure →
+          </button>
+        </nav>
+
+        <main>
+          <section className="hero vibrant-hero">
+            <div className="hero-content">
+              <div className="eyebrow">
+                <span className="eyebrow-sparkle">✦</span>
+                {' '}A NEW WORLD OF LEARNING
+              </div>
+
+              <h1 className="vibrant-title">
+                Think bigger.
+                <br />
+                <span>Explore further.</span>
+                <br />
+                Become <span className="future-word">anything.</span>
+              </h1>
+
+              <p className="hero-description">
+                Welcome to a colourful universe where curiosity becomes
+                discovery, ideas become creations and every learner has
+                a world of possibilities to explore.
+              </p>
+
+              <div className="hero-actions">
+                <button
+                  className="primary-button"
+                  onClick={() => navigate('gateway')}
+                >
+                  Enter STEMORA ✦
+                </button>
+
+                <button
+                  className="secondary-button"
+                  onClick={() => navigate('discover')}
+                >
+                  Discover our world →
+                </button>
+              </div>
+
+              <div className="hero-footer">
+                <span>DISCOVER</span>
+                <span>LEARN</span>
+                <span>CREATE</span>
+                <span>EXCEL</span>
+              </div>
+            </div>
+
+            <div className="hero-art colorful-art">
+              <div className="art-glow"></div>
+              <div className="art-orbit orbit-one"></div>
+              <div className="art-orbit orbit-two"></div>
+              <div className="art-planet">🌍</div>
+              <div className="art-character character-one">🧑‍🚀</div>
+              <div className="art-character character-two">🦊</div>
+              <div className="art-character character-three">🤖</div>
+              <div className="art-float float-one">🧪</div>
+              <div className="art-float float-two">📚</div>
+              <div className="art-float float-three">💡</div>
+              <div className="art-float float-four">🪐</div>
+              <div className="floating-note note-one">✧ DISCOVER</div>
+              <div className="floating-note note-two">✧ IMAGINE</div>
+              <div className="floating-note note-three">✧ CREATE</div>
+            </div>
+          </section>
+
+          <section className="home-community">
+            <div className="section-heading">
+              <span className="eyebrow">MORE THAN A CLASSROOM</span>
+              <h2>A universe of <span>curious minds.</span></h2>
+              <p>A place to learn, connect, share ideas and grow together.</p>
+            </div>
+
+            <div className="community-preview">
+              <div className="community-orbit">
+                <span className="community-avatar avatar-a">👩🏽‍🔬</span>
+                <span className="community-avatar avatar-b">🧑🏾‍💻</span>
+                <span className="community-avatar avatar-c">👨🏻‍🚀</span>
+                <span className="community-avatar avatar-d">👩🏼‍🎨</span>
+                <span className="community-avatar avatar-e">🧑🏽‍🎓</span>
+                <div className="community-center">🌟</div>
+              </div>
+
+              <div className="community-copy">
+                <h3>Big ideas grow better together.</h3>
+                <p>
+                  Meet fellow learners, discover shared interests,
+                  celebrate creativity and find inspiration in a
+                  community built around learning.
+                </p>
+
+                <button
+                  className="primary-button"
+                  onClick={() => navigate('community')}
+                >
+                  Visit the community →
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <section className="home-worlds">
+            <div className="section-heading">
+              <span className="eyebrow">CHOOSE YOUR ADVENTURE</span>
+              <h2>There is a world for <span>every question.</span></h2>
+            </div>
+
+            <div className="home-world-grid">
+              {[
+                {
+                  icon: '🧬',
+                  name: 'Biology',
+                  color: '#166534',
+                  text: 'The living world'
+                },
+                {
+                  icon: '⚗️',
+                  name: 'Chemistry',
+                  color: '#BE185D',
+                  text: 'Matter and reactions'
+                },
+                {
+                  icon: '🪐',
+                  name: 'Physics',
+                  color: '#1D4ED8',
+                  text: 'The universe in motion'
+                },
+                {
+                  icon: '📐',
+                  name: 'Mathematics',
+                  color: '#0E7490',
+                  text: 'Patterns and possibilities'
+                }
+              ].map(item => (
+                <button
+                  className="home-world-card"
+                  key={item.name}
+                  style={{ '--world-accent': item.color }}
+                  onClick={() => navigate('curriculum')}
+                >
+                  <span className="world-card-icon">{item.icon}</span>
+                  <strong>{item.name}</strong>
+                  <small>{item.text}</small>
+                  <span className="world-card-arrow">Explore →</span>
+                </button>
+              ))}
+            </div>
+          </section>
+
+          <section className="home-final">
+            <span className="eyebrow">YOUR STORY STARTS HERE</span>
+            <h2>Ready to explore the extraordinary?</h2>
+            <button
+              className="primary-button"
+              onClick={() => navigate('gateway')}
+            >
+              Let's begin ✦
+            </button>
+          </section>
+        </main>
+
+        <footer className="welcome-bottom">
+          <span>STEMORA ACADEMY</span>
+          <span>LEARN. CREATE. SHARE. EXCEL.</span>
+          <span>KENYA CBE LEARNING</span>
+        </footer>
+      </div>
+    )
+  }
+
+  function DiscoverScreen() {
+    const experiences = [
+      {
+        icon: '🧭',
+        title: 'Curriculum Navigator',
+        text: 'Explore learning from Grade 7 to Grade 12.',
+        action: 'curriculum',
+        color: '#2563EB'
+      },
+      {
+        icon: '📚',
+        title: 'Learning Library',
+        text: 'A growing world of notes, resources and explanations.',
+        action: 'library',
+        color: '#7C3AED'
+      },
+      {
+        icon: '🪐',
+        title: 'Solo Study',
+        text: 'Imagine your own personal study universe.',
+        action: 'solo',
+        color: '#0891B2'
+      },
+      {
+        icon: '🤝',
+        title: 'Study Together',
+        text: 'Explore the idea of learning alongside others.',
+        action: 'community',
+        color: '#059669'
+      },
+      {
+        icon: '🎨',
+        title: 'Creator Studio',
+        text: 'Turn your curiosity into creative ideas.',
+        action: 'create',
+        color: '#DB2777'
+      },
+      {
+        icon: '🚀',
+        title: 'Career Explorer',
+        text: 'Connect what you learn with future possibilities.',
+        action: 'careers',
+        color: '#EA580C'
+      },
+      {
+        icon: '🎓',
+        title: 'University & Tertiary',
+        text: 'Explore academic collaboration and the tertiary community.',
+        action: 'tertiary',
+        color: '#A78BFA'
+      }
+    ]
+
+    return (
+      <PageShell>
+        <div className="page-intro">
+          <span className="eyebrow">THE STEMORA UNIVERSE</span>
+          <h1>There is so much <span>to discover.</span></h1>
+          <p>Explore the experiences that make learning an adventure.</p>
+        </div>
+
+        <div className="experience-grid">
+          {experiences.map(item => (
+            <button
+              className="experience-card"
+              key={item.title}
+              style={{ '--card-accent': item.color }}
+              onClick={() => {
+                if (
+                  ['curriculum', 'community', 'create', 'tertiary'].includes(item.action)
+                ) {
+                  navigate(item.action)
+                } else {
+                  showNotice(
+                    `${item.title} is part of the STEMORA roadmap. We will build this experience in a future phase.`
+                  )
+                }
+              }}
+            >
+              <span className="experience-icon">{item.icon}</span>
+              <h2>{item.title}</h2>
+              <p>{item.text}</p>
+              <strong>Discover more →</strong>
+            </button>
+          ))}
+        </div>
+
+        {notice && <div className="notice-panel">{notice}</div>}
+
+        <section className="character-section">
+          <div className="section-heading">
+            <span className="eyebrow">MEET THE STEMORA TEAM</span>
+            <h2>Different minds. <span>One universe.</span></h2>
+            <p>Meet the people who help bring the STEMORA learning world to life.</p>
+          </div>
+
+          <div className="character-profile-grid">
+            {academyCharacters.map(character => (
+              <article
+                className={`character-profile ${character.id}-character ${character.id === 'ivy' ? 'ivy-custodian' : ''}`}
+                key={character.id}
+                style={{ '--character-accent': character.accent }}
+              >
+                <div className="character-portrait">
+                  <span>{character.emoji}</span>
+                </div>
+
+                <div className="character-profile-info">
+                  <span className="character-profile-role">{character.role}</span>
+                  <h3>{character.name}</h3>
+                  <p>{character.description}</p>
+                  <small>{character.world}</small>
+                  {character.identity && (
+                    <p className="character-identity">{character.identity}</p>
+                  )}
+                  <p className="character-personality">
+                    {character.personality}
+                  </p>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <p className="character-art-note">
+            Character illustrations shown here are temporary visual placeholders.
+            Original character artwork will be integrated in a later design stage.
+          </p>
+        </section>
+
+        <BackButton destination="welcome">
+          ← Back to homepage
+        </BackButton>
+      </PageShell>
+    )
+  }
+
+  function CurriculumScreen() {
+    return (
+      <PageShell>
+        <div className="page-intro">
+          <span className="eyebrow">CURRICULUM NAVIGATOR</span>
+          <h1>Choose your <span>learning world.</span></h1>
+          <p>Explore the Kenyan Competency-Based Education curriculum.</p>
+        </div>
+
+        <div className="division-grid">
+          <button
+            className="division-card junior-world"
+            onClick={() => selectDivision('Junior School')}
+          >
+            <span className="division-illustration">🌈🌱</span>
+            <span className="division-label">THE ADVENTURE BEGINS</span>
+            <h2>Junior School</h2>
+            <p>Grades 7–9</p>
+            <span className="division-link">Explore Junior School →</span>
+          </button>
+
+          <button
+            className="division-card senior-world"
+            onClick={() => selectDivision('Senior School')}
+          >
+            <span className="division-illustration">🚀🪐</span>
+            <span className="division-label">EXPLORE YOUR POTENTIAL</span>
+            <h2>Senior School</h2>
+            <p>Grades 10–12</p>
+            <span className="division-link">Explore Senior School →</span>
+          </button>
+
+          <button
+            className="division-card tertiary-world"
+            onClick={() => navigate('tertiary')}
+          >
+            <span className="division-illustration">🎓📚</span>
+            <span className="division-label">BEYOND SECONDARY SCHOOL</span>
+            <h2>University & Tertiary</h2>
+            <p>University · Colleges · Tertiary learners</p>
+            <span className="division-link">Enter the academic hub →</span>
+          </button>
+        </div>
+
+        <BackButton destination="welcome">
+          ← Back to homepage
+        </BackButton>
+      </PageShell>
+    )
+  }
+
+  function TertiaryScreen() {
+    return (
+      <PageShell>
+        <div className="page-intro">
+          <span className="eyebrow">STEMORA · BEYOND SECONDARY SCHOOL</span>
+          <h1>Welcome to the <span>academic world.</span></h1>
+          <p>
+            A shared space for university and tertiary learners to
+            exchange knowledge, explore solutions and connect.
+          </p>
+        </div>
+
+        <section className="tertiary-welcome">
+          <span className="tertiary-welcome-icon">🎓</span>
+          <div>
+            <span className="eyebrow">UNIVERSITY & TERTIARY HUB</span>
+            <h2>Knowledge grows when it is shared.</h2>
+            <p>
+              STEMORA extends beyond school, bringing tertiary learners
+              together through academic discussion, collaboration,
+              solution checking and resource discovery.
+            </p>
+          </div>
+        </section>
+
+        <div className="tertiary-grid">
+          {tertiaryFeatures.map(item => (
+            <article
+              className="tertiary-card"
+              key={item.title}
+              style={{ '--card-accent': item.color }}
+            >
+              <span className="experience-icon">{item.icon}</span>
+              <h2>{item.title}</h2>
+              <p>{item.text}</p>
+              <span className="tertiary-status">PLANNED EXPERIENCE</span>
+            </article>
+          ))}
+        </div>
+
+        <div className="tertiary-note">
+          <strong>A growing academic community.</strong>
+          <p>
+            These are planned experiences, not currently live services.
+            STEMORA is not claiming to provide complete university
+            courses or copyrighted textbooks. Library resources will
+            respect copyright and licensing.
+          </p>
+        </div>
+
+        <BackButton destination="curriculum">
+          ← Back to education categories
+        </BackButton>
+      </PageShell>
+    )
+  }
+
+  function GradesScreen() {
+    return (
+      <PageShell>
+        <BackButton destination="curriculum" />
+
+        <div className="page-intro">
+          <span className="eyebrow">{division.toUpperCase()}</span>
+          <h1>Which grade are <span>you exploring?</span></h1>
+          <p>Choose a grade to discover its planned subject areas.</p>
+        </div>
+
+        <div className="grade-grid">
+          {grades.map((item, index) => (
+            <button
+              className={`grade-card grade-${index + 1}`}
+              key={item}
+              onClick={() => selectGrade(item)}
+            >
+              <span className="grade-number">0{index + 1}</span>
+              <span className="grade-emoji">
+                {['🌱', '🧭', '🚀'][index]}
+              </span>
+              <h2>{item}</h2>
+              <span>Explore subjects →</span>
+            </button>
+          ))}
+        </div>
+      </PageShell>
+    )
+  }
+
+  function SubjectsScreen() {
+    return (
+      <PageShell>
+        <BackButton destination="grades" />
+
+        <div className="page-intro">
+          <span className="eyebrow">
+            {division.toUpperCase()} · {grade.toUpperCase()}
+          </span>
+          <h1>Pick a subject. <span>Enter its world.</span></h1>
+          <p>
+            Every subject opens a different universe of questions
+            and discoveries.
+          </p>
+        </div>
+
+        <div className="subject-world-grid">
+          {subjects.map(item => (
+            <button
+              className="subject-world-card"
+              key={item.name}
+              style={{ '--subject-color': item.color }}
+              onClick={() => selectSubject(item)}
+            >
+              <span className="subject-world-icon">{item.icon}</span>
+              <h2>{item.name}</h2>
+              <p>{item.description}</p>
+              <strong>Enter subject world →</strong>
+            </button>
+          ))}
+        </div>
+      </PageShell>
+    )
+  }
+
+  function SubjectScreen() {
+    if (!subject) return <CurriculumScreen />
+
+    return (
+      <PageShell>
+        <BackButton destination="subjects" />
+
+        <section
+          className="subject-hero-panel"
+          style={{ '--subject-color': subject.color }}
+        >
+          <div className="subject-big-icon">{subject.icon}</div>
+
+          <span className="eyebrow">
+            {division.toUpperCase()} · {grade.toUpperCase()}
+          </span>
+
+          <h1>{subject.name}</h1>
+          <p>{subject.description}</p>
+
+          <div className="subject-feature-row">
+            <div>
+              📖 <strong>Strands</strong>
+              <small>Learning areas</small>
+            </div>
+            <div>
+              💡 <strong>Discoveries</strong>
+              <small>Ideas and concepts</small>
+            </div>
+            <div>
+              🎯 <strong>Outcomes</strong>
+              <small>Skills to develop</small>
+            </div>
+          </div>
+
+          <div className="coming-soon-panel">
+            <h2>Your learning adventure starts here.</h2>
+            <p>
+              Subject strands, sub-strands, learning outcomes and resources
+              will be added after verification against the official curriculum.
+            </p>
+            <span>CURRICULUM CONTENT IS UNDER DEVELOPMENT</span>
+          </div>
+
+          <button
+            className="primary-button"
+            onClick={() => navigate('subjects')}
+          >
+            Explore other subjects →
+          </button>
+        </section>
+      </PageShell>
+    )
+  }
+
+  function CreateScreen() {
+    const ideas = [
+      {
+        icon: '🎨',
+        title: 'Visualise an idea',
+        text: 'Turn a concept into a colourful visual.'
+      },
+      {
+        icon: '🧪',
+        title: 'Design an experiment',
+        text: 'Explore a question through scientific thinking.'
+      },
+      {
+        icon: '💡',
+        title: 'Invent something',
+        text: 'Imagine a solution to a real-world problem.'
+      },
+      {
+        icon: '✍️',
+        title: 'Write a discovery',
+        text: 'Explain an idea in your own words.'
+      }
+    ]
+
+    return (
+      <PageShell>
+        <div className="page-intro">
+          <span className="eyebrow">CREATOR STUDIO</span>
+          <h1>Imagine it. <span>Make it.</span></h1>
+          <p>
+            Creativity belongs in learning. Choose an idea to start exploring.
+          </p>
+        </div>
+
+        <div className="create-grid">
+          {ideas.map(item => (
+            <button
+              className={`create-card ${
+                selectedIdea === item.title ? 'selected-create-card' : ''
+              }`}
+              key={item.title}
+              onClick={() => {
+                setSelectedIdea(item.title)
+                showNotice(
+                  `You selected "${item.title}". The full Creator Studio workspace is planned for a future phase.`
+                )
+              }}
+            >
+              <span>{item.icon}</span>
+              <h2>{item.title}</h2>
+              <p>{item.text}</p>
+              <strong>
+                {selectedIdea === item.title
+                  ? 'Selected ✓'
+                  : 'Choose this idea →'}
+              </strong>
+            </button>
+          ))}
+        </div>
+
+        {notice && <div className="notice-panel">{notice}</div>}
+
+        <BackButton destination="welcome">
+          ← Back to homepage
+        </BackButton>
+      </PageShell>
+    )
+  }
+
+  function CommunityScreen() {
+    return (
+      <PageShell>
+        <div className="page-intro">
+          <span className="eyebrow">THE STEMORA COMMUNITY</span>
+          <h1>Curiosity brings us <span>together.</span></h1>
+          <p>
+            A welcoming space where learners can share interests,
+            exchange ideas and grow together.
+          </p>
+        </div>
+
+        <section className="community-welcome-panel">
+          <div className="community-welcome-art">🌍✨</div>
+          <div>
+            <span className="eyebrow">A PLACE FOR EVERY CURIOUS MIND</span>
+            <h2>Your ideas belong here.</h2>
+            <p>
+              Discover shared interests, celebrate creativity and
+              find inspiration from other learners.
+            </p>
+          </div>
+        </section>
+
+        <div className="community-card-grid">
+          {communityIdeas.map(item => (
+            <article
+              className="community-topic-card"
+              key={item.title}
+              style={{ '--topic-color': item.color }}
+            >
+              <span>{item.icon}</span>
+              <h2>{item.title}</h2>
+              <p>{item.text}</p>
+            </article>
+          ))}
+        </div>
+
+        <div className="community-note">
+          <span>🌟</span>
+          <div>
+            <strong>The community experience is being designed.</strong>
+            <p>
+              These are preview sections, not live member accounts or
+              conversations. Real community features will include
+              privacy, moderation and learner-safety controls.
+            </p>
+          </div>
+        </div>
+
+        <BackButton destination="welcome">
+          ← Back to homepage
+        </BackButton>
+      </PageShell>
+    )
+  }
+
+  function GatewayScreen() {
+    return (
+      <PageShell>
+        <div className="gateway-panel">
+          <div className="gateway-mascot">🧑‍🚀</div>
+          <span className="eyebrow">YOUR NEXT ADVENTURE</span>
+          <h1>Welcome to <span>STEMORA.</span></h1>
+          <p>
+            Explore the learning universe as a visitor,
+            or view the account options.
+          </p>
+
+          <button
+            className="primary-button full-button"
+            onClick={() => navigate('curriculum')}
+          >
+            Explore as a visitor →
+          </button>
+
+          <button
+            className="secondary-button full-button"
+            onClick={() => navigate('signup')}
+          >
+            Create an account
+          </button>
+
+          <button
+            className="secondary-button full-button"
+            onClick={() => navigate('signin')}
+          >
+            Sign in
+          </button>
+
+          <BackButton destination="welcome">
+            ← Back to homepage
+          </BackButton>
+        </div>
+      </PageShell>
+    )
+  }
+
+  function AccountScreen() {
+    const signup = screen === 'signup'
+
+    return (
+      <PageShell>
+        <div className="gateway-panel">
+          <div className="gateway-mascot">
+            {signup ? '🌟' : '👋'}
+          </div>
+
+          <span className="eyebrow">STEMORA LEARNER ACCOUNTS</span>
+
+          <h1>
+            {signup ? 'Your journey begins.' : 'Welcome back.'}
+          </h1>
+
+          <p>
+            {signup
+              ? 'Create a learner profile and make your learning journey your own.'
+              : 'Continue your learning journey.'}
+          </p>
+
+          <div className="notice-panel">
+            <strong>Account system under development.</strong>
+            <p>
+              Secure registration, sign-in and learner profiles are not
+              connected yet. This preview does not create or save accounts.
+            </p>
+          </div>
+
+          <BackButton destination="gateway">
+            ← Back to options
+          </BackButton>
+        </div>
+      </PageShell>
+    )
+  }
+
+  // Application screen routing
+  if (screen === 'intro') return <IntroScreen />
+  if (screen === 'welcome') return <WelcomeScreen />
+  if (screen === 'discover') return <DiscoverScreen />
+  if (screen === 'curriculum') return <CurriculumScreen />
+  if (screen === 'tertiary') return <TertiaryScreen />
+  if (screen === 'grades') return <GradesScreen />
+  if (screen === 'subjects') return <SubjectsScreen />
+  if (screen === 'subject') return <SubjectScreen />
+  if (screen === 'create') return <CreateScreen />
+  if (screen === 'community') return <CommunityScreen />
+  if (screen === 'gateway') return <GatewayScreen />
+
+  if (screen === 'signup' || screen === 'signin') {
+    return <AccountScreen />
+  }
+
+  return <WelcomeScreen />
+}
+
+export default App
