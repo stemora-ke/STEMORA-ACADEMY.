@@ -1,12 +1,146 @@
-
 // STEMORA ACADEMY
-// Junior School Curriculum Data
-// Curriculum content will be added after verification
-// against official KICD curriculum design documents.
+// Official curriculum structure
+// Sources: Kenya Institute of Curriculum Development (KICD)
 
 export const curriculumData = {
   junior: {
-    "Grade 7": {},
+    "Grade 7": {
+      "Mathematics": {
+        officialSource:
+          "https://kicd.ac.ke/wp-content/uploads/2024/06/Mathematics-Grade-7-Design-Formated-April-2024.pdf",
+
+        strands: [
+          {
+            name: "1.0 Numbers",
+            subStrands: [
+              { name: "1.1 Whole Numbers", lessons: 20 },
+              { name: "1.2 Factors", lessons: 7 },
+              { name: "1.3 Fractions", lessons: 9 },
+              { name: "1.4 Decimals", lessons: 6 },
+              { name: "1.5 Squares and Square Roots", lessons: 5 }
+            ]
+          },
+          {
+            name: "2.0 Algebra",
+            subStrands: [
+              { name: "2.1 Algebraic Expressions", lessons: 5 },
+              { name: "2.2 Linear Equations", lessons: 6 },
+              { name: "2.3 Linear Inequalities", lessons: 8 }
+            ]
+          },
+          {
+            name: "3.0 Measurements",
+            subStrands: [
+              { name: "3.1 Pythagorean Relationship", lessons: 4 },
+              { name: "3.2 Length", lessons: 6 },
+              { name: "3.3 Area", lessons: 8 },
+              { name: "3.4 Volume and Capacity", lessons: 8 },
+              { name: "3.5 Time, Distance and Speed", lessons: 8 },
+              { name: "3.6 Temperature", lessons: 6 },
+              { name: "3.7 Money", lessons: 14 }
+            ]
+          },
+          {
+            name: "4.0 Geometry",
+            subStrands: [
+              { name: "4.1 Angles", lessons: 8 },
+              { name: "4.2 Geometrical Constructions", lessons: 12 }
+            ]
+          },
+          {
+            name: "5.0 Data Handling and Probability",
+            subStrands: [
+              { name: "5.1 Data Handling", lessons: 10 }
+            ]
+          }
+        ]
+      },
+
+      "Integrated Science": {
+        officialSource:
+          "https://kicd.ac.ke/wp-content/uploads/2024/06/Integrated-Science-Grade-7-Design-Formatted-April-2024.pdf",
+
+        strands: [
+          {
+            name: "1.0 Scientific Investigation",
+            subStrands: [
+              { name: "1.1 Introduction to Integrated Science", lessons: 12 },
+              { name: "1.2 Laboratory Safety", lessons: 14 },
+              { name: "1.3 Laboratory Apparatus and Instruments", lessons: 16 }
+            ]
+          },
+          {
+            name: "2.0 Mixtures, Elements and Compounds",
+            subStrands: [
+              { name: "2.1 Mixtures", lessons: 18 },
+              { name: "2.2 Acids, Bases and Indicators", lessons: 22 }
+            ]
+          },
+          {
+            name: "3.0 Living Things and the Environment",
+            subStrands: [
+              { name: "3.1 Human Reproductive System", lessons: 16 },
+              { name: "3.2 Human Excretory System", lessons: 18 }
+            ]
+          },
+          {
+            name: "4.0 Force and Energy",
+            subStrands: [
+              { name: "4.1 Electrical Energy", lessons: 18 },
+              { name: "4.2 Magnetism", lessons: 16 }
+            ]
+          }
+        ]
+      },
+
+      "Pre-Technical Studies": {
+        officialSource:
+          "https://kicd.ac.ke/wp-content/uploads/2024/06/Pre-Technical-Studies-Grade-7-Formatted-April-2024.pdf",
+
+        strands: [
+          {
+            name: "1.0 Foundations of Pre-Technical Studies",
+            subStrands: [
+              { name: "1.1 Introduction to Pre-Technical Studies", lessons: 4 },
+              { name: "1.2 Safety in the Immediate Environment", lessons: 6 },
+              { name: "1.3 Computer Concepts", lessons: 6 }
+            ]
+          },
+          {
+            name: "2.0 Communication in Pre-Technical Studies",
+            subStrands: [
+              { name: "2.1 Introduction to Drawing", lessons: 6 },
+              { name: "2.2 Free-hand Sketching", lessons: 10 },
+              { name: "2.3 ICT Tools in Communication", lessons: 8 }
+            ]
+          },
+          {
+            name: "3.0 Materials for Production",
+            subStrands: [
+              { name: "3.1 Introduction to Materials", lessons: 6 },
+              { name: "3.2 Metallic Materials", lessons: 10 },
+              { name: "3.3 Non-Metallic Materials", lessons: 10 }
+            ]
+          },
+          {
+            name: "4.0 Tools and Production",
+            subStrands: [
+              { name: "4.1 Measuring and Marking Out Tools", lessons: 18 },
+              { name: "4.2 Computer Hardware", lessons: 8 }
+            ]
+          },
+          {
+            name: "5.0 Entrepreneurship",
+            subStrands: [
+              { name: "5.1 Introduction to Entrepreneurship", lessons: 8 },
+              { name: "5.2 Production Unit", lessons: 10 },
+              { name: "5.3 Financial Goals", lessons: 10 }
+            ]
+          }
+        ]
+      }
+    },
+
     "Grade 8": {},
     "Grade 9": {}
   }
