@@ -141,7 +141,35 @@ export const curriculumData = {
       }
     },
 
-    "Grade 8": {},
-    "Grade 9": {}
+    "Grade 8": {
+  "Mathematics": {
+    officialSource: "https://drive.google.com/file/d/1ttNvzuQbHUnABVcP-TAoix8-TVmehYph/preview",
+    strands: []
+  },
+  "Integrated Science": {
+    officialSource: "https://drive.google.com/file/d/1RpqZRmeMywbc1Tya0_x-tNJBs75Gy0-v/preview",
+    strands: []
+  },
+  "Pre-Technical Studies": {
+    officialSource: "https://drive.google.com/file/d/1Cvh2JSBlrHU4z4FKt7uVMgTMXEWq9jdu/preview",
+    strands: []
+  }
+},
+
+"Grade 9": {
+  "Mathematics": {
+    officialSource: "https://drive.google.com/file/d/1HgntYl8nS1zydy8k00KrjEt_zJiMqISL/preview",
+    strands: []
+  },
+  "Integrated Science": {
+    officialSource: "https://drive.google.com/file/d/18QAC1qZzTWQv4vso-y1c5qaY9YxeSaUp/preview",
+    strands: []
+  },
+  "Pre-Technical Studies": {
+    officialSource: "https://drive.google.com/file/d/1sHIe4eN9oE8ojrjBPojqHj7YIdYdFWzP/preview",
+    strands: []
+  }
+}
+
   }
 };
