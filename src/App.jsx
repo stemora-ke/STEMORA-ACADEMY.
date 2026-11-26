@@ -1,6 +1,8 @@
 
 import { useState } from 'react'
+import { curriculumData } from './curriculumData'
 import './App.css'
+
 
 const juniorSubjects = [
   {
@@ -1043,8 +1045,17 @@ function App() {
     )
   }
 
+
   function SubjectScreen() {
     if (!subject) return <CurriculumScreen />
+
+    const divisionKey =
+      division === 'Junior School' ? 'junior' : 'senior'
+
+    const subjectData =
+      curriculumData?.[divisionKey]?.[grade]?.[subject.name]
+
+    const strands = subjectData?.strands || []
 
     return (
       <PageShell>
@@ -1065,27 +1076,87 @@ function App() {
 
           <div className="subject-feature-row">
             <div>
-              📖 <strong>Strands</strong>
-              <small>Learning areas</small>
+              📖 <strong>{strands.length}</strong>
+              <small>Strands</small>
             </div>
             <div>
-              💡 <strong>Discoveries</strong>
-              <small>Ideas and concepts</small>
+              💡 <strong>Explore</strong>
+              <small>Sub-strands</small>
             </div>
             <div>
-              🎯 <strong>Outcomes</strong>
-              <small>Skills to develop</small>
+              🎯 <strong>Learn</strong>
+              <small>Learning outcomes</small>
             </div>
+          </div>
+        </section>
+
+        <section className="curriculum-content">
+          <div className="section-heading">
+            <span className="eyebrow">YOUR LEARNING JOURNEY</span>
+            <h2>Explore the <span>curriculum.</span></h2>
+            <p>Open any strand to explore its sub-strands.</p>
           </div>
 
-          <div className="coming-soon-panel">
-            <h2>Your learning adventure starts here.</h2>
-            <p>
-              Subject strands, sub-strands, learning outcomes and resources
-              will be added after verification against the official curriculum.
+          {strands.length > 0 ? (
+            <div className="curriculum-strand-list">
+              {strands.map((strand, index) => (
+                <details
+                  className="curriculum-strand"
+                  key={`${strand.name}-${index}`}
+                >
+                  <summary>
+                    <span className="strand-number">
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
+                    <span className="strand-title">{strand.name}</span>
+                    <span className="strand-arrow">＋</span>
+                  </summary>
+
+                  <div className="curriculum-substrands">
+                    {strand.subStrands?.length > 0 ? (
+                      strand.subStrands.map((subStrand, subIndex) => (
+                        <div
+                          className="curriculum-substrand"
+                          key={`${subStrand.name}-${subIndex}`}
+                        >
+                          <span className="substrand-dot">✦</span>
+                          <div>
+                            <h4>{subStrand.name}</h4>
+                            {subStrand.lessons && (
+                              <small>{subStrand.lessons} lessons</small>
+                            )}
+                          </div>
+                        </div>
+                      ))
+                    ) : (
+                      <p>Sub-strands are being added.</p>
+                    )}
+                  </div>
+                </details>
+              ))}
+            </div>
+          ) : (
+            <div className="coming-soon-panel">
+              <h2>Curriculum content is being prepared.</h2>
+              <p>
+                The strands and sub-strands for this grade and subject
+                have not been added to the curriculum database yet.
+              </p>
+            </div>
+          )}
+
+          {subjectData?.officialSource && (
+            <p className="curriculum-source">
+              Official curriculum reference:{' '}
+              <a
+                href={subjectData.officialSource}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                View source document ↗
+              </a>
             </p>
-            <span>CURRICULUM CONTENT IS UNDER DEVELOPMENT</span>
-          </div>
+          )}
 
           <button
             className="primary-button"
