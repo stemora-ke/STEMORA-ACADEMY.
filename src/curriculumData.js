@@ -512,7 +512,6 @@ export const curriculumData = {
           }
         ]
       }
-    },
       "Essential Mathematics": {
         officialSource: "https://drive.google.com/file/d/1_pRZqZQQ_XiSbJc5BFUNgKPjlo5XSu7X/preview",
         strands: [
@@ -900,6 +899,7 @@ export const curriculumData = {
           }
         ]
       },
+    },
     "Grade 11": {},
     "Grade 12": {}
   },
