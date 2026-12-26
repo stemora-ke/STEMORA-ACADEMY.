@@ -13,7 +13,11 @@ function readSession() {
 
 function saveSession(session) {
   if (session) {
-    localStorage.setItem(SESSION_KEY, JSON.stringify(session))
+    const storedSession = { ...session }
+    if (!storedSession.expires_at && storedSession.expires_in) {
+      storedSession.expires_at = Math.floor(Date.now() / 1000) + storedSession.expires_in
+    }
+    localStorage.setItem(SESSION_KEY, JSON.stringify(storedSession))
   } else {
     localStorage.removeItem(SESSION_KEY)
   }
