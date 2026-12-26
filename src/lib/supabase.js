@@ -50,7 +50,20 @@ async function request(path, { method = 'GET', body, accessToken, prefer } = {})
 export const supabase = {
   auth: {
     async getSession() {
-      return { data: { session: readSession() }, error: null }
+      try {
+        let session = readSession()
+        if (session?.refresh_token && session.expires_at && session.expires_at * 1000 < Date.now() + 60000) {
+          session = await request('/auth/v1/token?grant_type=refresh_token', {
+            method: 'POST',
+            body: { refresh_token: session.refresh_token },
+          })
+          saveSession(session)
+        }
+        return { data: { session }, error: null }
+      } catch (error) {
+        saveSession(null)
+        return { data: { session: null }, error }
+      }
     },
 
     async signUp({ email, password, options = {} }) {
@@ -80,12 +93,12 @@ export const supabase = {
     },
 
     async signOut() {
+      const session = readSession()
+      saveSession(null)
       try {
-        const session = readSession()
         if (session?.access_token) {
           await request('/auth/v1/logout', { method: 'POST', accessToken: session.access_token })
         }
-        saveSession(null)
         return { error: null }
       } catch (error) {
         return { error }
