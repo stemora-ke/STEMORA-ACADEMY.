@@ -115,7 +115,6 @@ const makeSeniorEntries = () =>
     subjects.map((name) => ({
       name,
       category,
-      pathwayGroup: category,
       officialLibrary: SENIOR_SOURCE,
       status: 'catalogued',
     })),
@@ -134,6 +133,12 @@ export const curriculumCatalog = {
     'Grade 11': makeSeniorEntries(),
     'Grade 12': makeSeniorEntries(),
   },
+  verificationNotes: [
+    'The current KICD online Junior School library lists 16 learning areas for Grades 7 and 8, and 15 for Grade 9. The Grade 9 list currently omits Christian Religious Education; confirm against the specific Grade 9 library before treating this as a definitive non-offering.',
+    'The current KICD online Senior School library lists 39 subject options per grade. A separate KICD 2025 Senior School materials-submission document lists Kenya Sign Language and Sign Language among Grade 11 learning areas; confirm their current curriculum-design availability and grade applicability before adding them to the standard grade inventory.',
+    'Senior School subject options are not all taken by every learner. A Grade 10 KICD curriculum design states that learners take seven learning areas: four compulsory and three selected according to pathway. Do not present the catalogue as an individual learner timetable.',
+    'The eight Senior School headings in this catalogue are KICD library subject categories, not the three Senior School pathways. Pathways are STEM, Social Sciences, and Arts & Sports Science.',
+  ],
 };
 
 export const curriculumCatalogSummary = Object.fromEntries(
