@@ -1,16 +1,62 @@
-# React + Vite
+# STEMORA ACADEMY
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**Learn. Create. Share. Excel.**
 
-Currently, two official plugins are available:
+STEMORA ACADEMY is a digital learning space being built around Kenya's Competency-Based Education (CBE) curriculum for Junior School and Senior School learners.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Current prototype
 
-## React Compiler
+- Browse the learning areas catalogue for Grades 7–12.
+- Explore the curriculum navigator and the currently entered strand/sub-strand content.
+- Register and sign in with Supabase email/password authentication.
+- Keep an authenticated session on the learner's device.
+- Create a private learner profile automatically when the database schema is installed.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Some areas of the wider STEMORA vision are still previews and are not yet connected to live services.
 
-## Expanding the ESLint configuration
+## Local development
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Requirements: Node.js 22 or later and npm.
+
+```bash
+npm ci
+npm run dev
+```
+
+Create a `.env.local` file in the project root with the following public client settings:
+
+```env
+VITE_SUPABASE_URL=https://YOUR-PROJECT.supabase.co
+VITE_SUPABASE_PUBLISHABLE_KEY=YOUR_SUPABASE_PUBLISHABLE_KEY
+```
+
+Use the Supabase **publishable** key only. Never put a Supabase service-role key or other secret key in frontend code, `.env.local` committed to Git, or Vercel client environment variables.
+
+## Supabase setup
+
+1. Open the STEMORA project in the Supabase Dashboard.
+2. Open **SQL Editor** and run the contents of `supabase/schema.sql` once.
+3. In the Vercel project settings, add `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` for the environments you intend to test.
+4. Redeploy the preview after changing environment variables.
+
+The SQL creates the `public.profiles` table, applies row-level security so learners can access only their own profile, and creates a profile automatically when an authentication user is registered.
+
+If Supabase email confirmation is enabled, a new learner must confirm their email before signing in. The registration screen displays a confirmation message in that case.
+
+## Validation
+
+```bash
+npm run build
+```
+
+GitHub Actions also runs `npm ci` and `npm run build` for the configured branch and pull-request events.
+
+## Curriculum sources
+
+Curriculum content is being transcribed and checked against the Kenya Institute of Curriculum Development (KICD) curriculum designs. The source links and verification notes are kept alongside the curriculum data. Unverified content should be marked pending rather than guessed.
+
+## Project safety
+
+- Keep all proposed changes on feature branches and review the draft pull request before merging.
+- Do not commit environment files, passwords, access tokens, or service-role keys.
+- Do not collect unnecessary learner information.
