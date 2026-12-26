@@ -143,8 +143,50 @@ export const curriculumData = {
 
     "Grade 8": {
   "Mathematics": {
-    officialSource: "https://drive.google.com/file/d/1ttNvzuQbHUnABVcP-TAoix8-TVmehYph/preview",
-    strands: []
+    officialSource: "https://kicd.ac.ke/wp-content/uploads/2024/06/Mathematics-Grade-8-Design-Formatted-April-2024.pdf",
+    strands: [
+      {
+        name: "1.0 Numbers",
+        subStrands: [
+          { name: "1.1 Integers", lessons: 6 },
+          { name: "1.2 Fractions", lessons: 6 },
+          { name: "1.3 Decimals", lessons: 8 },
+          { name: "1.4 Squares and Square Roots", lessons: 6 },
+          { name: "1.5 Rates, Ratio, Proportions and Percentages", lessons: 14 }
+        ]
+      },
+      {
+        name: "2.0 Algebra",
+        subStrands: [
+          { name: "2.1 Algebraic Expressions", lessons: 6 },
+          { name: "2.2 Linear Equations", lessons: 7 }
+        ]
+      },
+      {
+        name: "3.0 Measurements",
+        subStrands: [
+          { name: "3.1 Circles", lessons: 5 },
+          { name: "3.2 Area", lessons: 10 },
+          { name: "3.3 Money", lessons: 9 }
+        ]
+      },
+      {
+        name: "4.0 Geometry",
+        subStrands: [
+          { name: "4.1 Geometrical Constructions", lessons: 12 },
+          { name: "4.2 Coordinates and Graphs", lessons: 14 },
+          { name: "4.3 Scale Drawing", lessons: 14 },
+          { name: "4.4 Common Solids", lessons: 16 }
+        ]
+      },
+      {
+        name: "5.0 Data Handling and Probability",
+        subStrands: [
+          { name: "5.1 Data Presentation and Interpretation", lessons: 10 },
+          { name: "5.2 Probability", lessons: 7 }
+        ]
+      }
+    ]
   },
   "Integrated Science": {
     officialSource: "https://drive.google.com/file/d/1RpqZRmeMywbc1Tya0_x-tNJBs75Gy0-v/preview",
