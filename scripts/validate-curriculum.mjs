@@ -15,7 +15,6 @@ const expectedCounts = {
 }
 
 const errors = []
-const warnings = []
 const summary = []
 
 function isNonEmptyString(value) {
@@ -23,6 +22,17 @@ function isNonEmptyString(value) {
 }
 
 for (const [division, grades] of Object.entries(expectedCounts)) {
+  const expectedGradeNames = Object.keys(grades)
+  const actualGradeNames = Object.keys(curriculumData?.[division] || {})
+
+  for (const actualGradeName of actualGradeNames) {
+    if (!expectedGradeNames.includes(actualGradeName)) {
+      errors.push(
+        `Unexpected key under curriculumData.${division}: ${actualGradeName}. Subject structures must be nested under their grade.`,
+      )
+    }
+  }
+
   for (const [grade, expectedCount] of Object.entries(grades)) {
     const catalogueEntries = curriculumCatalog?.[division]?.[grade]
     const gradeData = curriculumData?.[division]?.[grade]
@@ -60,7 +70,7 @@ for (const [division, grades] of Object.entries(expectedCounts)) {
 
     for (const [subjectName, subjectData] of Object.entries(gradeData)) {
       if (!catalogueNames.has(subjectName)) {
-        warnings.push(`Curriculum detail not in the catalogue: ${division} / ${grade} / ${subjectName}`)
+        errors.push(`Curriculum subject is not in the grade catalogue: ${division} / ${grade} / ${subjectName}`)
       }
 
       if (!isNonEmptyString(subjectData?.officialSource) ||
@@ -124,7 +134,3 @@ for (const item of summary) {
   )
 }
 
-if (warnings.length > 0) {
-  console.warn(`Curriculum catalogue alignment warnings: ${warnings.length}`)
-  for (const warning of warnings) console.warn(`- ${warning}`)
-}
