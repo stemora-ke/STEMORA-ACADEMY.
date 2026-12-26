@@ -1749,3 +1749,83 @@ a {
     transition-duration: .01ms !important;
   }
 }
+
+
+/* Learner account forms */
+.header-account {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.header-account-name {
+  max-width: 170px;
+  overflow: hidden;
+  color: #d8cafa;
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.account-form {
+  display: grid;
+  gap: 16px;
+  margin: 25px 0 12px;
+  text-align: left;
+}
+.account-form label {
+  display: grid;
+  gap: 8px;
+  color: #dcd4f2;
+  font-size: 12px;
+  font-weight: 700;
+}
+.account-form input {
+  width: 100%;
+  min-height: 47px;
+  padding: 12px 14px;
+  border: 1px solid rgba(190, 164, 255, .28);
+  border-radius: 12px;
+  outline: none;
+  background: rgba(8, 10, 28, .8);
+  color: #f7f2ff;
+  font: inherit;
+}
+.account-form input:focus {
+  border-color: #b58cff;
+  box-shadow: 0 0 0 3px rgba(181, 140, 255, .13);
+}
+.account-form input::placeholder { color: #77718e; }
+.account-form button:disabled { opacity: .65; cursor: wait; }
+.account-feedback {
+  margin: 0;
+  padding: 11px 13px;
+  border-radius: 10px;
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.account-error {
+  border: 1px solid rgba(255, 112, 142, .35);
+  background: rgba(112, 34, 66, .2);
+  color: #ffb2c3;
+}
+.account-success {
+  border: 1px solid rgba(88, 220, 165, .3);
+  background: rgba(25, 105, 78, .18);
+  color: #9ceacb;
+}
+.account-switch {
+  margin: 18px 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+.account-switch button {
+  border: 0;
+  background: transparent;
+  color: #c7a8ff;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+@media (max-width: 620px) {
+  .header-account { width: 100%; justify-content: space-between; }
+}
