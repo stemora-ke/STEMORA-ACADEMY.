@@ -771,6 +771,87 @@ export const curriculumData = {
           }
         ]
       },
+      "General Science": {
+        officialSource: "https://drive.google.com/file/d/18-lTCJ258Gno5vyBKnwXV7gd00CxPZtW/preview",
+        strands: [
+          {
+            name: "1.0 Introduction to General Science",
+            subStrands: [
+              { name: "1.1 Introduction to General Science" }
+            ]
+          },
+          {
+            name: "2.0 Living Things and Environment",
+            subStrands: [
+              { name: "2.1 The Cell" },
+              { name: "2.2 Nutrition in Animals" },
+              { name: "2.3 Transport in Plants" },
+              { name: "2.4 Respiration" },
+              { name: "2.5 Plant Growth and Development" },
+              { name: "2.6 Microorganisms" }
+            ]
+          },
+          {
+            name: "3.0 Matter and Chemical Reactions",
+            subStrands: [
+              { name: "3.1 The Periodic Table" },
+              { name: "3.2 Chemical Families" },
+              { name: "3.3 Chemical Bonding" },
+              { name: "3.4 Acids, Bases and Salts" },
+              { name: "3.5 Rates of Reactions" }
+            ]
+          },
+          {
+            name: "4.0 General Physics",
+            subStrands: [
+              { name: "4.1 Turning Effect of Force" },
+              { name: "4.2 Linear Motion with Constant Acceleration" },
+              { name: "4.3 Waves" },
+              { name: "4.4 Magnetism and Electromagnetic Induction" }
+            ]
+          }
+        ]
+      },
+      "Business Studies": {
+        officialSource: "https://drive.google.com/file/d/1IWWelD1Cfk2TaqhWg8pA1adt1ieKLx7L/preview",
+        strands: [
+          {
+            name: "1.0 Business and Money Management",
+            subStrands: [
+              { name: "1.1 Money" },
+              { name: "1.2 Business Goals" },
+              { name: "1.3 Budgeting in Business" },
+              { name: "1.4 Banking" }
+            ]
+          },
+          {
+            name: "2.0 Business and Its Environment",
+            subStrands: [
+              { name: "2.1 Business Activities" },
+              { name: "2.2 Types of Business Ownership" },
+              { name: "2.3 Social Responsibility of Business" },
+              { name: "2.4 Entrepreneurship" },
+              { name: "2.5 Production" },
+              { name: "2.6 Consumer Satisfaction" }
+            ]
+          },
+          {
+            name: "3.0 Government and Global Influence in Business",
+            subStrands: [
+              { name: "3.1 Public Finance" },
+              { name: "3.2 International Trade" }
+            ]
+          },
+          {
+            name: "4.0 Financial Records in Business",
+            subStrands: [
+              { name: "4.1 Business Transactions" },
+              { name: "4.2 Effects of Business Transactions" },
+              { name: "4.3 Source Documents and Journals" }
+            ]
+          }
+        ]
+      },
     "Grade 11": {},
     "Grade 12": {}
   },
