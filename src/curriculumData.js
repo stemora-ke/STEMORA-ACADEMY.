@@ -342,8 +342,47 @@ export const curriculumData = {
     ]
   },
   "Pre-Technical Studies": {
-    officialSource: "https://drive.google.com/file/d/1sHIe4eN9oE8ojrjBPojqHj7YIdYdFWzP/preview",
-    strands: []
+    officialSource: "https://kicd.ac.ke/wp-content/uploads/2024/09/GRADE-9-PRE-TECHNICAL.pdf",
+    strands: [
+      {
+        name: "1.0 Foundations of Pre-Technical Studies",
+        subStrands: [
+          { name: "1.1 Safety on Raised Platforms", lessons: 8 },
+          { name: "1.2 Handling Hazardous Substances", lessons: 9 },
+          { name: "1.3 Self-Exploration and Career Development", lessons: 6 }
+        ]
+      },
+      {
+        name: "2.0 Communication in Pre-Technical Studies",
+        subStrands: [
+          { name: "2.1 Oblique Projection", lessons: 14 },
+          { name: "2.2 Visual Programming", lessons: 15 }
+        ]
+      },
+      {
+        name: "3.0 Materials for Production",
+        subStrands: [
+          { name: "3.1 Wood", lessons: 8 },
+          { name: "3.2 Handling of Waste Materials", lessons: 8 }
+        ]
+      },
+      {
+        name: "4.0 Tools and Production",
+        subStrands: [
+          { name: "4.1 Holding Tools", lessons: 8 },
+          { name: "4.2 Driving Tools", lessons: 8 },
+          { name: "4.3 Project", lessons: 20 }
+        ]
+      },
+      {
+        name: "5.0 Entrepreneurship",
+        subStrands: [
+          { name: "5.1 Financial Services", lessons: 4 },
+          { name: "5.2 Government and Business", lessons: 6 },
+          { name: "5.3 Business Plan", lessons: 6 }
+        ]
+      }
+    ]
   }
 }
 
