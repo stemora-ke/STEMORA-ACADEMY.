@@ -513,6 +513,113 @@ export const curriculumData = {
         ]
       }
     },
+      "Essential Mathematics": {
+        officialSource: "https://drive.google.com/file/d/1_pRZqZQQ_XiSbJc5BFUNgKPjlo5XSu7X/preview",
+        strands: [
+          {
+            name: "1.0 Numbers and Algebra",
+            subStrands: [
+              { name: "1.1 Real Numbers" },
+              { name: "1.2 Indices" },
+              { name: "1.3 Quadratic Equations" }
+            ]
+          },
+          {
+            name: "2.0 Measurements and Geometry",
+            subStrands: [
+              { name: "2.1 Similarity and Enlargement" },
+              { name: "2.2 Reflection" },
+              { name: "2.3 Trigonometry" },
+              { name: "2.4 Area of Polygons" },
+              { name: "2.5 Area of Part of a Circle" },
+              { name: "2.6 Surface Area of Solids" },
+              { name: "2.7 Volume and Capacity" },
+              { name: "2.8 Commercial Arithmetic" }
+            ]
+          },
+          {
+            name: "3.0 Statistics and Probability",
+            subStrands: [
+              { name: "3.1 Statistics I" },
+              { name: "3.2 Probability I" }
+            ]
+          }
+        ]
+      },
+      "Agriculture": {
+        officialSource: "https://drive.google.com/file/d/1AWkdwe-QpHx3wcyjjBM_ALRAnrC_X6ER/preview",
+        strands: [
+          {
+            name: "1.0 Crop Production",
+            subStrands: [
+              { name: "1.1 Agricultural Land" },
+              { name: "1.2 Properties of Soil" },
+              { name: "1.3 Land Preparation" },
+              { name: "1.4 Field Management Practices" },
+              { name: "1.5 Growing Selected Crops" },
+              { name: "1.6 Crop Protection: Weed Control" },
+              { name: "1.7 General Crop Harvesting" }
+            ]
+          },
+          {
+            name: "2.0 Animal Production",
+            subStrands: [
+              { name: "2.1 Breeds of Livestock" },
+              { name: "2.2 Safe Handling of Animals" },
+              { name: "2.3 General Animal Health" },
+              { name: "2.4 Beekeeping" },
+              { name: "2.5 Animal Rearing Project" }
+            ]
+          },
+          {
+            name: "3.0 Agricultural Technologies and Entrepreneurship",
+            subStrands: [
+              { name: "3.1 Tools and Equipment" },
+              { name: "3.2 Product Processing and Value Addition" },
+              { name: "3.3 Establishing Agricultural Enterprise" },
+              { name: "3.4 Marketing Agricultural Produce" },
+              { name: "3.5 Composting Techniques" }
+            ]
+          }
+        ]
+      },
+      "Computer Studies": {
+        officialSource: "https://drive.google.com/file/d/1e5lBROYbbw6JeVCduFMCkWh1MbluV5M8/preview",
+        strands: [
+          {
+            name: "1.0 Foundation of Computer Studies",
+            subStrands: [
+              { name: "1.1 Evolution of Computers" },
+              { name: "1.2 Computer Architecture" },
+              { name: "1.3 Input/Output (I/O) Devices" },
+              { name: "1.4 Computer Storage" },
+              { name: "1.5 Central Processing Unit (CPU)" },
+              { name: "1.6 Operating System (OS)" },
+              { name: "1.7 Computer Setup" }
+            ]
+          },
+          {
+            name: "2.0 Computer Networking",
+            subStrands: [
+              { name: "2.1 Data Communication" },
+              { name: "2.2 Data Transmission Media" },
+              { name: "2.3 Computer Network Elements" },
+              { name: "2.4 Network Topologies" }
+            ]
+          },
+          {
+            name: "3.0 Software Development",
+            subStrands: [
+              { name: "3.1 Computer Programming Concepts" },
+              { name: "3.2 Program Development" },
+              { name: "3.3 Identifiers and Operators" },
+              { name: "3.4 Control Structures" },
+              { name: "3.5 Data Structures" },
+              { name: "3.6 Functions" }
+            ]
+          }
+        ]
+      },
     "Grade 11": {},
     "Grade 12": {}
   },
