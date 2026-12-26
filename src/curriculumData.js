@@ -620,6 +620,81 @@ export const curriculumData = {
           }
         ]
       },
+      "Home Science": {
+        officialSource: "https://drive.google.com/file/d/1NUCQjFPtDxCBJ3HerHE7OXM-bLdKili2/preview",
+        strands: [
+          {
+            name: "1.0 Food and Nutrition",
+            subStrands: [
+              { name: "1.1 Overview of Home Science" },
+              { name: "1.2 Kitchen Layouts and Equipment" },
+              { name: "1.3 Food Hygiene and Safety" },
+              { name: "1.4 Nutritive Value of Foods" },
+              { name: "1.5 Methods of Cooking" }
+            ]
+          },
+          {
+            name: "2.0 Home Management",
+            subStrands: [
+              { name: "2.1 Hygiene During Puberty" },
+              { name: "2.2 Safety in the Home" },
+              { name: "2.3 Housing the Family" },
+              { name: "2.4 Cleaning the House" },
+              { name: "2.5 Laundry Work" },
+              { name: "2.6 Consumer Education" }
+            ]
+          },
+          {
+            name: "3.0 Clothing and Textiles",
+            subStrands: [
+              { name: "3.1 Sewing Tools, Equipment and Materials" },
+              { name: "3.2 Textile Fibres" },
+              { name: "3.3 Clothing Construction Processes: Stitches" },
+              { name: "3.4 Clothing Construction Processes: Seams" },
+              { name: "3.5 Clothing Construction Processes: Management of Fullness" }
+            ]
+          }
+        ]
+      },
+      "Electricity": {
+        officialSource: "https://drive.google.com/file/d/1DohFLCqnrjdaifgNolv40vdpLNLPo67C/preview",
+        strands: [
+          {
+            name: "1.0 Fundamentals of Electricity",
+            subStrands: [
+              { name: "1.1 Introduction to Electricity" },
+              { name: "1.2 D.C. Electric Circuits" },
+              { name: "1.3 Cells and Batteries" },
+              { name: "1.4 Capacitors and Capacitance" },
+              { name: "1.5 Pictorial Drawings" }
+            ]
+          },
+          {
+            name: "2.0 Electrical Machines",
+            subStrands: [
+              { name: "2.1 Magnetism" },
+              { name: "2.2 Electromagnetism" },
+              { name: "2.3 Inductors and Inductance" }
+            ]
+          },
+          {
+            name: "3.0 Electrical Installation",
+            subStrands: [
+              { name: "3.1 Generation, Transmission and Distribution of Electricity" },
+              { name: "3.2 Equipment at the Consumers' Intake Point" },
+              { name: "3.3 Final Circuits" }
+            ]
+          },
+          {
+            name: "4.0 Electronics",
+            subStrands: [
+              { name: "4.1 Semiconductor Theory" },
+              { name: "4.2 Semiconductor Diodes" },
+              { name: "4.3 Transistors" }
+            ]
+          }
+        ]
+      },
     "Grade 11": {},
     "Grade 12": {}
   },
