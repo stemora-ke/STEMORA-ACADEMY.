@@ -1056,6 +1056,19 @@ function App() {
       curriculumData?.[divisionKey]?.[grade]?.[subject.name]
 
     const strands = subjectData?.strands || []
+    const subStrandCount = strands.reduce(
+      (total, strand) => total + (strand.subStrands?.length || 0),
+      0,
+    )
+    const lessonCount = strands.reduce(
+      (total, strand) =>
+        total +
+        (strand.subStrands || []).reduce(
+          (strandTotal, subStrand) => strandTotal + (subStrand.lessons || 0),
+          0,
+        ),
+      0,
+    )
 
     return (
       <PageShell>
@@ -1080,12 +1093,12 @@ function App() {
               <small>Strands</small>
             </div>
             <div>
-              💡 <strong>Explore</strong>
+              💡 <strong>{subStrandCount}</strong>
               <small>Sub-strands</small>
             </div>
             <div>
-              🎯 <strong>Learn</strong>
-              <small>Learning outcomes</small>
+              🎯 <strong>{lessonCount}</strong>
+              <small>Lessons</small>
             </div>
           </div>
         </section>
