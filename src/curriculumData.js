@@ -264,8 +264,53 @@ export const curriculumData = {
 
 "Grade 9": {
   "Mathematics": {
-    officialSource: "https://drive.google.com/file/d/1HgntYl8nS1zydy8k00KrjEt_zJiMqISL/preview",
-    strands: []
+    officialSource: "https://kicd.ac.ke/wp-content/uploads/2024/06/Mathematics-Grade-9-Design-Formatted-April-2024.pdf",
+    strands: [
+      {
+        name: "1.0 Numbers",
+        subStrands: [
+          { name: "1.1 Integers", lessons: 6 },
+          { name: "1.2 Cubes and Cube Roots", lessons: 6 },
+          { name: "1.3 Indices and Logarithms", lessons: 8 },
+          { name: "1.4 Compound Proportions and Rates of Work", lessons: 9 }
+        ]
+      },
+      {
+        name: "2.0 Algebra",
+        subStrands: [
+          { name: "2.1 Matrices", lessons: 8 },
+          { name: "2.2 Equation of a Straight Line", lessons: 15 },
+          { name: "2.3 Linear Inequalities", lessons: 6 }
+        ]
+      },
+      {
+        name: "3.0 Measurements",
+        subStrands: [
+          { name: "3.1 Area", lessons: 8 },
+          { name: "3.2 Volume of Solids", lessons: 8 },
+          { name: "3.3 Mass, Volume, Weight and Density", lessons: 8 },
+          { name: "3.4 Time, Distance and Speed", lessons: 10 },
+          { name: "3.5 Money", lessons: 7 },
+          { name: "3.6 Approximations and Errors", lessons: 4 }
+        ]
+      },
+      {
+        name: "4.0 Geometry",
+        subStrands: [
+          { name: "4.1 Coordinates and Graphs", lessons: 6 },
+          { name: "4.2 Scale Drawing", lessons: 14 },
+          { name: "4.3 Similarity and Enlargement", lessons: 8 },
+          { name: "4.4 Trigonometry", lessons: 7 }
+        ]
+      },
+      {
+        name: "5.0 Data Handling and Probability",
+        subStrands: [
+          { name: "5.1 Data Interpretation (Grouped Data)", lessons: 6 },
+          { name: "5.2 Probability", lessons: 6 }
+        ]
+      }
+    ]
   },
   "Integrated Science": {
     officialSource: "https://kicd.ac.ke/wp-content/uploads/2024/06/Integrated-Science-Grade-9-Design-Formatted-April-2024.pdf",
