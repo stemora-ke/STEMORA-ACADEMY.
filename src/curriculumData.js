@@ -695,6 +695,82 @@ export const curriculumData = {
           }
         ]
       },
+      "Information Communication Technology": {
+        officialSource: "https://drive.google.com/file/d/1tT2NXWjmKRIUx4H4mX08-_IJGN5GZ3PT/preview",
+        strands: [
+          {
+            name: "1.0 ICT and Society",
+            subStrands: [
+              { name: "1.1 Introduction to ICT" },
+              { name: "1.2 Application Areas of ICT" },
+              { name: "1.3 Operating Systems" },
+              { name: "1.4 Digital Citizenship" }
+            ]
+          },
+          {
+            name: "2.0 Productivity Tools",
+            subStrands: [
+              { name: "2.1 Word Processing" },
+              { name: "2.2 Presentation" },
+              { name: "2.3 Desktop Publishing" }
+            ]
+          },
+          {
+            name: "3.0 Internet and Web Technologies",
+            subStrands: [
+              { name: "3.1 The Internet" },
+              { name: "3.2 Digital Communication" }
+            ]
+          }
+        ]
+      },
+      "History and Citizenship": {
+        officialSource: "https://drive.google.com/file/d/1OfTy7Q2i-MPypS0xoIP6et2R5LPBlmib/preview",
+        strands: [
+          {
+            name: "1.0 Themes in Kenyan History and Citizenship",
+            subStrands: [
+              { name: "1.1 Introduction to History and Citizenship" },
+              { name: "1.2 Linguistic Groups in Kenya" },
+              { name: "1.3 Establishment of Colonial Rule" },
+              { name: "1.4 Public Participation" },
+              { name: "1.5 Political Developments and Challenges Since Independence" },
+              { name: "1.6 Elections in Kenya" },
+              { name: "1.7 National Integration" }
+            ]
+          },
+          {
+            name: "2.0 Themes in African History and Citizenship",
+            subStrands: [
+              { name: "2.1 Human Developments in Africa" },
+              { name: "2.2 African Civilisations up to the 19th Century" },
+              { name: "2.3 Colonisation of Africa" },
+              { name: "2.4 Modern Nationalism in Africa" },
+              { name: "2.5 Global Wars" }
+            ]
+          },
+          {
+            name: "3.0 Themes in World History and Citizenship",
+            subStrands: [
+              { name: "3.1 Enlightenment Ideas and the American Revolution" },
+              { name: "3.2 International Organisations: Commonwealth of Nations" },
+              { name: "3.3 Modern Slavery and Servitude" },
+              { name: "3.4 Global Governance" },
+              { name: "3.5 First Generation of Industrial Revolution in Europe and Africa" }
+            ]
+          },
+          {
+            name: "4.0 Themes in Contemporary History and Citizenship",
+            subStrands: [
+              { name: "4.1 Peace and Conflict Transformations in Kenya" },
+              { name: "4.2 Digital Citizenship and Technology" },
+              { name: "4.3 Evolution of Communication" },
+              { name: "4.4 Rise of the Internet and Global Movement" },
+              { name: "4.5 Equality and Non-Discrimination" }
+            ]
+          }
+        ]
+      },
     "Grade 11": {},
     "Grade 12": {}
   },
