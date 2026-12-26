@@ -1,6 +1,7 @@
 
 import { useState } from 'react'
 import { curriculumData } from './curriculumData'
+import { curriculumCatalog } from './curriculumCatalog'
 import './App.css'
 
 
@@ -283,9 +284,18 @@ function App() {
     ? ['Grade 7', 'Grade 8', 'Grade 9']
     : ['Grade 10', 'Grade 11', 'Grade 12']
 
-  const subjects = division === 'Junior School'
-    ? juniorSubjects
-    : seniorSubjects
+  const divisionKey = division === 'Junior School' ? 'junior' : 'senior'
+  const fallbackSubjects = division === 'Junior School' ? juniorSubjects : seniorSubjects
+  const catalogueSubjects = curriculumCatalog?.[divisionKey]?.[grade]
+  const subjects = catalogueSubjects?.map((entry) => {
+    const existing = fallbackSubjects.find((item) => item.name === entry.name)
+    return existing || {
+      name: entry.name,
+      icon: '📚',
+      color: '#A78BFA',
+      description: entry.category || 'KICD learning area'
+    }
+  }) || fallbackSubjects
 
   function navigate(nextScreen) {
     setScreen(nextScreen)
