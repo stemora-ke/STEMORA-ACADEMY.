@@ -852,6 +852,54 @@ export const curriculumData = {
           }
         ]
       },
+      "Christian Religious Education": {
+        officialSource: "https://drive.google.com/file/d/1i35Q_3RZ475rMpPaD49PmgV-uhPCWH5-/preview",
+        strands: [
+          {
+            name: "1.0 The Old Testament",
+            subStrands: [
+              { name: "1.1 The Holy Bible" },
+              { name: "1.2 Methods of Studying the Holy Bible" },
+              { name: "1.3 Redemption after the Fall of Man" },
+              { name: "1.4 Stewardship over Creation" },
+              { name: "1.5 The Exodus" },
+              { name: "1.6 The Sinai Covenant" },
+              { name: "1.7 Loyalty to God (Elijah)" },
+              { name: "1.8 The Old Testament Prophecies" },
+              { name: "1.9.1 Background of Prophet Amos" },
+              { name: "1.9.2 Teachings of Prophet Amos" }
+            ]
+          },
+          {
+            name: "2.0 The New Testament",
+            subStrands: [
+              { name: "2.1 The New Testament Books" },
+              { name: "2.2 Infancy and Early Life of Jesus Christ" },
+              { name: "2.3 Galilean Ministry" },
+              { name: "2.4 Paul's First Letter to the Corinthians" }
+            ]
+          },
+          {
+            name: "3.0 Church in Action",
+            subStrands: [
+              { name: "3.1 The Holy Spirit" },
+              { name: "3.2 The Gifts of the Holy Spirit" },
+              { name: "3.3 The Holy Trinity" },
+              { name: "3.4 Sacraments" }
+            ]
+          },
+          {
+            name: "4.0 Christian Living Today",
+            subStrands: [
+              { name: "4.1 Christian Ethics" },
+              { name: "4.2 Human Rights (Gender-Based Violence)" },
+              { name: "4.3 Human Sexuality" },
+              { name: "4.4 Marriage and Family" },
+              { name: "4.5 Christian Response to Modern Medicine, Science and Technology" }
+            ]
+          }
+        ]
+      },
     "Grade 11": {},
     "Grade 12": {}
   },
