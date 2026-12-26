@@ -1,5 +1,6 @@
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { supabase } from './lib/supabase'
 import { curriculumData } from './curriculumData'
 import { curriculumCatalog } from './curriculumCatalog'
 import './App.css'
@@ -279,6 +280,87 @@ function App() {
   const [selectedIdea, setSelectedIdea] = useState('')
   const [notice, setNotice] = useState('')
   const [introIndex, setIntroIndex] = useState(0)
+  const [authUser, setAuthUser] = useState(null)
+  const [authLoading, setAuthLoading] = useState(true)
+  const [authBusy, setAuthBusy] = useState(false)
+  const [authError, setAuthError] = useState('')
+  const [authMessage, setAuthMessage] = useState('')
+  const [displayName, setDisplayName] = useState('')
+  const [authEmail, setAuthEmail] = useState('')
+  const [authPassword, setAuthPassword] = useState('')
+
+  useEffect(() => {
+    let active = true
+    supabase.auth.getSession().then(({ data, error }) => {
+      if (!active) return
+      if (error) setAuthError(error.message)
+      setAuthUser(data?.session?.user || null)
+      setAuthLoading(false)
+    })
+    return () => { active = false }
+  }, [])
+
+  async function handleSignUp(event) {
+    event.preventDefault()
+    setAuthError('')
+    setAuthMessage('')
+    if (displayName.trim().length < 2) {
+      setAuthError('Please enter a display name with at least 2 characters.')
+      return
+    }
+    if (authPassword.length < 8) {
+      setAuthError('Use a password with at least 8 characters.')
+      return
+    }
+    setAuthBusy(true)
+    const { data, error } = await supabase.auth.signUp({
+      email: authEmail.trim(),
+      password: authPassword,
+      options: { data: { display_name: displayName.trim() } }
+    })
+    setAuthBusy(false)
+    if (error) {
+      setAuthError(error.message)
+      return
+    }
+    if (data?.session) {
+      setAuthUser(data.user)
+      setAuthPassword('')
+      navigate('curriculum')
+    } else {
+      setAuthPassword('')
+      setAuthMessage('Registration received. Check your email for a confirmation link, then sign in here.')
+    }
+  }
+
+  async function handleSignIn(event) {
+    event.preventDefault()
+    setAuthError('')
+    setAuthMessage('')
+    setAuthBusy(true)
+    const { data, error } = await supabase.auth.signInWithPassword({
+      email: authEmail.trim(),
+      password: authPassword
+    })
+    setAuthBusy(false)
+    if (error) {
+      setAuthError(error.message)
+      return
+    }
+    setAuthUser(data.user)
+    setAuthPassword('')
+    navigate('curriculum')
+  }
+
+  async function handleSignOut() {
+    setAuthError('')
+    const { error } = await supabase.auth.signOut()
+    setAuthUser(null)
+    setAuthPassword('')
+    if (error) setNotice('You have been signed out on this device. Please check your connection.')
+    else setNotice('You have been signed out.')
+    navigate('welcome')
+  }
 
   const grades = division === 'Junior School'
     ? ['Grade 7', 'Grade 8', 'Grade 9']
@@ -515,9 +597,16 @@ function App() {
           <button onClick={() => navigate('tertiary')}>University</button>
         </nav>
 
-        <button className="header-enter" onClick={() => navigate('gateway')}>
-          Enter STEMORA →
-        </button>
+        {authUser ? (
+          <div className="header-account">
+            <span className="header-account-name">{authUser.user_metadata?.display_name || authUser.email}</span>
+            <button className="header-enter" onClick={handleSignOut}>Sign out</button>
+          </div>
+        ) : (
+          <button className="header-enter" onClick={() => navigate('gateway')}>
+            Enter STEMORA →
+          </button>
+        )}
       </header>
     )
   }
@@ -1371,34 +1460,68 @@ function App() {
 
     return (
       <PageShell>
-        <div className="gateway-panel">
-          <div className="gateway-mascot">
-            {signup ? '🌟' : '👋'}
-          </div>
-
+        <div className="gateway-panel account-panel">
+          <div className="gateway-mascot">{signup ? '🌟' : '👋'}</div>
           <span className="eyebrow">STEMORA LEARNER ACCOUNTS</span>
+          <h1>{signup ? 'Your journey begins.' : 'Welcome back.'}</h1>
+          <p>{signup
+            ? 'Create your learner account and begin building your learning journey.'
+            : 'Sign in to continue your learning journey.'}</p>
 
-          <h1>
-            {signup ? 'Your journey begins.' : 'Welcome back.'}
-          </h1>
+          {authLoading ? (
+            <div className="notice-panel"><p>Checking your account session…</p></div>
+          ) : authUser ? (
+            <div className="notice-panel">
+              <strong>You’re signed in, {authUser.user_metadata?.display_name || 'learner'}.</strong>
+              <p>Your STEMORA account is active on this device.</p>
+              <button className="primary-button full-button" onClick={() => navigate('curriculum')}>Explore the curriculum →</button>
+              <button className="secondary-button full-button" onClick={handleSignOut}>Sign out</button>
+            </div>
+          ) : (
+            <form className="account-form" onSubmit={signup ? handleSignUp : handleSignIn}>
+              {signup && (
+                <label>
+                  Display name
+                  <input type="text" value={displayName}
+                    onChange={event => setDisplayName(event.target.value)}
+                    placeholder="What should STEMORA call you?"
+                    autoComplete="name" minLength="2" maxLength="60" required />
+                </label>
+              )}
+              <label>
+                Email address
+                <input type="email" value={authEmail}
+                  onChange={event => setAuthEmail(event.target.value)}
+                  placeholder="you@example.com" autoComplete="email" required />
+              </label>
+              <label>
+                Password
+                <input type="password" value={authPassword}
+                  onChange={event => setAuthPassword(event.target.value)}
+                  placeholder={signup ? 'At least 8 characters' : 'Enter your password'}
+                  autoComplete={signup ? 'new-password' : 'current-password'}
+                  minLength={signup ? 8 : undefined} required />
+              </label>
+              {authError && <p className="account-feedback account-error" role="alert">{authError}</p>}
+              {authMessage && <p className="account-feedback account-success" role="status">{authMessage}</p>}
+              <button className="primary-button full-button" type="submit" disabled={authBusy}>
+                {authBusy ? 'Please wait…' : signup ? 'Create learner account ✦' : 'Sign in →'}
+              </button>
+            </form>
+          )}
 
-          <p>
-            {signup
-              ? 'Create a learner profile and make your learning journey your own.'
-              : 'Continue your learning journey.'}
-          </p>
-
-          <div className="notice-panel">
-            <strong>Account system under development.</strong>
-            <p>
-              Secure registration, sign-in and learner profiles are not
-              connected yet. This preview does not create or save accounts.
+          {!authUser && !authLoading && (
+            <p className="account-switch">
+              {signup ? 'Already have an account?' : 'New to STEMORA?'}{' '}
+              <button type="button" onClick={() => {
+                setAuthError('')
+                setAuthMessage('')
+                setAuthPassword('')
+                navigate(signup ? 'signin' : 'signup')
+              }}>{signup ? 'Sign in' : 'Create an account'}</button>
             </p>
-          </div>
-
-          <BackButton destination="gateway">
-            ← Back to options
-          </BackButton>
+          )}
+          <BackButton destination="gateway">← Back to options</BackButton>
         </div>
       </PageShell>
     )
