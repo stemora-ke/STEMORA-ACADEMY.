@@ -1079,6 +1079,13 @@ function App() {
         ),
       0,
     )
+    const hasLessonAllocations =
+      strands.length > 0 &&
+      strands.every((strand) =>
+        (strand.subStrands || []).every((subStrand) =>
+          Number.isFinite(subStrand.lessons),
+        ),
+      )
 
     return (
       <PageShell>
@@ -1107,8 +1114,8 @@ function App() {
               <small>Sub-strands</small>
             </div>
             <div>
-              🎯 <strong>{lessonCount}</strong>
-              <small>Lessons</small>
+              🎯 <strong>{hasLessonAllocations ? lessonCount : '—'}</strong>
+              <small>{hasLessonAllocations ? 'Suggested lessons' : 'Lesson data pending'}</small>
             </div>
           </div>
         </section>
