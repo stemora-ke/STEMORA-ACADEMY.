@@ -386,7 +386,7 @@ export const curriculumData = {
   }
 }
 
-  }
+  },
   senior: {
     "Grade 10": {
       "Biology": {
