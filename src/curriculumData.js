@@ -190,11 +190,75 @@ export const curriculumData = {
   },
   "Integrated Science": {
     officialSource: "https://drive.google.com/file/d/1RpqZRmeMywbc1Tya0_x-tNJBs75Gy0-v/preview",
-    strands: []
+    strands: [
+      {
+        name: "1.0 Mixtures, Elements and Compounds",
+        subStrands: [
+          { name: "1.1 Elements and Compounds", lessons: 18 },
+          { name: "1.2 Physical and Chemical Changes", lessons: 22 },
+          { name: "1.3 Classes of Fire", lessons: 20 }
+        ]
+      },
+      {
+        name: "2.0 Living Things and the Environment",
+        subStrands: [
+          { name: "2.1 The Cell", lessons: 20 },
+          { name: "2.2 Movement of Materials In and Out of the Cell", lessons: 16 },
+          { name: "2.3 Reproduction in Human Beings", lessons: 18 }
+        ]
+      },
+      {
+        name: "3.0 Force and Energy",
+        subStrands: [
+          { name: "3.1 Transformation of Energy", lessons: 20 },
+          { name: "3.2 Pressure", lessons: 16 }
+        ]
+      }
+    ]
   },
   "Pre-Technical Studies": {
     officialSource: "https://drive.google.com/file/d/1Cvh2JSBlrHU4z4FKt7uVMgTMXEWq9jdu/preview",
-    strands: []
+    strands: [
+      {
+        name: "1.0 Foundations of Pre-Technical Studies",
+        subStrands: [
+          { name: "1.1 Fire Safety", lessons: 7 },
+          { name: "1.2 Data Safety", lessons: 11 }
+        ]
+      },
+      {
+        name: "2.0 Communication",
+        subStrands: [
+          { name: "2.1 Plane Geometry", lessons: 4 },
+          { name: "2.2 Dimensioning", lessons: 7 },
+          { name: "2.3 Plain Scale Drawing", lessons: 6 },
+          { name: "2.4 Visual Programming", lessons: 14 }
+        ]
+      },
+      {
+        name: "3.0 Materials for Production",
+        subStrands: [
+          { name: "3.1 Composite Materials", lessons: 7 },
+          { name: "3.2 Ceramics", lessons: 7 }
+        ]
+      },
+      {
+        name: "4.0 Tools and Production",
+        subStrands: [
+          { name: "4.1 Cutting Tools", lessons: 15 },
+          { name: "4.2 Computer Software", lessons: 6 }
+        ]
+      },
+      {
+        name: "5.0 Entrepreneurship",
+        subStrands: [
+          { name: "5.1 Bookkeeping", lessons: 12 },
+          { name: "5.2 Income and Budgeting", lessons: 9 },
+          { name: "5.3 Marketing Goods and Services", lessons: 8 },
+          { name: "5.4 Distribution of Goods and Services", lessons: 7 }
+        ]
+      }
+    ]
   }
 },
 
