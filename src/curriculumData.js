@@ -268,8 +268,33 @@ export const curriculumData = {
     strands: []
   },
   "Integrated Science": {
-    officialSource: "https://drive.google.com/file/d/18QAC1qZzTWQv4vso-y1c5qaY9YxeSaUp/preview",
-    strands: []
+    officialSource: "https://kicd.ac.ke/wp-content/uploads/2024/06/Integrated-Science-Grade-9-Design-Formatted-April-2024.pdf",
+    strands: [
+      {
+        name: "1.0 Mixtures, Elements and Compounds",
+        subStrands: [
+          { name: "1.1 Structure of the Atom", lessons: 14 },
+          { name: "1.2 Metals and Alloys", lessons: 16 },
+          { name: "1.3 Water Hardness", lessons: 14 }
+        ]
+      },
+      {
+        name: "2.0 Living Things and the Environment",
+        subStrands: [
+          { name: "2.1 Nutrition in Plants", lessons: 18 },
+          { name: "2.2 Nutrition in Animals", lessons: 16 },
+          { name: "2.3 Reproduction in Plants", lessons: 20 },
+          { name: "2.4 The Interdependence of Life", lessons: 18 }
+        ]
+      },
+      {
+        name: "3.0 Force and Energy",
+        subStrands: [
+          { name: "3.1 Curved Mirrors", lessons: 18 },
+          { name: "3.2 Waves", lessons: 16 }
+        ]
+      }
+    ]
   },
   "Pre-Technical Studies": {
     officialSource: "https://drive.google.com/file/d/1sHIe4eN9oE8ojrjBPojqHj7YIdYdFWzP/preview",
