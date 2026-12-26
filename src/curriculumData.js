@@ -387,4 +387,133 @@ export const curriculumData = {
 }
 
   }
+  senior: {
+    "Grade 10": {
+      "Biology": {
+        officialSource: "https://drive.google.com/file/d/146apd-v5RRjkag1oqn214pPStKsSIanK/preview",
+        strands: [
+          {
+            name: "1.0 Cell Biology and Biodiversity",
+            subStrands: [
+              { name: "1.1 Introduction to Biology" },
+              { name: "1.2 Specimen Collection and Preservation" },
+              { name: "1.3 Cell Structure and Specialisation" },
+              { name: "1.4 Chemicals of Life" }
+            ]
+          },
+          {
+            name: "2.0 Anatomy and Physiology of Plants",
+            subStrands: [
+              { name: "2.1 Nutrition" },
+              { name: "2.2 Transport" },
+              { name: "2.3 Gaseous Exchange and Respiration" }
+            ]
+          },
+          {
+            name: "3.0 Anatomy and Physiology of Animals",
+            subStrands: [
+              { name: "3.1 Nutrition" },
+              { name: "3.2 Transport" },
+              { name: "3.3 Gaseous Exchange and Respiration" }
+            ]
+          }
+        ]
+      },
+      "Chemistry": {
+        officialSource: "https://drive.google.com/file/d/1R293rOfFoxio7GqwY-mVAolmLDnnHnQ2/preview",
+        strands: [
+          {
+            name: "1.0 Inorganic Chemistry",
+            subStrands: [
+              { name: "1.1 Introduction to Chemistry" },
+              { name: "1.2 The Atom" },
+              { name: "1.3 The Periodic Table" },
+              { name: "1.4 Chemical Bonding" },
+              { name: "1.5 Periodicity" }
+            ]
+          },
+          {
+            name: "2.0 Physical Chemistry",
+            subStrands: [
+              { name: "2.1 Acids and Bases" },
+              { name: "2.2 Introduction to Salts" }
+            ]
+          },
+          {
+            name: "3.0 Organic Chemistry",
+            subStrands: []
+          }
+        ]
+      },
+      "Core Mathematics": {
+        officialSource: "https://drive.google.com/file/d/1XwcFQpw5J29rryJUjwJwpd1Py5PWDpqu/preview",
+        strands: [
+          {
+            name: "1.0 Numbers and Algebra",
+            subStrands: [
+              { name: "1.1 Real Numbers" },
+              { name: "1.2 Indices and Logarithms" },
+              { name: "1.3 Quadratic Expressions and Equations I" }
+            ]
+          },
+          {
+            name: "2.0 Measurements and Geometry",
+            subStrands: [
+              { name: "2.1 Similarity and Enlargement" },
+              { name: "2.2 Reflection and Congruence" },
+              { name: "2.3 Rotation" },
+              { name: "2.4 Trigonometry I" }
+            ]
+          },
+          {
+            name: "3.0 Statistics and Probability",
+            subStrands: [
+              { name: "3.1 Statistics I" },
+              { name: "3.2 Probability I" }
+            ]
+          }
+        ]
+      },
+      "Physics": {
+        officialSource: "https://drive.google.com/file/d/1vBYR4lx-zLtdjAe3n9FCJv7D0wiLhAGc/preview",
+        strands: [
+          {
+            name: "1.0 Mechanics and Thermal Physics",
+            subStrands: [
+              { name: "1.1 Introduction to Physics" },
+              { name: "1.2 Pressure" },
+              { name: "1.3 Mechanical Properties of Materials" },
+              { name: "1.4 Temperature and Thermal Expansion" },
+              { name: "1.5 Moments and Equilibrium" },
+              { name: "1.6 Energy, Work, Power and Machines" }
+            ]
+          },
+          {
+            name: "2.0 Waves and Optics",
+            subStrands: [
+              { name: "2.1 Properties of Waves" },
+              { name: "2.2 Radioactivity and Stability of Isotopes" }
+            ]
+          },
+          {
+            name: "3.0 Electricity and Magnetism",
+            subStrands: [
+              { name: "3.1 Electrostatics" },
+              { name: "3.2 Current Electricity" },
+              { name: "3.3 Introduction to Electronics" }
+            ]
+          },
+          {
+            name: "4.0 Environmental and Space Physics",
+            subStrands: [
+              { name: "4.1 Greenhouse Effect and Climate Change" },
+              { name: "4.2 Introduction to Space Physics" }
+            ]
+          }
+        ]
+      }
+    },
+    "Grade 11": {},
+    "Grade 12": {}
+  },
 };
