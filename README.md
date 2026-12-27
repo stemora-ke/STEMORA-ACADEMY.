@@ -97,3 +97,10 @@ STEMORA includes 100 original, internally written study reflections. A learner s
 ## Practice question formats
 
 Practice Lab supports multiple-choice questions with four options and short-answer questions with an expected answer. Both formats require an explanation so learners can review the reasoning after submitting an answer. The current question bank is learner-created; it is not an official or preloaded KICD exam question bank.
+
+
+## Learn Space and Mastery Dashboard
+
+The Solo Study workspace now includes a guided Learn Space with four active-learning stages: prior knowledge, learner-written explanation, worked example/reasoning, and retrieval reflection. Drafts are saved locally per learner and topic. The learner can record a topic checkpoint after studying; a checkpoint is a coverage signal, not a guarantee of mastery. Learn Space is currently a guided note-and-retrieval workspace, not a claim that every topic already has a fully authored lesson.
+
+The Mastery Dashboard brings together the currently selected subject's curriculum checkpoint completion, recorded study time, Revision Studio flashcard/note counts, Practice Lab question/attempt counts, and open planner tasks. It reads local browser records for the current account/device. Cross-device analytics and a deeper mastery model require further verified account-level data integration.
