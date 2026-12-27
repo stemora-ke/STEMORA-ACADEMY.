@@ -311,14 +311,18 @@ function getYouTubeVideoId(value) {
   if (!value) return ''
   try {
     const url = new URL(value)
-    const host = url.hostname.replace(/^www\\./, '').toLowerCase()
+    let host = url.hostname.toLowerCase()
+    if (host.startsWith('www.')) host = host.slice(4)
     let id = ''
 
     if (host === 'youtu.be') {
       id = url.pathname.split('/').filter(Boolean)[0] || ''
     } else if (['youtube.com', 'm.youtube.com', 'music.youtube.com', 'youtube-nocookie.com'].includes(host)) {
       if (url.pathname === '/watch') id = url.searchParams.get('v') || ''
-      else if (/^\\/(embed|shorts|live)\\//.test(url.pathname)) id = url.pathname.split('/')[2] || ''
+      else {
+        const parts = url.pathname.split('/').filter(Boolean)
+        if (['embed', 'shorts', 'live'].includes(parts[0])) id = parts[1] || ''
+      }
     }
 
     return /^[a-zA-Z0-9_-]{11}$/.test(id) ? id : ''
@@ -331,7 +335,9 @@ function isSecureAudioUrl(value) {
   if (!value) return true
   try {
     const url = new URL(value)
-    return url.protocol === 'https:' && /\\.(mp3|m4a|aac|ogg|wav)$/i.test(url.pathname)
+    const path = url.pathname.toLowerCase()
+    const supportedExtension = ['.mp3', '.m4a', '.aac', '.ogg', '.wav'].some(extension => path.endsWith(extension))
+    return url.protocol === 'https:' && supportedExtension
   } catch {
     return false
   }
@@ -851,6 +857,7 @@ function App() {
 
           <div className="welcome-nav-links">
             <button onClick={() => navigate('discover')}>Discover</button>
+            <button onClick={() => navigate('solo')}>Solo Study</button>
             <button onClick={() => navigate('curriculum')}>Explore</button>
             <button onClick={() => navigate('community')}>Community</button>
             <button onClick={() => navigate('create')}>Create</button>
@@ -1881,7 +1888,6 @@ function App() {
             )}
           </section>
 
-          {soloLoading && <div className="solo-loading solo-bottom-loading">Refreshing your saved study data…</div>}
           <div className="solo-bottom-actions">
             <button className="secondary-button" onClick={() => navigate('curriculum')}>Open curriculum navigator →</button>
             <button className="secondary-button" onClick={() => navigate('discover')}>Back to discovery</button>
