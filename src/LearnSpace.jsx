@@ -11,25 +11,28 @@ export default function LearnSpace({ division, grade, subject, topicItems = [], 
   const storageKey = selected ? makeKey(owner, division, grade, subject, selected.topic_key) : ''
   const [draft, setDraft] = useState({})
   const [saved, setSaved] = useState(false)
+  const [loadedStorageKey, setLoadedStorageKey] = useState('')
   const [confidence, setConfidence] = useState('3')
   const [activeStage, setActiveStage] = useState(0)
 
   useEffect(() => {
     if (!storageKey) return
+    setLoadedStorageKey('')
     const data = readDraft(storageKey)
     setDraft(data)
     setConfidence(data.confidence || '3')
     setSaved(false)
     setActiveStage(0)
+    setLoadedStorageKey(storageKey)
   }, [storageKey])
 
   useEffect(() => {
-    if (!storageKey) return
+    if (!storageKey || loadedStorageKey !== storageKey) return
     try {
       localStorage.setItem(storageKey, JSON.stringify({ ...draft, confidence, updatedAt: new Date().toISOString() }))
       setSaved(true)
     } catch { setSaved(false) }
-  }, [storageKey, draft, confidence])
+  }, [storageKey, loadedStorageKey, draft, confidence])
 
   const stages = useMemo(() => [
     { number: '01', title: 'Orient', subtitle: 'Connect to what you already know.', prompt: 'Before opening a book, write what you already know or suspect about this topic.', field: 'priorKnowledge', placeholder: 'My starting point…', accent: 'violet' },
