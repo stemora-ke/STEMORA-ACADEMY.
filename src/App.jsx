@@ -1655,10 +1655,14 @@ function App() {
     }
 
     async function deletePlanTask(id) {
-      setSoloPlanTasks(previous => previous.filter(task => task.id !== id))
+      const task = soloPlanTasks.find(item => item.id === id)
+      setSoloPlanTasks(previous => previous.filter(item => item.id !== id))
       if (authUser?.id) {
         const { error } = await supabase.from('study_plan_tasks').delete({ id, learner_id: authUser.id })
-        if (error) setSoloFeedback('The task was removed from this device, but cloud deletion could not be confirmed.')
+        if (error && task) {
+          setSoloPlanTasks(previous => mergeStudyPlanTasks([...previous, task]))
+          setSoloFeedback('Cloud deletion could not be confirmed, so the task has been restored.')
+        }
       }
     }
 
