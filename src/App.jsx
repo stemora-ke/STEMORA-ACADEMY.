@@ -272,6 +272,84 @@ const tertiaryFeatures = [
   }
 ]
 
+
+const STUDY_STATE_PREFIX = 'stemora_solo_study_'
+const ACTIVE_SESSION_PREFIX = 'stemora_solo_active_'
+
+function readStudyState(storageKey) {
+  try {
+    return JSON.parse(localStorage.getItem(storageKey) || 'null') || {}
+  } catch {
+    return {}
+  }
+}
+
+function localDayKey(value) {
+  const date = new Date(value)
+  const year = date.getFullYear()
+  const month = String(date.getMonth() + 1).padStart(2, '0')
+  const day = String(date.getDate()).padStart(2, '0')
+  return `${year}-${month}-${day}`
+}
+
+function formatStopwatch(totalSeconds) {
+  const safeSeconds = Math.max(0, Math.floor(totalSeconds))
+  const hours = String(Math.floor(safeSeconds / 3600)).padStart(2, '0')
+  const minutes = String(Math.floor((safeSeconds % 3600) / 60)).padStart(2, '0')
+  const seconds = String(safeSeconds % 60).padStart(2, '0')
+  return `${hours}:${minutes}:${seconds}`
+}
+
+function formatStudyTime(totalSeconds) {
+  const hours = Math.floor(totalSeconds / 3600)
+  const minutes = Math.floor((totalSeconds % 3600) / 60)
+  if (hours > 0) return `${hours}h ${minutes}m`
+  return `${minutes}m`
+}
+
+function getYouTubeVideoId(value) {
+  if (!value) return ''
+  try {
+    const url = new URL(value)
+    const host = url.hostname.replace(/^www\\./, '').toLowerCase()
+    let id = ''
+
+    if (host === 'youtu.be') {
+      id = url.pathname.split('/').filter(Boolean)[0] || ''
+    } else if (['youtube.com', 'm.youtube.com', 'music.youtube.com', 'youtube-nocookie.com'].includes(host)) {
+      if (url.pathname === '/watch') id = url.searchParams.get('v') || ''
+      else if (/^\\/(embed|shorts|live)\\//.test(url.pathname)) id = url.pathname.split('/')[2] || ''
+    }
+
+    return /^[a-zA-Z0-9_-]{11}$/.test(id) ? id : ''
+  } catch {
+    return ''
+  }
+}
+
+function isSecureAudioUrl(value) {
+  if (!value) return true
+  try {
+    const url = new URL(value)
+    return url.protocol === 'https:' && /\\.(mp3|m4a|aac|ogg|wav)$/i.test(url.pathname)
+  } catch {
+    return false
+  }
+}
+
+const soloSubjectColors = {
+  Biology: '#65D98A',
+  Chemistry: '#FF75C8',
+  Physics: '#68B9FF',
+  Mathematics: '#38D9F5',
+  'Core Mathematics': '#38D9F5',
+  'Essential Mathematics': '#38D9F5',
+  'Integrated Science': '#65D98A',
+  'Pre-Technical Studies': '#FBBF24',
+  'Computer Studies': '#B58CFF',
+  Agriculture: '#A3E635',
+}
+
 function App() {
   const [screen, setScreen] = useState('intro')
   const [division, setDivision] = useState('')
@@ -288,6 +366,21 @@ function App() {
   const [displayName, setDisplayName] = useState('')
   const [authEmail, setAuthEmail] = useState('')
   const [authPassword, setAuthPassword] = useState('')
+  const [soloDivision, setSoloDivision] = useState(division || 'Junior School')
+  const [soloGrade, setSoloGrade] = useState(grade || (division === 'Senior School' ? 'Grade 10' : 'Grade 7'))
+  const [soloSubject, setSoloSubject] = useState(subject?.name || (division === 'Senior School' ? 'Biology' : 'Mathematics'))
+  const [soloTopicProgress, setSoloTopicProgress] = useState({})
+  const [soloSessions, setSoloSessions] = useState([])
+  const [soloPreferences, setSoloPreferences] = useState({ youtubeUrl: '', audioUrl: '' })
+  const [soloYoutubeDraft, setSoloYoutubeDraft] = useState('')
+  const [soloAudioDraft, setSoloAudioDraft] = useState('')
+  const [soloLoading, setSoloLoading] = useState(false)
+  const [soloReady, setSoloReady] = useState(false)
+  const [soloOwnerId, setSoloOwnerId] = useState(null)
+  const [soloSyncStatus, setSoloSyncStatus] = useState('local')
+  const [soloFeedback, setSoloFeedback] = useState('')
+  const [sessionStartedAt, setSessionStartedAt] = useState(null)
+  const [timerNow, setTimerNow] = useState(Date.now())
 
   useEffect(() => {
     let active = true
@@ -299,6 +392,111 @@ function App() {
     })
     return () => { active = false }
   }, [])
+ 
+  useEffect(() => {
+    if (screen !== 'solo') return undefined
+    let active = true
+
+    async function loadSoloStudy() {
+      const ownerId = authUser?.id || 'guest'
+      const storageKey = `${STUDY_STATE_PREFIX}${ownerId}`
+      const activeSessionKey = `${ACTIVE_SESSION_PREFIX}${ownerId}`
+      setSoloOwnerId(null)
+      setSoloReady(false)
+      setSoloLoading(true)
+      setSoloFeedback('')
+
+      const localState = readStudyState(storageKey)
+      if (active) {
+        setSoloTopicProgress(localState.topicProgress || {})
+        setSoloSessions(Array.isArray(localState.sessions) ? localState.sessions : [])
+        const preferences = localState.preferences || { youtubeUrl: '', audioUrl: '' }
+        setSoloPreferences(preferences)
+        setSoloYoutubeDraft(preferences.youtubeUrl || '')
+        setSoloAudioDraft(preferences.audioUrl || '')
+        try {
+          const activeSession = localStorage.getItem(activeSessionKey)
+          setSessionStartedAt(activeSession || null)
+        } catch {
+          setSessionStartedAt(null)
+        }
+        setSoloOwnerId(ownerId)
+      }
+
+      if (!authUser?.id) {
+        if (active) {
+          setSoloSyncStatus('local')
+          setSoloLoading(false)
+          setSoloReady(true)
+        }
+        return
+      }
+
+      setSoloSyncStatus('syncing')
+      try {
+        const [progressResult, sessionsResult, preferencesResult] = await Promise.all([
+          supabase.from('topic_progress').select('*', { learner_id: authUser.id }, { order: 'updated_at.desc', limit: 2000 }),
+          supabase.from('study_sessions').select('*', { learner_id: authUser.id }, { order: 'started_at.desc', limit: 500 }),
+          supabase.from('study_preferences').select('*', { learner_id: authUser.id }, { limit: 1 }),
+        ])
+
+        const syncError = progressResult.error || sessionsResult.error || preferencesResult.error
+        if (syncError) {
+          throw syncError
+        }
+
+        if (!active) return
+        const progressMap = Object.fromEntries(
+          (progressResult.data || []).map(row => [row.topic_key, Boolean(row.completed)]),
+        )
+        const remoteSessions = sessionsResult.data || []
+        const preferenceRow = preferencesResult.data?.[0]
+        const remotePreferences = {
+          youtubeUrl: preferenceRow?.youtube_url || '',
+          audioUrl: preferenceRow?.audio_url || '',
+        }
+        setSoloTopicProgress(progressMap)
+        setSoloSessions(remoteSessions)
+        setSoloPreferences(remotePreferences)
+        setSoloYoutubeDraft(remotePreferences.youtubeUrl)
+        setSoloAudioDraft(remotePreferences.audioUrl)
+        setSoloSyncStatus('synced')
+      } catch (error) {
+        if (!active) return
+        setSoloSyncStatus('local')
+        setSoloFeedback('Cloud sync is not available yet. Your work is being kept on this device; run the Solo Study database setup to enable account syncing.')
+      } finally {
+        if (active) {
+          setSoloLoading(false)
+          setSoloReady(true)
+        }
+      }
+    }
+
+    loadSoloStudy()
+    return () => { active = false }
+  }, [screen, authUser?.id])
+
+  useEffect(() => {
+    if (!soloReady || !soloOwnerId || soloOwnerId !== (authUser?.id || 'guest')) return
+    const storageKey = `${STUDY_STATE_PREFIX}${soloOwnerId}`
+    try {
+      localStorage.setItem(storageKey, JSON.stringify({
+        topicProgress: soloTopicProgress,
+        sessions: soloSessions,
+        preferences: soloPreferences,
+      }))
+    } catch {
+      setSoloFeedback('This browser could not save more local study data. Please check available device storage.')
+    }
+  }, [soloReady, soloOwnerId, authUser?.id, soloTopicProgress, soloSessions, soloPreferences])
+
+  useEffect(() => {
+    if (!sessionStartedAt) return undefined
+    setTimerNow(Date.now())
+    const interval = window.setInterval(() => setTimerNow(Date.now()), 1000)
+    return () => window.clearInterval(interval)
+  }, [sessionStartedAt])
 
   async function handleSignUp(event) {
     event.preventDefault()
@@ -592,6 +790,7 @@ function App() {
         <nav className="world-nav">
           <button onClick={() => navigate('discover')}>Discover</button>
           <button onClick={() => navigate('curriculum')}>Explore</button>
+          <button onClick={() => navigate('solo')}>Solo Study</button>
           <button onClick={() => navigate('create')}>Create</button>
           <button onClick={() => navigate('community')}>Community</button>
           <button onClick={() => navigate('tertiary')}>University</button>
@@ -903,7 +1102,7 @@ function App() {
               style={{ '--card-accent': item.color }}
               onClick={() => {
                 if (
-                  ['curriculum', 'community', 'create', 'tertiary'].includes(item.action)
+                  ['curriculum', 'community', 'create', 'tertiary', 'solo'].includes(item.action)
                 ) {
                   navigate(item.action)
                 } else {
@@ -1288,6 +1487,410 @@ function App() {
     )
   }
 
+
+  function SoloStudyScreen() {
+    const divisionKey = soloDivision === 'Junior School' ? 'junior' : 'senior'
+    const gradeOptions = soloDivision === 'Junior School'
+      ? ['Grade 7', 'Grade 8', 'Grade 9']
+      : ['Grade 10', 'Grade 11', 'Grade 12']
+    const catalogueSubjects = curriculumCatalog?.[divisionKey]?.[soloGrade] || []
+    const availableSubjects = catalogueSubjects.map(entry => entry.name)
+    const selectedSubjectData = curriculumData?.[divisionKey]?.[soloGrade]?.[soloSubject]
+    const strands = selectedSubjectData?.strands || []
+    const topicItems = strands.flatMap(strand =>
+      (strand.subStrands || []).map(subStrand => ({
+        topic_key: [divisionKey, soloGrade, soloSubject, strand.name, subStrand.name].join('::'),
+        division: soloDivision,
+        grade: soloGrade,
+        subject: soloSubject,
+        strand_name: strand.name,
+        sub_strand_name: subStrand.name,
+      })),
+    )
+    const completedTopics = topicItems.filter(topic => soloTopicProgress[topic.topic_key]).length
+    const topicPercent = topicItems.length ? Math.round((completedTopics / topicItems.length) * 100) : 0
+    const totalSeconds = soloSessions.reduce((total, session) => total + Number(session.duration_seconds || 0), 0)
+    const activeSeconds = sessionStartedAt
+      ? Math.max(0, Math.floor((timerNow - new Date(sessionStartedAt).getTime()) / 1000))
+      : 0
+    const todayKey = localDayKey(new Date())
+    const todaySeconds = soloSessions
+      .filter(session => localDayKey(session.started_at) === todayKey)
+      .reduce((total, session) => total + Number(session.duration_seconds || 0), 0)
+    const activityDays = Array.from({ length: 7 }, (_, index) => {
+      const date = new Date()
+      date.setHours(0, 0, 0, 0)
+      date.setDate(date.getDate() - (6 - index))
+      const key = localDayKey(date)
+      const seconds = soloSessions
+        .filter(session => localDayKey(session.started_at) === key)
+        .reduce((total, session) => total + Number(session.duration_seconds || 0), 0)
+      return { key, label: date.toLocaleDateString('en', { weekday: 'short' }), minutes: Math.round(seconds / 60) }
+    })
+    const maxActivity = Math.max(30, ...activityDays.map(day => day.minutes))
+    const activeDays = new Set(soloSessions.map(session => localDayKey(session.started_at)))
+    const streakCursor = new Date()
+    streakCursor.setHours(0, 0, 0, 0)
+    if (!activeDays.has(localDayKey(streakCursor))) streakCursor.setDate(streakCursor.getDate() - 1)
+    let studyStreak = 0
+    while (activeDays.has(localDayKey(streakCursor)) && studyStreak < 365) {
+      studyStreak += 1
+      streakCursor.setDate(streakCursor.getDate() - 1)
+    }
+    const youtubeId = getYouTubeVideoId(soloPreferences.youtubeUrl)
+    const subjectAccent = soloSubjectColors[soloSubject] || '#B58CFF'
+
+    async function handleTopicToggle(topic) {
+      const completed = !soloTopicProgress[topic.topic_key]
+      setSoloTopicProgress(previous => ({ ...previous, [topic.topic_key]: completed }))
+      setSoloFeedback('')
+      if (!authUser?.id) return
+
+      const { error } = await supabase.from('topic_progress').upsert({
+        learner_id: authUser.id,
+        ...topic,
+        completed,
+        updated_at: new Date().toISOString(),
+      }, { onConflict: 'learner_id,topic_key' })
+
+      if (error) {
+        setSoloSyncStatus('local')
+        setSoloFeedback('This topic was saved on this device, but cloud syncing needs the Solo Study database setup.')
+      } else {
+        setSoloSyncStatus('synced')
+      }
+    }
+
+    async function handleSaveMedia(event) {
+      event.preventDefault()
+      setSoloFeedback('')
+      const youtubeUrl = soloYoutubeDraft.trim()
+      const audioUrl = soloAudioDraft.trim()
+
+      if (youtubeUrl && !getYouTubeVideoId(youtubeUrl)) {
+        setSoloFeedback('Please enter a valid YouTube video link, or clear the field to remove it.')
+        return
+      }
+      if (!isSecureAudioUrl(audioUrl)) {
+        setSoloFeedback('For audio, use a secure HTTPS link to a direct MP3, M4A, AAC, OGG or WAV file.')
+        return
+      }
+
+      const preferences = { youtubeUrl, audioUrl }
+      setSoloPreferences(preferences)
+      if (!authUser?.id) {
+        setSoloFeedback('Your media preferences are saved on this device. Sign in to sync them with your account.')
+        return
+      }
+
+      const { error } = await supabase.from('study_preferences').upsert({
+        learner_id: authUser.id,
+        youtube_url: youtubeUrl || null,
+        audio_url: audioUrl || null,
+        updated_at: new Date().toISOString(),
+      }, { onConflict: 'learner_id' })
+
+      if (error) {
+        setSoloSyncStatus('local')
+        setSoloFeedback('Your media preferences are saved on this device, but cloud syncing needs the Solo Study database setup.')
+      } else {
+        setSoloSyncStatus('synced')
+        setSoloFeedback('Your study atmosphere has been saved to your account.')
+      }
+    }
+
+    function startStudySession() {
+      const startedAt = new Date().toISOString()
+      setSessionStartedAt(startedAt)
+      setTimerNow(Date.now())
+      try {
+        localStorage.setItem(`${ACTIVE_SESSION_PREFIX}${authUser?.id || 'guest'}`, startedAt)
+      } catch {
+        setSoloFeedback('The timer is running, but this browser could not remember the active session after a refresh.')
+      }
+    }
+
+    async function finishStudySession() {
+      if (!sessionStartedAt) return
+      const endedAt = new Date()
+      const startedAt = new Date(sessionStartedAt)
+      const durationSeconds = Math.max(1, Math.floor((endedAt.getTime() - startedAt.getTime()) / 1000))
+      const session = {
+        id: `local-${endedAt.getTime()}`,
+        division: soloDivision,
+        grade: soloGrade,
+        subject: soloSubject,
+        duration_seconds: durationSeconds,
+        started_at: startedAt.toISOString(),
+        ended_at: endedAt.toISOString(),
+      }
+
+      setSoloSessions(previous => [session, ...previous])
+      setSessionStartedAt(null)
+      try {
+        localStorage.removeItem(`${ACTIVE_SESSION_PREFIX}${authUser?.id || 'guest'}`)
+      } catch {
+        // The session is still retained in React state and the local study record.
+      }
+
+      if (!authUser?.id) {
+        setSoloFeedback('Study session saved on this device. Sign in to sync your statistics across devices.')
+        return
+      }
+
+      const { error } = await supabase.from('study_sessions').insert({
+        learner_id: authUser.id,
+        division: soloDivision,
+        grade: soloGrade,
+        subject: soloSubject,
+        duration_seconds: durationSeconds,
+        started_at: startedAt.toISOString(),
+        ended_at: endedAt.toISOString(),
+      })
+
+      if (error) {
+        setSoloSyncStatus('local')
+        setSoloFeedback('Study session saved on this device. Cloud syncing needs the Solo Study database setup.')
+      } else {
+        setSoloSyncStatus('synced')
+        setSoloFeedback('Study session saved to your account.')
+      }
+    }
+
+    return (
+      <PageShell>
+        <div className="solo-study-page" style={{ '--solo-accent': subjectAccent }}>
+          <div className="solo-study-heading">
+            <div>
+              <span className="eyebrow">YOUR PERSONAL STUDY UNIVERSE</span>
+              <h1>Make space for <span>deep focus.</span></h1>
+              <p>A calm place to study, track your learning and build momentum — one session at a time.</p>
+            </div>
+            <div className={`solo-sync-pill solo-sync-${soloSyncStatus}`}>
+              <span></span>
+              {soloSyncStatus === 'synced' ? 'Synced to your account' : soloSyncStatus === 'syncing' ? 'Syncing your study data' : 'Saved on this device'}
+            </div>
+          </div>
+
+          <div className="solo-selection-panel">
+            <div className="solo-selection-copy">
+              <span className="solo-section-kicker">TODAY'S LEARNING SPACE</span>
+              <strong>Choose what you're focusing on.</strong>
+              <small>Your selected subject is used for the timer and topic checklist.</small>
+            </div>
+            <label>
+              Division
+              <select value={soloDivision} disabled={Boolean(sessionStartedAt)} onChange={event => {
+                const nextDivision = event.target.value
+                setSoloDivision(nextDivision)
+                setSoloGrade(nextDivision === 'Junior School' ? 'Grade 7' : 'Grade 10')
+                setSoloSubject(nextDivision === 'Junior School' ? 'Mathematics' : 'Biology')
+              }}>
+                <option>Junior School</option>
+                <option>Senior School</option>
+              </select>
+            </label>
+            <label>
+              Grade
+              <select value={soloGrade} disabled={Boolean(sessionStartedAt)} onChange={event => {
+                setSoloGrade(event.target.value)
+                setSoloSubject(event.target.value === 'Grade 10' ? 'Biology' : 'Mathematics')
+              }}>
+                {gradeOptions.map(option => <option key={option}>{option}</option>)}
+              </select>
+            </label>
+            <label>
+              Subject
+              <select value={soloSubject} disabled={Boolean(sessionStartedAt)} onChange={event => setSoloSubject(event.target.value)}>
+                {availableSubjects.map(name => <option key={name}>{name}</option>)}
+              </select>
+            </label>
+          </div>
+
+          {soloLoading && <div className="solo-loading">Opening your study universe and checking saved progress…</div>}
+
+          {!authUser?.id && (
+            <div className="solo-account-note">
+              <span>✦</span>
+              <p><strong>Guest study mode.</strong> Your progress is saved in this browser. <button onClick={() => navigate('signup')}>Create an account</button> to sync it across devices.</p>
+            </div>
+          )}
+
+          {soloFeedback && <div className="solo-feedback" role="status">{soloFeedback}</div>}
+
+          <div className="solo-stat-grid">
+            <article className="solo-stat-card solo-stat-violet">
+              <span className="solo-stat-icon">◷</span>
+              <small>TOTAL STUDY TIME</small>
+              <strong>{formatStudyTime(totalSeconds)}</strong>
+              <span>Across saved sessions</span>
+            </article>
+            <article className="solo-stat-card solo-stat-cyan">
+              <span className="solo-stat-icon">✦</span>
+              <small>SESSIONS COMPLETED</small>
+              <strong>{soloSessions.length}</strong>
+              <span>Recorded study blocks</span>
+            </article>
+            <article className="solo-stat-card solo-stat-pink">
+              <span className="solo-stat-icon">▤</span>
+              <small>TOPICS COMPLETED</small>
+              <strong>{completedTopics}<em> / {topicItems.length}</em></strong>
+              <span>{topicPercent}% of this subject's listed topics</span>
+            </article>
+            <article className="solo-stat-card solo-stat-gold">
+              <span className="solo-stat-icon">✧</span>
+              <small>STUDY STREAK</small>
+              <strong>{studyStreak} <em>{studyStreak === 1 ? 'day' : 'days'}</em></strong>
+              <span>Consecutive active days</span>
+            </article>
+          </div>
+
+          <div className="solo-main-grid">
+            <section className="solo-panel solo-timer-panel">
+              <div className="solo-panel-heading">
+                <div>
+                  <span className="solo-section-kicker">FOCUS TIMER</span>
+                  <h2>One thing at a time.</h2>
+                </div>
+                <span className="solo-live-indicator">{sessionStartedAt ? 'SESSION LIVE' : 'READY WHEN YOU ARE'}</span>
+              </div>
+              <div className={`solo-timer-face ${sessionStartedAt ? 'is-running' : ''}`}>
+                <div className="solo-timer-ring"><span>FOCUS TIME</span><strong>{formatStopwatch(activeSeconds)}</strong><small>{sessionStartedAt ? 'Stay with your task' : 'Your next session starts here'}</small></div>
+              </div>
+              <div className="solo-timer-actions">
+                {!sessionStartedAt ? (
+                  <button className="primary-button solo-start-button" onClick={startStudySession} disabled={soloLoading}>Start studying <span>▶</span></button>
+                ) : (
+                  <button className="primary-button solo-stop-button" onClick={finishStudySession}>Finish session <span>■</span></button>
+                )}
+                <small>{sessionStartedAt ? `Recording ${soloSubject} · ${soloGrade}` : 'Your time is recorded when you finish the session.'}</small>
+              </div>
+              <div className="solo-today-line"><span>Today's recorded time</span><strong>{formatStudyTime(todaySeconds)}</strong></div>
+            </section>
+
+            <section className="solo-panel solo-activity-panel">
+              <div className="solo-panel-heading">
+                <div>
+                  <span className="solo-section-kicker">YOUR CONSISTENCY</span>
+                  <h2>Weekly activity.</h2>
+                </div>
+                <span className="solo-activity-total">{formatStudyTime(activityDays.reduce((total, day) => total + day.minutes * 60, 0))}</span>
+              </div>
+              <p className="solo-muted-copy">Minutes recorded over the last seven days.</p>
+              <div className="solo-week-chart">
+                {activityDays.map(day => (
+                  <div className="solo-week-day" key={day.key}>
+                    <div className="solo-week-bar-track">
+                      <span style={{ height: `${Math.max(day.minutes ? 7 : 3, (day.minutes / maxActivity) * 100)}%` }}></span>
+                    </div>
+                    <strong>{day.minutes || '—'}</strong>
+                    <small>{day.label}</small>
+                  </div>
+                ))}
+              </div>
+              <div className="solo-activity-foot"><span>Today</span><strong>{formatStudyTime(todaySeconds)}</strong></div>
+            </section>
+          </div>
+
+          <section className="solo-panel solo-topic-panel">
+            <div className="solo-panel-heading solo-topic-heading">
+              <div>
+                <span className="solo-section-kicker">CURRICULUM CHECKPOINTS</span>
+                <h2>Your learning progress.</h2>
+                <p className="solo-muted-copy">Tick a sub-strand when you have completed it. Your progress is saved automatically.</p>
+              </div>
+              <div className="solo-topic-progress">
+                <strong>{topicPercent}%</strong>
+                <div><span style={{ width: `${topicPercent}%` }}></span></div>
+                <small>{completedTopics} of {topicItems.length} completed</small>
+              </div>
+            </div>
+
+            {topicItems.length ? (
+              <div className="solo-topic-groups">
+                {strands.map((strand, index) => (
+                  <div className="solo-topic-group" key={strand.name}>
+                    <div className="solo-topic-group-title"><span>{String(index + 1).padStart(2, '0')}</span><strong>{strand.name}</strong></div>
+                    {(strand.subStrands || []).map(subStrand => {
+                      const topic = topicItems.find(item => item.strand_name === strand.name && item.sub_strand_name === subStrand.name)
+                      if (!topic) return null
+                      const completed = Boolean(soloTopicProgress[topic.topic_key])
+                      return (
+                        <label className={`solo-topic-row ${completed ? 'is-complete' : ''}`} key={topic.topic_key}>
+                          <input type="checkbox" checked={completed} onChange={() => handleTopicToggle(topic)} />
+                          <span className="solo-topic-check">{completed ? '✓' : ''}</span>
+                          <span className="solo-topic-name">{subStrand.name}</span>
+                          {subStrand.lessons ? <small>{subStrand.lessons} lessons</small> : null}
+                        </label>
+                      )
+                    })}
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div className="solo-pending-topics">
+                <span>✧</span>
+                <div><strong>Curriculum detail is being added.</strong><p>We have not entered verified strand and sub-strand information for {soloGrade} · {soloSubject} yet. You can still record study sessions while this curriculum is being completed.</p></div>
+              </div>
+            )}
+          </section>
+
+          <section className="solo-panel solo-media-panel">
+            <div className="solo-media-heading">
+              <div>
+                <span className="solo-section-kicker">SET THE ATMOSPHERE</span>
+                <h2>Your background study media.</h2>
+                <p className="solo-muted-copy">Add a YouTube study video and/or a direct audio file link. Playback starts only when you choose it.</p>
+              </div>
+              <span className="solo-media-symbol">♫</span>
+            </div>
+            <form className="solo-media-form" onSubmit={handleSaveMedia}>
+              <label>
+                YouTube video link
+                <input type="url" value={soloYoutubeDraft} onChange={event => setSoloYoutubeDraft(event.target.value)} placeholder="https://www.youtube.com/watch?v=…" />
+                <small>Study with a focus ambience, lecture or background video.</small>
+              </label>
+              <label>
+                Direct audio file link
+                <input type="url" value={soloAudioDraft} onChange={event => setSoloAudioDraft(event.target.value)} placeholder="https://example.com/focus.mp3" />
+                <small>Use a direct HTTPS MP3, M4A, AAC, OGG or WAV link.</small>
+              </label>
+              <button className="primary-button solo-save-media" type="submit">Save media settings</button>
+            </form>
+            {(youtubeId || soloPreferences.audioUrl) && (
+              <div className="solo-media-players">
+                {youtubeId && (
+                  <div className="solo-youtube-player">
+                    <iframe
+                      src={`https://www.youtube-nocookie.com/embed/${youtubeId}?rel=0&modestbranding=1`}
+                      title="Your Solo Study background video"
+                      loading="lazy"
+                      referrerPolicy="strict-origin-when-cross-origin"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                      allowFullScreen
+                    ></iframe>
+                  </div>
+                )}
+                {soloPreferences.audioUrl && (
+                  <div className="solo-audio-player">
+                    <span>♫</span><div><strong>Your study audio</strong><small>Use the player controls to start, pause or adjust the volume.</small></div>
+                    <audio controls loop preload="none" src={soloPreferences.audioUrl}>Your browser does not support audio playback.</audio>
+                  </div>
+                )}
+              </div>
+            )}
+          </section>
+
+          {soloLoading && <div className="solo-loading solo-bottom-loading">Refreshing your saved study data…</div>}
+          <div className="solo-bottom-actions">
+            <button className="secondary-button" onClick={() => navigate('curriculum')}>Open curriculum navigator →</button>
+            <button className="secondary-button" onClick={() => navigate('discover')}>Back to discovery</button>
+          </div>
+        </div>
+      </PageShell>
+    )
+  }
+
   function CreateScreen() {
     const ideas = [
       {
@@ -1532,6 +2135,7 @@ function App() {
   if (screen === 'welcome') return <WelcomeScreen />
   if (screen === 'discover') return <DiscoverScreen />
   if (screen === 'curriculum') return <CurriculumScreen />
+  if (screen === 'solo') return <SoloStudyScreen />
   if (screen === 'tertiary') return <TertiaryScreen />
   if (screen === 'grades') return <GradesScreen />
   if (screen === 'subjects') return <SubjectsScreen />
