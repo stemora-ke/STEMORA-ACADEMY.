@@ -41,7 +41,20 @@ export default function PracticeLab({ division, grade, subject, authUser, onBack
       try {
         const result = await supabase.from('practice_sets').select('*', { learner_id: authUser.id }, { order: 'updated_at.desc', limit: 200 })
         if (result.error) throw result.error
-        if (live) { setSets(result.data || []); setSync('synced') }
+        const remoteSets = result.data || []
+        const mergedSets = [...new Map([...remoteSets, ...local].map(item => [item.id, item])).values()]
+          .sort((left, right) => new Date(right.updated_at || 0) - new Date(left.updated_at || 0))
+        // Preserve and upload guest-created sets when the learner signs in.
+        const localIds = new Set(local.map(item => item.id))
+        const uploads = await Promise.all(mergedSets.filter(item => localIds.has(item.id)).map(item => supabase.from('practice_sets').upsert({
+          id: item.id, learner_id: authUser.id, division: item.division || division,
+          grade: item.grade || grade, subject: item.subject || subject, title: item.title,
+          questions: item.questions || [], attempts: item.attempts || [],
+          created_at: item.created_at || new Date().toISOString(), updated_at: item.updated_at || new Date().toISOString(),
+        }, { onConflict: 'id' })))
+        const uploadError = uploads.find(item => item.error)?.error
+        if (uploadError) throw uploadError
+        if (live) { setSets(mergedSets); setSync('synced') }
       } catch {
         if (live) { setSync('local'); setMessage('Your practice sets are saved on this device. Run the Practice Lab database setup to enable account syncing.') }
       } finally { if (live) setReady(true) }
