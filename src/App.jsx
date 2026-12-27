@@ -107,7 +107,7 @@ const academyCharacters = [
   },
   {
     id: 'asha',
-    name: 'Asha',
+    name: 'Sumeya',
     role: 'Biology Explorer',
     emoji: '👩🏽‍🔬',
     accent: '#65D98A',
@@ -139,7 +139,7 @@ const academyCharacters = [
   },
   {
     id: 'ivy',
-    name: 'Ivy',
+    name: 'Orioki',
     role: 'Academy Custodian',
     emoji: '👩🏽‍💼',
     accent: '#D6A36A',
@@ -181,10 +181,10 @@ const introScenes = [
     kind: 'character',
     eyebrow: 'THE BIOLOGY WORLD',
     title: 'The living world is full of mysteries.',
-    speaker: 'ASHA',
+    speaker: 'SUMEYA',
     role: 'Biology Explorer',
     emoji: '👩🏽‍🔬',
-    dialogue: 'I’m Asha. I love asking how living things work. Come with me and let’s explore the tiny details and big wonders of life.',
+    dialogue: 'I’m Sumeya. I love asking how living things work. Come with me and let’s explore the tiny details and big wonders of life.',
     voice: 'Curious, thoughtful and observant',
     accent: '#65D98A'
   },
@@ -217,10 +217,10 @@ const introScenes = [
     kind: 'character',
     eyebrow: 'MEET YOUR ACADEMY CUSTODIAN',
     title: 'Every great learning world needs a guardian.',
-    speaker: 'IVY',
+    speaker: 'ORIOKI',
     role: 'STEMORA Academy Custodian',
     emoji: '👩🏽‍💼',
-    dialogue: 'I’m Ivy, the Custodian of STEMORA ACADEMY. I help look after this learning community, guide learners and listen when someone needs help. You belong here.',
+    dialogue: 'I’m Orioki, the Custodian of STEMORA ACADEMY. I help look after this learning community, guide learners and listen when someone needs help. You belong here.',
     voice: 'Intelligent, welcoming, confident and authoritative',
     accent: '#D6A36A'
   },
@@ -401,112 +401,109 @@ const soloSubjectColors = {
 
 
 function CharacterFigure({ variant = 'nova', className = '' }) {
-  const isAsha = variant === 'asha'
+  const isSumeya = variant === 'asha'
   const isZuri = variant === 'zuri'
-  const isIvy = variant === 'ivy'
+  const isOrioki = variant === 'ivy'
   const isKito = variant === 'kito'
   const isArrival = variant === 'arrival'
-  const skin = isAsha ? '#9B634B' : isZuri ? '#B87955' : isIvy ? '#A96F50' : isKito ? '#754A35' : '#B87955'
-  const outfit = isAsha ? '#25845D' : isZuri ? '#B94383' : isIvy ? '#403A61' : isKito ? '#286AA8' : '#6851A8'
-  const trim = isAsha ? '#C8F1D9' : isZuri ? '#FFD7EA' : isIvy ? '#D8B98D' : isKito ? '#C5E8FF' : '#E2D4FF'
+  const skin = isSumeya ? '#9B634B' : isZuri ? '#B87955' : isOrioki ? '#A96F50' : isKito ? '#754A35' : '#B87955'
+  const suit = isSumeya ? '#23845E' : isZuri ? '#B83E83' : isOrioki ? '#403A61' : isKito ? '#286AA8' : '#6851A8'
+  const darkSuit = isSumeya ? '#15563F' : isZuri ? '#762650' : isOrioki ? '#292743' : isKito ? '#194B7D' : '#45377E'
+  const trim = isSumeya ? '#C8F1D9' : isZuri ? '#FFE0EF' : isOrioki ? '#E3C99F' : isKito ? '#C5E8FF' : '#E2D4FF'
+  const hair = isOrioki ? '#241722' : isKito ? '#17131A' : '#21151D'
+  const label = isSumeya ? 'Sumeya, Biology Explorer, wearing a teal hijab' : isZuri ? 'Zuri, Chemistry Inventor, wearing a colourful Indian kurta and dupatta' : isOrioki ? 'Orioki, Academy Custodian, with a natural full Afro hairstyle and glasses' : isKito ? 'Kito, Physics Adventurer' : 'Nova, Academy Guide'
 
   if (isArrival) {
     return (
-      <svg className={`stemora-figure stemora-figure-arrival ${className}`} viewBox="0 0 180 260" role="img" aria-label="STEMORA universe illustration">
-        <defs><linearGradient id="arrivalSuit" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#A98AFF"/><stop offset="1" stopColor="#5144A0"/></linearGradient></defs>
-        <circle cx="90" cy="118" r="82" fill="#9B7BFF" opacity=".12"/>
-        <path d="M57 116 Q43 132 38 171 L54 180 L68 143 M123 116 Q137 132 142 171 L126 180 L112 143" fill="#5144A0" stroke="#D9C9FF" strokeWidth="4" strokeLinejoin="round"/>
-        <path d="M69 117 Q90 103 111 117 L119 177 Q90 193 61 177Z" fill="url(#arrivalSuit)" stroke="#D9C9FF" strokeWidth="4"/>
-        <path d="M70 178 L65 224 Q78 232 88 224 L91 184 M91 184 L94 224 Q105 232 116 224 L110 178" fill="#34305F" stroke="#BCA9FF" strokeWidth="3"/>
-        <path d="M63 224 Q76 220 88 226 L86 238 L57 238 Q54 230 63 224 M94 226 Q106 220 117 224 Q126 230 121 238 L94 238Z" fill="#24213E"/>
-        <path d="M61 53 Q62 22 91 20 Q120 22 119 54 L114 85 Q90 105 66 85Z" fill="#272039" stroke="#BCA9FF" strokeWidth="3"/>
-        <ellipse cx="90" cy="61" rx="26" ry="31" fill="#B87955"/>
-        <path d="M67 52 Q71 25 92 27 Q111 27 116 52 Q99 42 84 45 Q76 48 67 52" fill="#272039"/>
-        <circle cx="81" cy="62" r="2.8" fill="#251A25"/><circle cx="100" cy="62" r="2.8" fill="#251A25"/>
-        <path d="M84 77 Q90 82 97 77" fill="none" stroke="#6F3E39" strokeWidth="2.5" strokeLinecap="round"/>
-        <path d="M66 112 Q90 98 114 112 L120 130 Q90 144 60 130Z" fill="#34305F" stroke="#D9C9FF" strokeWidth="3"/>
-        <path d="M73 133 L107 133" stroke="#D9C9FF" strokeWidth="3"/>
-        <path d="M77 148 L103 148" stroke="#D9C9FF" strokeWidth="3"/>
-        <path d="M90 119 L90 165" stroke="#D9C9FF" strokeWidth="2" opacity=".8"/>
-        <path d="M48 179 Q38 181 37 191 Q41 201 53 194 L62 181 M132 179 Q142 181 143 191 Q139 201 127 194 L118 181" fill={skin}/>
-        <path d="M79 26 L90 8 L101 26" fill="none" stroke="#E6DFFF" strokeWidth="3"/>
-        <circle cx="90" cy="8" r="4" fill="#FFCB72"/>
+      <svg className={\`stemora-figure stemora-figure-arrival \${className}\`} viewBox="0 0 220 320" role="img" aria-label="STEMORA universe illustration">
+        <defs><linearGradient id="arrivalSuit" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#B99AFF"/><stop offset="1" stopColor="#5144A0"/></linearGradient></defs>
+        <circle cx="110" cy="150" r="100" fill="#9B7BFF" opacity=".13"/>
+        <path d="M77 137 Q54 151 51 195 L68 203 L91 158 M143 137 Q166 151 169 195 L152 203 L129 158" fill="#5144A0" stroke="#D9C9FF" strokeWidth="5" strokeLinejoin="round"/>
+        <path d="M83 139 Q110 123 137 139 L148 218 Q110 235 72 218Z" fill="url(#arrivalSuit)" stroke="#D9C9FF" strokeWidth="4"/>
+        <path d="M84 218 L79 276 Q94 284 106 276 L110 226 M110 226 L114 276 Q126 284 141 276 L136 218Z" fill="#34305F" stroke="#BCA9FF" strokeWidth="3"/>
+        <path d="M75 276 Q93 270 106 280 L103 294 L66 294 Q64 284 75 276 M114 280 Q130 270 145 276 Q156 284 151 294 L117 294Z" fill="#24213E"/>
+        <path d="M75 68 Q76 29 110 27 Q144 29 145 68 L137 105 Q110 129 83 105Z" fill="#272039" stroke="#BCA9FF" strokeWidth="3"/>
+        <ellipse cx="110" cy="78" rx="29" ry="35" fill="#B87955"/>
+        <path d="M81 66 Q87 35 111 37 Q135 36 140 66 Q121 52 103 57 Q91 60 81 66" fill="#272039"/>
+        <ellipse cx="99" cy="78" rx="3.2" ry="4" fill="#251A25"/><ellipse cx="121" cy="78" rx="3.2" ry="4" fill="#251A25"/>
+        <path d="M103 95 Q110 101 118 95" fill="none" stroke="#6F3E39" strokeWidth="2.5" strokeLinecap="round"/>
+        <path d="M83 133 Q110 118 137 133 L144 155 Q110 170 76 155Z" fill="#34305F" stroke="#D9C9FF" strokeWidth="3"/>
+        <path d="M90 159 L130 159 M95 180 L125 180" stroke="#D9C9FF" strokeWidth="3"/>
+        <path d="M66 196 Q54 198 53 211 Q58 222 72 214 L80 199 M154 196 Q166 198 167 211 Q162 222 148 214 L140 199" fill={skin}/>
+        <path d="M95 34 L110 12 L125 34" fill="none" stroke="#E6DFFF" strokeWidth="3"/><circle cx="110" cy="12" r="5" fill="#FFCB72"/>
       </svg>
     )
   }
 
   return (
-    <svg className={`stemora-figure stemora-figure-${variant} ${className}`} viewBox="0 0 180 260" role="img" aria-label={isAsha ? 'Asha, Biology Explorer, wearing a hijab' : isZuri ? 'Zuri, Chemistry Inventor, in a traditional-inspired Indian kurta and dupatta' : isIvy ? 'Ivy, Academy Custodian, with natural Afro hair and glasses' : isKito ? 'Kito, Physics Adventurer' : 'Nova, Academy Guide'}>
+    <svg className={\`stemora-figure stemora-figure-\${variant} \${className}\`} viewBox="0 0 220 320" role="img" aria-label={label}>
       <defs>
-        <linearGradient id={`outfit-${variant}`} x1="0" y1="0" x2="1" y2="1"><stop stopColor={outfit}/><stop offset="1" stopColor={isAsha ? '#15583F' : isZuri ? '#7F2862' : isIvy ? '#292743' : isKito ? '#194B7D' : '#45377E'}/></linearGradient>
-        <linearGradient id={`skin-${variant}`} x1="0" y1="0" x2="0" y2="1"><stop stopColor={skin}/><stop offset="1" stopColor={isKito ? '#5E392A' : '#87533F'}/></linearGradient>
+        <linearGradient id={\`skin-\${variant}\`} x1="0" y1="0" x2="0" y2="1"><stop stopColor={skin}/><stop offset="1" stopColor={isKito ? '#5E392A' : '#87533F'}/></linearGradient>
+        <linearGradient id={\`cloth-\${variant}\`} x1="0" y1="0" x2="1" y2="1"><stop stopColor={suit}/><stop offset="1" stopColor={darkSuit}/></linearGradient>
       </defs>
-      <ellipse cx="90" cy="245" rx="49" ry="8" fill="#050816" opacity=".28"/>
-      {/* Hair or hijab sits behind the face. */}
-      {isAsha ? (
-        <path d="M54 71 Q47 24 90 19 Q134 24 126 83 L119 120 Q90 137 61 119Z" fill="#287C5D" stroke="#B9E9CE" strokeWidth="3"/>
-      ) : isZuri ? (
-        <path d="M58 68 Q51 17 91 18 Q132 20 124 82 L128 133 Q113 151 119 174 L62 174 Q68 145 53 126Z" fill="#21151D" stroke="#3C2631" strokeWidth="3"/>
-      ) : isIvy ? (
-        <path d="M48 78 Q37 33 62 21 Q73 4 91 15 Q111 3 126 22 Q149 32 132 80 L128 111 L52 111Z" fill="#241722" stroke="#3C2838" strokeWidth="3"/>
-      ) : (
-        <path d="M61 66 Q58 24 91 20 Q125 23 120 69 L114 92 L66 92Z" fill={isKito ? '#17131A' : '#2A2035'}/>
-      )}
-      {/* Neck, arms, and hands are connected as one continuous silhouette. */}
-      <path d="M78 95 L78 119 L102 119 L102 95Z" fill={`url(#skin-${variant})`}/>
-      <path d="M66 119 Q54 125 48 150 L34 190 Q32 201 42 205 Q51 207 56 195 L76 151Z" fill={`url(#skin-${variant})`} stroke={skin} strokeWidth="1"/>
-      <path d="M114 119 Q126 125 132 150 L146 190 Q148 201 138 205 Q129 207 124 195 L104 151Z" fill={`url(#skin-${variant})`} stroke={skin} strokeWidth="1"/>
-      <path d="M36 190 Q27 194 30 204 Q33 214 44 210 L52 201Z M144 190 Q153 194 150 204 Q147 214 136 210 L128 201Z" fill={`url(#skin-${variant})`}/>
-      {/* Legs and shoes. */}
-      <path d="M69 178 L66 229 Q76 236 88 230 L91 180 M91 180 L94 230 Q106 236 116 229 L111 178Z" fill={isAsha || isZuri ? '#28243B' : '#25243A'}/>
-      <path d="M65 226 Q78 222 89 230 L87 240 L57 240 Q55 232 65 226 M94 230 Q105 222 117 226 Q126 232 123 240 L94 240Z" fill="#242139"/>
-      {/* Main clothing silhouette. */}
-      {isAsha ? (
-        <path d="M68 113 Q90 103 112 113 L125 180 Q90 195 55 180Z" fill={`url(#outfit-${variant})`} stroke="#B9E9CE" strokeWidth="3"/>
-      ) : isZuri ? (
-        <path d="M67 113 Q90 103 113 113 L126 194 Q90 204 54 194Z" fill={`url(#outfit-${variant})`} stroke="#FFD7EA" strokeWidth="3"/>
-      ) : isIvy ? (
-        <path d="M67 113 Q90 103 113 113 L122 181 L58 181Z" fill={`url(#outfit-${variant})`} stroke="#D8B98D" strokeWidth="3"/>
-      ) : (
-        <path d="M67 113 Q90 103 113 113 L122 180 L58 180Z" fill={`url(#outfit-${variant})`} stroke={trim} strokeWidth="3"/>
-      )}
-      {/* Character-specific clothing details. */}
-      {isAsha && <path d="M64 117 Q90 135 116 117 L110 149 Q90 160 70 149Z" fill="#2D986E" stroke="#C8F1D9" strokeWidth="2"/>}
+      <ellipse cx="110" cy="302" rx="58" ry="9" fill="#02040C" opacity=".38"/>
+      {/* Legs and shoes are drawn first and stay attached to the hips. */}
+      <path d="M83 220 L78 279 Q91 289 105 281 L110 225 M110 225 L115 281 Q129 289 142 279 L137 220Z" fill={isSumeya || isZuri ? '#29263B' : '#25243A'} stroke="#17162B" strokeWidth="2"/>
+      <path d="M76 278 Q91 273 106 283 L104 296 L65 296 Q62 286 76 278 M114 283 Q130 273 144 278 Q158 286 153 296 L116 296Z" fill="#242139" stroke="#111020" strokeWidth="2"/>
+      <path d="M69 290 L103 290 M117 290 L150 290" stroke={trim} strokeWidth="2" opacity=".55"/>
+      {/* Neck and arms sit behind the torso, so no detached hands appear. */}
+      <path d="M96 105 L96 137 L124 137 L124 105Z" fill={\`url(#skin-\${variant})\`}/>
+      <path d="M78 143 Q65 148 59 169 L47 220 Q44 235 56 240 Q68 243 73 229 L91 177 L99 153Z" fill={\`url(#cloth-\${variant})\`} stroke={darkSuit} strokeWidth="2"/>
+      <path d="M142 143 Q155 148 161 169 L173 220 Q176 235 164 240 Q152 243 147 229 L129 177 L121 153Z" fill={\`url(#cloth-\${variant})\`} stroke={darkSuit} strokeWidth="2"/>
+      <path d="M49 219 Q39 225 43 238 Q48 249 61 242 L70 231 Q64 221 57 219Z M171 219 Q181 225 177 238 Q172 249 159 242 L150 231 Q156 221 163 219Z" fill={\`url(#skin-\${variant})\`} stroke={skin} strokeWidth="1.5"/>
+      {/* Hands are small, attached to sleeve cuffs, and rest beside the hips. */}
+      <path d="M48 232 Q42 237 47 246 Q53 252 61 246 L65 239 Q58 232 48 232 M172 232 Q178 237 173 246 Q167 252 159 246 L155 239 Q162 232 172 232Z" fill={\`url(#skin-\${variant})\`}/>
+      {/* Main body silhouette. */}
+      <path d="M83 132 Q110 119 137 132 Q149 140 151 165 L157 224 Q110 239 63 224 L69 165 Q71 140 83 132Z" fill={\`url(#cloth-\${variant})\`} stroke={trim} strokeWidth="3" strokeLinejoin="round"/>
+      <path d="M90 137 Q110 151 130 137 L136 169 Q110 182 84 169Z" fill={darkSuit} opacity=".6"/>
+      {/* Character-specific clothing and identity details. */}
+      {isSumeya && <>
+        <path d="M79 132 Q110 153 141 132 L151 226 Q110 239 69 226Z" fill={\`url(#cloth-\${variant})\`} stroke="#B9E9CE" strokeWidth="2"/>
+        <path d="M75 140 Q58 111 69 70 Q73 31 110 27 Q147 31 151 70 Q162 111 145 140 Q136 118 110 118 Q84 118 75 140Z" fill="#287C5D" stroke="#B9E9CE" strokeWidth="3"/>
+        <path d="M79 73 Q82 36 110 35 Q138 36 141 73 L139 104 Q130 126 110 132 Q90 126 81 104Z" fill={\`url(#skin-\${variant})\`}/>
+        <path d="M77 70 Q80 29 110 27 Q140 29 143 70 Q127 57 110 59 Q93 57 77 70Z" fill="#287C5D"/>
+        <path d="M76 95 Q73 125 96 143 Q110 153 124 143 Q147 125 144 95" fill="none" stroke="#B9E9CE" strokeWidth="4"/>
+        <path d="M110 151 L110 224" stroke="#C8F1D9" strokeWidth="2" opacity=".7"/>
+      </>}
       {isZuri && <>
-        <path d="M66 112 Q47 132 53 185 L66 190 L82 132Z" fill="#E6A6C9" stroke="#FFD7EA" strokeWidth="3"/>
-        <path d="M114 112 Q133 132 127 185 L114 190 L98 132Z" fill="#E6A6C9" stroke="#FFD7EA" strokeWidth="3"/>
-        <path d="M90 121 L90 189 M78 145 L102 145 M78 165 L102 165" stroke="#FFD7EA" strokeWidth="2" opacity=".9"/>
-        <circle cx="90" cy="137" r="3" fill="#F8D58B"/><circle cx="90" cy="158" r="3" fill="#F8D58B"/>
+        <path d="M78 137 L110 157 L142 137 L151 225 L69 225Z" fill={\`url(#cloth-\${variant})\`} stroke="#FFD7EA" strokeWidth="2"/>
+        <path d="M82 138 L65 159 L72 226 L88 226 L100 160Z" fill="#E9A5C8" stroke="#FFD7EA" strokeWidth="2"/>
+        <path d="M138 138 L155 159 L148 226 L132 226 L120 160Z" fill="#E9A5C8" stroke="#FFD7EA" strokeWidth="2"/>
+        <path d="M110 149 L110 225 M94 176 L126 176 M94 195 L126 195" stroke="#FFE0EF" strokeWidth="2"/>
+        <circle cx="110" cy="165" r="3.5" fill="#F8D58B"/><circle cx="110" cy="185" r="3.5" fill="#F8D58B"/><circle cx="110" cy="205" r="3.5" fill="#F8D58B"/>
+        <path d="M80 74 Q78 35 110 31 Q144 33 143 80 L148 135 Q132 153 137 166 L83 166 Q88 149 72 132Z" fill="#21151D"/>
+        <path d="M80 72 Q82 38 110 37 Q138 38 140 72 L136 105 Q110 124 84 105Z" fill={\`url(#skin-\${variant})\`}/>
+        <path d="M80 67 Q84 31 110 31 Q139 33 142 69 Q127 52 110 54 Q93 53 80 67Z" fill="#21151D"/>
+        <path d="M143 76 Q164 103 151 139" fill="none" stroke="#D7A14B" strokeWidth="4" strokeLinecap="round"/>
       </>}
-      {isIvy && <>
-        <path d="M68 115 L90 135 L112 115 L104 179 L76 179Z" fill="#F0E8F5" opacity=".96"/>
-        <path d="M90 135 L82 147 L90 178 L98 147Z" fill="#403A61"/>
-        <path d="M72 120 L57 143 L65 151 L79 132 M108 120 L123 143 L115 151 L101 132" fill="none" stroke="#D8B98D" strokeWidth="3"/>
+      {isOrioki && <>
+        <path d="M78 135 L110 154 L142 135 L151 224 L69 224Z" fill={\`url(#cloth-\${variant})\`} stroke="#D8B98D" strokeWidth="2"/>
+        <path d="M89 139 L110 160 L131 139 L125 224 L95 224Z" fill="#F0E8F5"/>
+        <path d="M110 160 L99 177 L110 218 L121 177Z" fill="#403A61"/>
+        <path d="M88 145 L72 169 L81 179 L98 157 M132 145 L148 169 L139 179 L122 157" fill="none" stroke="#D8B98D" strokeWidth="3"/>
+        <path d="M69 77 Q58 28 86 23 Q97 8 111 18 Q130 5 143 25 Q165 36 151 83 L146 119 L74 119Z" fill="#241722" stroke="#3C2838" strokeWidth="3"/>
+        <path d="M82 70 Q82 39 110 39 Q138 39 138 70 L133 105 Q110 123 87 105Z" fill={\`url(#skin-\${variant})\`}/>
+        <path d="M82 61 Q82 34 110 34 Q138 34 138 61" fill="none" stroke="#241722" strokeWidth="9" strokeLinecap="round"/>
+        <path d="M68 51 Q53 38 66 23 Q79 10 91 23 M152 51 Q167 38 154 23 Q141 10 129 23 M73 76 Q59 93 76 107 M147 76 Q161 93 144 107" fill="none" stroke="#241722" strokeWidth="10" strokeLinecap="round"/>
+        <rect x="82" y="65" width="24" height="18" rx="6" fill="none" stroke="#2B2030" strokeWidth="3"/>
+        <rect x="114" y="65" width="24" height="18" rx="6" fill="none" stroke="#2B2030" strokeWidth="3"/>
+        <path d="M106 72 L114 72" stroke="#2B2030" strokeWidth="3"/>
       </>}
-      {!isAsha && !isZuri && !isIvy && <path d="M90 119 L90 177 M76 143 L104 143" stroke={trim} strokeWidth="3" opacity=".9"/>}
-      {/* Face and visible expression. */}
-      <ellipse cx="90" cy="66" rx="25" ry="31" fill={`url(#skin-${variant})`}/>
-      {isAsha && <path d="M64 66 Q62 24 90 22 Q119 24 116 66 L112 91 Q90 111 68 91Z" fill="#287C5D" stroke="#B9E9CE" strokeWidth="3"/>}
-      {isAsha && <path d="M67 61 Q68 34 90 32 Q112 34 113 61 Q103 53 90 53 Q77 53 67 61Z" fill="#287C5D"/>}
-      {isZuri && <path d="M65 57 Q66 23 90 23 Q116 24 116 59 Q108 45 91 43 Q76 44 65 57Z" fill="#21151D"/>}
-      {isIvy && <path d="M65 53 Q65 23 90 24 Q115 23 115 53 L110 42 Q90 34 70 43Z" fill="#241722"/>}
-      {!isAsha && <path d="M66 64 Q68 34 90 34 Q112 34 114 64" fill="none" stroke={isZuri ? '#21151D' : isIvy ? '#241722' : '#2A2035'} strokeWidth="7" strokeLinecap="round"/>}
-      <ellipse cx="80" cy="68" rx="3.2" ry="4.2" fill="#211722"/><ellipse cx="100" cy="68" rx="3.2" ry="4.2" fill="#211722"/>
-      <circle cx="81" cy="67" r="1" fill="#FFFFFF"/><circle cx="101" cy="67" r="1" fill="#FFFFFF"/>
-      <path d="M89 71 L87 78" stroke="#75463C" strokeWidth="1.8" strokeLinecap="round"/>
-      <path d="M82 85 Q90 92 99 85" fill="none" stroke="#6E3938" strokeWidth="2.5" strokeLinecap="round"/>
-      {isIvy && <>
-        <rect x="68" y="59" width="23" height="18" rx="6" fill="none" stroke="#2B2030" strokeWidth="3"/>
-        <rect x="89" y="59" width="23" height="18" rx="6" fill="none" stroke="#2B2030" strokeWidth="3"/>
-        <path d="M91 67 L89 67" stroke="#2B2030" strokeWidth="3"/>
+      {!isSumeya && !isZuri && !isOrioki && <>
+        <path d="M80 72 Q77 31 110 27 Q144 31 141 72 L135 105 Q110 126 85 105Z" fill={\`url(#skin-\${variant})\`}/>
+        <path d="M80 66 Q82 29 110 29 Q138 29 141 66 Q125 50 110 52 Q94 50 80 66Z" fill={hair}/>
+        <path d="M110 143 L110 222 M91 170 L129 170" stroke={trim} strokeWidth="3" opacity=".85"/>
       </>}
-      {isAsha && <path d="M63 76 Q59 98 79 111 Q90 118 101 111 Q121 98 117 76" fill="none" stroke="#B9E9CE" strokeWidth="3"/>}
-      {isZuri && <path d="M119 48 Q139 65 129 96" fill="none" stroke="#D7A14B" strokeWidth="4" strokeLinecap="round"/>}
-      {isIvy && <path d="M58 53 Q47 41 57 28 Q67 12 80 20 M122 53 Q134 42 124 28 Q114 12 101 20" fill="none" stroke="#241722" strokeWidth="9" strokeLinecap="round"/>}
+      {/* Facial features are deliberately large and readable at small sizes. */}
+      <ellipse cx="98" cy="80" rx="3.4" ry="4.5" fill="#211722"/><ellipse cx="122" cy="80" rx="3.4" ry="4.5" fill="#211722"/>
+      <circle cx="99" cy="79" r="1.2" fill="#FFFFFF"/><circle cx="123" cy="79" r="1.2" fill="#FFFFFF"/>
+      <path d="M110 84 L107 94" stroke="#75463C" strokeWidth="2" strokeLinecap="round"/>
+      <path d="M100 104 Q110 112 121 104" fill="none" stroke="#6E3938" strokeWidth="2.7" strokeLinecap="round"/>
+      {isZuri && <path d="M91 119 Q110 129 129 119" fill="none" stroke="#F8D58B" strokeWidth="3"/>}
+      {isKito && <path d="M80 133 Q110 153 140 133" fill="none" stroke="#C5E8FF" strokeWidth="3"/>}
     </svg>
   )
 }
-
 function App() {
   const [screen, setScreen] = useState('intro')
   const [division, setDivision] = useState('')
