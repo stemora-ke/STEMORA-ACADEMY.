@@ -900,7 +900,249 @@ export const curriculumData = {
         ]
       },
     },
-    "Grade 11": {},
-    "Grade 12": {}
+    "Grade 11": {
+      "Agriculture": {
+        officialSource: "https://drive.google.com/file/d/14pVwCW9ILsBNRKhSpnEwK_NXaC29UhIB/preview",
+        sourceEdition: "KICD October 2025",
+        strands: [
+          { name: "1.0 Crop Production", subStrands: [
+            { name: "1.1 Inorganic fertilisers" }, { name: "1.2 Water conservation" },
+            { name: "1.3 Vegetative propagation" }, { name: "1.4 Agroforestry" },
+            { name: "1.5 Crop Protection: Pest control" }, { name: "1.6 Crop production structures" }
+          ]},
+          { name: "2.0 Animal Production", subStrands: [
+            { name: "2.1 Digestive systems of animals" }, { name: "2.2 Animal health: Parasite control" },
+            { name: "2.3 Structures in Animal production" }, { name: "2.4 Aquaculture" },
+            { name: "2.5 Rearing selected animals" }, { name: "2.6 Livestock products" }
+          ]},
+          { name: "3.0 Agricultural Technologies and Entrepreneurship", subStrands: [
+            { name: "3.1 Powered tools and equipment" }, { name: "3.2 Management of agro-byproducts" },
+            { name: "3.3 Agribusiness accounts" }
+          ]}
+        ]
+      },
+      "Arabic": {
+        officialSource: "https://drive.google.com/file/d/1AFVkFewW3BHo2VgBAZMxzWXpy9NXLTTc/preview",
+        sourceEdition: "KICD October 2025",
+        strands: [
+          { name: "1.0 Listening and Speaking", subStrands: [
+            { name: "1.1 Active Listening" }, { name: "1.2 Phonological awareness" },
+            { name: "1.3 Speaking Fluency" }, { name: "1.4 Imitative Speaking" },
+            { name: "1.5 Conversational skills" }, { name: "1.6 Selective Listening" }
+          ]},
+          { name: "2.0 Reading", subStrands: [
+            { name: "2.1 Reading for Comprehension" }, { name: "2.2 Reading Fluency" },
+            { name: "2.3 Intensive reading: Short Arabic Stories" }, { name: "2.4 Independent Reading" }
+          ]},
+          { name: "3.0 Writing", subStrands: [
+            { name: "3.1 Guided Writing: Sequence and Coherence" }, { name: "3.2 The Writing Process" },
+            { name: "3.3 Mechanics of Writing: Spelling and Punctuation" },
+            { name: "3.4 Social Writing: Email, Recipes, Advertisement, Poster" },
+            { name: "3.5 Creative Writing: Imaginative composition" }, { name: "3.6 Functional Writing: Formal Letters" }
+          ]},
+          { name: "4.0 Grammar", subStrands: [
+            { name: "4.1 Nawasikh (kaana wa akhwatuha and inna wa akhwatuha)" },
+            { name: "4.2 Subjunctives (An-nawaasib) and Jussives (Al-jawaazim)" },
+            { name: "4.3 Negative Articles (Adawatu nnafyi)" }, { name: "4.4 Five Special Nouns (Asmaa ul Khamsa)" },
+            { name: "4.5 Five special verbs (Af’aal al Khamsa)" }, { name: "4.6 Numbers and Quantity (Al-’adad wal Ma’duud)" }
+          ]}
+        ]
+      },
+      "Aviation": {
+        officialSource: "https://drive.google.com/file/d/1Swtk3kfN82r8EPdV4VZOc2Y8_0FiMdo1/preview",
+        sourceEdition: "KICD October 2025",
+        strands: [
+          { name: "1.0 Foundations of Aviation", subStrands: [{ name: "1.1 Airfield Safety" }, { name: "1.2 Hangar Safety" }] },
+          { name: "2.0 Aircraft Basic Construction", subStrands: [
+            { name: "2.1 Aircraft Structures" }, { name: "2.2 Aircraft Propulsion" },
+            { name: "2.3 Aircraft Related Drawing: Orthographic Projection" }
+          ]},
+          { name: "3.0 Flight Operations", subStrands: [
+            { name: "3.1 Aircraft Flight Controls" }, { name: "3.2 Flight Instruments" }, { name: "3.3 Navigation" }
+          ]},
+          { name: "4.0 Airport Operations", subStrands: [{ name: "4.1 Terminal Operations" }, { name: "4.2 Ramp Services" }] }
+        ]
+      },
+      "Biology": {
+        officialSource: "https://drive.google.com/file/d/1JqMHCxYA2nCucmO7YEDKawQ7xr_ub1Cc/preview",
+        sourceEdition: "KICD October 2025",
+        strands: [
+          { name: "1.0 Cell Biology and Biodiversity", subStrands: [
+            { name: "1.1 Taxonomy I" }, { name: "1.2 Ecology" }, { name: "1.3 Taxonomy II" }, { name: "1.4 Cell Division" }
+          ]},
+          { name: "2.0 Anatomy and Physiology of Plants", subStrands: [
+            { name: "2.1 Reproduction in Plants" }, { name: "2.2 Growth and Development in Plants" }, { name: "2.3 Excretion in Plants" }
+          ]},
+          { name: "3.0 Anatomy and Physiology of Animals", subStrands: [
+            { name: "3.1 Reproduction in Animals" }, { name: "3.2 Growth and Development in Animals" },
+            { name: "3.3 Excretion and Homeostasis in Animals" }
+          ]}
+        ]
+      },
+      "Business Studies": {
+        officialSource: "https://drive.google.com/file/d/1l7zGw0k_uFDMmMYc62pXOmCTAY03EO8a/preview",
+        sourceEdition: "KICD October 2025",
+        strands: [
+          { name: "1.0 Business and Its Environment", subStrands: [
+            { name: "1.1 Types of Business Ownership" }, { name: "1.2 Methods of Price Determination" },
+            { name: "1.3 Entrepreneurship" }, { name: "1.4 Procurement" }, { name: "1.5 Marketing" }
+          ]},
+          { name: "2.0 Financial Records in Business", subStrands: [
+            { name: "2.1 The Ledger" }, { name: "2.2 Trial Balance" }, { name: "2.3 Cash Books" }
+          ]},
+          { name: "3.0 Business and Money Management", subStrands: [
+            { name: "3.1 Savings and Investments" }, { name: "3.2 Financial Markets" }
+          ]},
+          { name: "4.0 Government and Global Influence in Business", subStrands: [
+            { name: "4.1 Public Finance" }, { name: "4.2 Consumer and Investor Protection" },
+            { name: "4.3 Financial Regulators in Business" }, { name: "4.4 Economic Development and Planning in Kenya" },
+            { name: "4.5 International Trade" }
+          ]}
+        ]
+      },
+      "Christian Religious Education": {
+        officialSource: "https://drive.google.com/file/d/1aDo9iUhoS6pVy57wTJHpRfj5BH3g565z/preview",
+        sourceEdition: "KICD October 2025",
+        strands: [
+          { name: "1.0 The Old Testament", subStrands: [
+            { name: "1.1 Methods of Bible Study" }, { name: "1.2 Writing the Holy Bible" },
+            { name: "1.3 Principles of Good Stewardship" }, { name: "1.4 Conquest and Settlement in Canaan" },
+            { name: "1.5 Selected Judges" }, { name: "1.6 Background to Monarchy in Israel" }, { name: "1.7 Prophet Jeremiah" }
+          ]},
+          { name: "2.0 The New Testament", subStrands: [
+            { name: "2.1 True Discipleship" }, { name: "2.2 Parable of the Good Samaritan" },
+            { name: "2.3 Jesus Teachings on Prayer" }, { name: "2.4 God’s Power over evil" },
+            { name: "2.5 Fearless Confession without Hypocrisy" }, { name: "2.6 Material Possession and Watchfulness" },
+            { name: "2.7 The Great Dinner for All" }, { name: "2.8 The Growth of the Kingdom of God" },
+            { name: "2.9 Retrieving the Lost" }, { name: "2.10 Material Possession" }, { name: "2.11 The Power of Faith" },
+            { name: "2.12 Persistence in prayer" }, { name: "2.13 The Way of Salvation" },
+            { name: "2.14 Zacchaeus the Tax Collector" }, { name: "2.15 The First Epistle of Paul to Timothy" }
+          ]},
+          { name: "3.0 Church in Action", subStrands: [
+            { name: "3.1 The Acts of Apostles: The Early Church" }, { name: "3.2 Development of Christianity in East Africa" },
+            { name: "3.3 Growth of the Church in Kenya" }, { name: "3.4 Comparative Religion" }, { name: "3.5 Church Doctrines (Sin and Salvation)" }
+          ]},
+          { name: "4.0 Christian Living Today", subStrands: [
+            { name: "4.1 Healthy Male-Female Relationships" }, { name: "4.2 Moral Challenges Facing the Youth Today" },
+            { name: "4.3 Christian Approaches to Leisure" }, { name: "4.4 Christian Approaches to Work" },
+            { name: "4.5 Wealth, Money, and Poverty" }, { name: "4.6 Christian Response to Modern Science and Technology: Artificial Intelligence (AI)" },
+            { name: "4.7 Christian Response to Modern Medicine and Technologies: Blood Transfusion" }
+          ]}
+        ]
+      },
+      "English": {
+        officialSource: "https://drive.google.com/file/d/1ulacCjI0LBvJpJg86pAYeZnItS5HL-lV/preview",
+        sourceEdition: "KICD October 2025",
+        strands: [
+          { name: "1.0 Listening and Speaking", subStrands: [
+            { name: "1.1 Extensive Listening and Etiquette and Pronunciation" },
+            { name: "2.1 Critical Listening and Conversational Skills" },
+            { name: "3.1 Intensive Listening and Speaking Fluency" },
+            { name: "4.1 Selective Listening and Conversational Skills" },
+            { name: "5.1 Interactive Listening and Online Discussions and Interviews" },
+            { name: "6.1 Responsive Listening and Pronunciation and Enunciation" },
+            { name: "7.1 Critical Listening and Speaking Fluency" },
+            { name: "8.1 Intensive Listening/Viewing and Speaking Fluency" },
+            { name: "9.1 Selective Listening and Speaking Fluency" }
+          ]},
+          { name: "2.0 Reading", subStrands: [
+            { name: "1.2 Reading Fluency" }, { name: "2.2 Extensive Reading" }, { name: "3.2 Extensive Reading: Print and online reference materials" },
+            { name: "4.2 Study Skills: Library Skills" }, { name: "5.2 Intensive Reading: Comprehension" },
+            { name: "6.2 Extensive Reading" }, { name: "7.2 Intensive Reading: Inferences and collocative meaning" },
+            { name: "8.2 Study Skills: Paraphrasing, Note-making and Summarising" },
+            { name: "9.2 Close Reading and Critical Reading" }
+          ]},
+          { name: "3.0 Grammar in Use", subStrands: [
+            { name: "1.3 Word Classes: Nouns and Pronouns" }, { name: "2.3 Word Classes: Main and Auxiliary Verbs" },
+            { name: "3.3 Word Classes: Adjectives and Complex Prepositions" }, { name: "4.3 Determiners and Phrases" },
+            { name: "5.3 Adverbs and Phrases" }, { name: "6.3 Pronouns and Relative/Adverbial Clauses" },
+            { name: "7.3 Noun Clauses" }, { name: "8.3 Sentences: Simple, Complex and Compound-complex" },
+            { name: "9.3 Sentences: Subject-verb Agreement and Question Tags" }
+          ]},
+          { name: "4.0 Writing", subStrands: [
+            { name: "1.4 Sentence Skills: Sentence Fluency" }, { name: "2.4 Mechanics of Writing" },
+            { name: "3.4 Paragraphing Skills" }, { name: "4.4 Mechanics of Writing: Punctuation" },
+            { name: "5.4 Functional Writing: Invitation Card, Public Notice and Recipe" },
+            { name: "6.4 Creative Writing: Poems, Songs and Thematic Composition" },
+            { name: "7.4 Functional Writing: Letters" }, { name: "8.4 Functional Writing: Reports, Agenda, Notice and Minutes" },
+            { name: "9.4 Functional Writing: Reviews, Synopsis and Research Reports" }
+          ]}
+        ]
+      },
+      "Fine Arts": {
+        officialSource: "https://drive.google.com/file/d/1gsa8ae2Qoc_cwCzUnN-D1i35EmyeYo89/preview",
+        sourceEdition: "KICD October 2025",
+        strands: [
+          { name: "1.0 Picture Making (2D Art)", subStrands: [
+            { name: "1.1 Drawing" }, { name: "1.2 Painting" }, { name: "1.3 Montage" }
+          ]},
+          { name: "2.0 Multimedia Arts (2D Art)", subStrands: [
+            { name: "2.1 Graphic Design (Advertisement)" }, { name: "2.2 Graphic Design (Digital Animation)" },
+            { name: "2.3 Fabric Decoration (Screen Printing/Serigraphy)" }, { name: "2.4 Fabric Decoration (Block Printing)" }
+          ]},
+          { name: "3.0 Indigenous Crafts (3D Art)", subStrands: [
+            { name: "3.1 Pottery" }, { name: "3.2 Sculpture" }, { name: "3.2 Ornament and Jewellery" },
+            { name: "3.3 Weaving" }, { name: "3.4 Art Appreciation" }
+          ]}
+        ]
+      }
+    },
+    "Grade 12": {
+      "Fasihi ya Kiswahili": {
+        officialSource: "https://drive.google.com/file/d/1o4Kc4k5ORvr6mCmVqhmOvjpUir6l0Dev/preview",
+        sourceEdition: "KICD January 2026 peer-reviewed",
+        strands: [
+          { name: "1.0 Fasihi Simulizi", subStrands: [
+            { name: "1.1.1 Utangulizi wa fasihi simulizi" }, { name: "2.1.1 Uchanganuzi wa Hadithi: ngano za mtanziko" },
+            { name: "3.1.1 Uchanganuzi wa Semi: methali na shirikina" },
+            { name: "4.1.1 Ushairi simulizi: nyimbo - nyiso, nyimbo za mapenzi, kongozi, mbolezi na nyimbo za kizalendo" },
+            { name: "5.1.1 Uchanganuzi wa Mazungumzo: ulumbi - malumbano ya utani na soga" },
+            { name: "6.1.1 Uchanganuzi wa Maigizo: ngoma, ngomezi, miviga na matambiko" },
+            { name: "7.1.1 Uchanganuzi wa Hadithi: hadithi ya nasabu" },
+            { name: "8.1.1 Uchanganuzi wa Semi: mafumbo na chemsha bongo" },
+            { name: "9.1.1 Uchanganuzi wa Ushairi simulizi: ngonjera" }, { name: "10.1.1 Utafiti katika fasihi simulizi" }
+          ]},
+          { name: "2.0 Ushairi", subStrands: [
+            { name: "1.2.1 Uainishaji wa Mashairi kwa kuzingatia maudhui" },
+            { name: "2.2.1 Uainishaji wa Mashairi kwa kuzingatia maudhui" },
+            { name: "3.2.1 Uchambuzi wa mashairi: maudhui na dhamira" },
+            { name: "4.2.1 Uchambuzi wa mashairi: maudhui na dhamira" },
+            { name: "5.2.1 Ushairi: mandhari na wahusika" }, { name: "6.2.1 Ushairi: muundo" },
+            { name: "7.2.1 Ushairi: mtindo" }, { name: "8.2.1 Ushairi: mbinu za lugha" },
+            { name: "9.2.1 Uchambuzi wa ushairi: taswira" }, { name: "10.2.1 Utunzi wa mashairi: mashairi huru" }
+          ]},
+          { name: "3.0 Bunilizi na kazi za kihalisia", subStrands: [
+            { name: "1.3.1 Bunilizi, historia na utamaduni" },
+            { name: "2.3.1 Uchambuzi wa Tamthilia: maudhui, dhamira na wahusika" },
+            { name: "3.3.1 Uchambuzi wa Tamthilia: mandhari, muundo na mtindo" },
+            { name: "4.3.1 Uchambuzi wa Riwaya: maudhui, dhamira na wahusika" },
+            { name: "5.3.1 Uchambuzi wa Riwaya: mandhari, muundo na mtindo" },
+            { name: "6.3.1 Uchambuzi wa Wasifu: mandhari na muundo" }, { name: "7.3.1 Uchambuzi wa Wasifu: mtindo" },
+            { name: "8.3.1 Uchambuzi wa Hadithi fupi: maudhui, dhamira na wahusika" },
+            { name: "9.3.1 Uchambuzi wa Hadithi fupi: mandhari, muundo na mtindo" },
+            { name: "10.3.1 Utunzi wa bunilizi na kazi za kihalisia" }
+          ]}
+        ]
+      },
+      "Literature in English": {
+        officialSource: "https://drive.google.com/file/d/1OFM21rpwiexXG8LOU2Fi3mqpaoGchT5F/preview",
+        sourceEdition: "KICD March 2026",
+        strands: [
+          { name: "1.0 Oral Literature", subStrands: [
+            { name: "1.1 Modern sources of oral literature" }, { name: "1.2 Oral Narratives: Aetiological narratives, fables, dilemma narratives and fairy tales" },
+            { name: "1.3 Songs/Oral Poetry: Dirges, chants, wedding songs, folksongs, secular songs and patriotic songs" },
+            { name: "1.4 Contemporary forms of oral literature" }, { name: "1.5 Oral Literature Fieldwork (Project)" }
+          ]},
+          { name: "2.0 Poetry", subStrands: [
+            { name: "2.1 Types of poems" }, { name: "2.2 Appreciation of Poetry" }, { name: "2.3 Writing poems" }
+          ]},
+          { name: "3.0 Fiction and Non-Fiction", subStrands: [
+            { name: "3.1 Fiction: The Novel" }, { name: "3.2 Fiction: The Play" },
+            { name: "3.3 Fiction: Short stories" },
+            { name: "3.4 Non-Fiction: Commentaries, Manifestos, Documentaries, Blogs and Paper opinions" }
+          ]}
+        ]
+      }
+    }
   },
 };
