@@ -145,7 +145,7 @@ export const authoredLessons = {
         explanation: 'A genus groups closely related species, but members of one genus are not necessarily the same species or genetically identical.'
       }
     ]
-  }
+  },
 
   'Senior School|Grade 11|Chemistry|1.1 The mole': {
     title: 'The mole',
