@@ -2608,3 +2608,17 @@ a {
   .stemora-figure { transform:scale(.86); transform-origin:center bottom; }
   .intro-character-emoji { transform:translate(-50%,-48%) scale(.82); }
 }
+
+/* Community portraits use the same complete character figures. */
+.community-avatar {
+  width: 66px;
+  height: 86px;
+  border-radius: 0;
+  overflow: visible;
+  background: transparent;
+  border: 0;
+}
+.community-avatar .stemora-figure {
+  transform: scale(.42);
+  transform-origin: center bottom;
+}
