@@ -419,10 +419,12 @@ function App() {
       setSoloFeedback('')
 
       const localState = readStudyState(storageKey)
+      const guestState = authUser?.id ? readStudyState(`${STUDY_STATE_PREFIX}guest`) : {}
+      const mergedPlanTasks = [...new Map([...(localState.planTasks || []), ...(guestState.planTasks || [])].map(task => [task.id, task])).values()]
       if (active) {
         setSoloTopicProgress(localState.topicProgress || {})
         setSoloSessions(Array.isArray(localState.sessions) ? localState.sessions : [])
-        setSoloPlanTasks(Array.isArray(localState.planTasks) ? localState.planTasks : [])
+        setSoloPlanTasks(mergedPlanTasks)
         const preferences = localState.preferences || { youtubeUrl: '', audioUrl: '' }
         setSoloPreferences(preferences)
         setSoloYoutubeDraft(preferences.youtubeUrl || '')
