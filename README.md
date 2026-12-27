@@ -60,3 +60,10 @@ Curriculum content is being transcribed and checked against the Kenya Institute 
 - Keep all proposed changes on feature branches and review the draft pull request before merging.
 - Do not commit environment files, passwords, access tokens, or service-role keys.
 - Do not collect unnecessary learner information.
+
+
+## Solo Study database setup
+
+The Solo Study workspace uses the secure tables in `supabase/solo_study.sql` for topic completion, study sessions, and personal media preferences. After deploying the updated application, run that SQL script once in the Supabase SQL Editor. It is separate from `supabase/schema.sql`, which creates learner profiles.
+
+Until the Solo Study tables are installed, the workspace keeps progress on the current browser/device and labels it as local-only. Authenticated learners can sync progress and statistics to their private account after the migration is applied.
