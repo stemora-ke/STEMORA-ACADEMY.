@@ -4,6 +4,7 @@ import { supabase } from './lib/supabase'
 import { curriculumData } from './curriculumData'
 import { curriculumCatalog } from './curriculumCatalog'
 import RevisionStudio from './RevisionStudio'
+import PracticeLab from './PracticeLab'
 import './App.css'
 
 
@@ -799,6 +800,7 @@ function App() {
           <button onClick={() => navigate('curriculum')}>Explore</button>
           <button onClick={() => navigate('solo')}>Solo Study</button>
           <button onClick={() => navigate('revision')}>Revision Studio</button>
+          <button onClick={() => navigate('practice')}>Practice Lab</button>
           <button onClick={() => navigate('create')}>Create</button>
           <button onClick={() => navigate('community')}>Community</button>
           <button onClick={() => navigate('tertiary')}>University</button>
@@ -860,6 +862,8 @@ function App() {
           <div className="welcome-nav-links">
             <button onClick={() => navigate('discover')}>Discover</button>
             <button onClick={() => navigate('solo')}>Solo Study</button>
+            <button onClick={() => navigate('revision')}>Revision</button>
+            <button onClick={() => navigate('practice')}>Practice</button>
             <button onClick={() => navigate('curriculum')}>Explore</button>
             <button onClick={() => navigate('community')}>Community</button>
             <button onClick={() => navigate('create')}>Create</button>
@@ -1922,6 +1926,7 @@ function App() {
 
           <div className="solo-bottom-actions">
             <button className="secondary-button" onClick={() => navigate('revision')}>Open Revision Studio ✦</button>
+            <button className="secondary-button" onClick={() => navigate('practice')}>Open Practice Lab ◈</button>
             <button className="secondary-button" onClick={() => navigate('curriculum')}>Open curriculum navigator →</button>
             <button className="secondary-button" onClick={() => navigate('discover')}>Back to discovery</button>
           </div>
@@ -2175,6 +2180,11 @@ function App() {
   if (screen === 'discover') return <DiscoverScreen />
   if (screen === 'curriculum') return <CurriculumScreen />
   if (screen === 'solo') return <SoloStudyScreen />
+  if (screen === 'practice') return (
+    <PageShell>
+      <PracticeLab division={soloDivision} grade={soloGrade} subject={soloSubject} authUser={authUser} onBack={() => navigate('solo')} />
+    </PageShell>
+  )
   if (screen === 'revision') return (
     <PageShell>
       <RevisionStudio
