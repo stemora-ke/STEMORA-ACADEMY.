@@ -71,18 +71,18 @@ export const authoredLessons = {
           'When typed, the complete scientific name is written in italics. When handwritten, each word is underlined separately. The name is Latin or latinised and is used internationally.'
         ],
         bullets: [
-          'Correct typed form: *Homo sapiens*.',
-          'Genus: *Homo*; specific epithet: *sapiens*.',
-          'After the first full mention, the genus may be abbreviated if the meaning is clear: *H. sapiens*.',
+          'Correct typed form: Homo sapiens (written in italics).',
+          'Genus: Homo; specific epithet: sapiens.',
+          'After the first full mention, the genus may be abbreviated if the meaning is clear: H. sapiens.',
           'The specific epithet is not normally used alone as the complete species name.'
         ],
-        callout: 'Do not capitalise both words. In *Homo sapiens*, only the genus begins with a capital letter.'
+        callout: 'Do not capitalise both words. In Homo sapiens, only the genus begins with a capital letter.'
       },
       {
         heading: 'Worked example: classifying a human',
         paragraphs: [
           'A human belongs to Domain Eukarya because its cells have a nucleus and membrane-bound organelles. It belongs to Kingdom Animalia because it is a multicellular animal that obtains nutrients by ingestion.',
-          'Its classification continues through Phylum Chordata, Class Mammalia, Order Primates, Family Hominidae, Genus Homo and Species *Homo sapiens*. Each lower rank narrows the group.'
+          'Its classification continues through Phylum Chordata, Class Mammalia, Order Primates, Family Hominidae, Genus Homo and Species Homo sapiens. Each lower rank narrows the group.'
         ],
         table: [
           ['Rank', 'Human classification'],
@@ -128,7 +128,7 @@ export const authoredLessons = {
         explanation: 'The standard sequence is Domain, Kingdom, Phylum, Class, Order, Family, Genus and Species.'
       },
       {
-        prompt: 'Which scientific name is formatted correctly?',
+        prompt: 'Which scientific name has the correct capitalisation?',
         options: ['homo Sapiens', 'HOMO SAPIENS', 'Homo sapiens', 'Homo Sapiens'],
         answer: 2,
         explanation: 'The genus starts with a capital letter, the specific epithet is lower-case, and the complete typed name is italicised.'
