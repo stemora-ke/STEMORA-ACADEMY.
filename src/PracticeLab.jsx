@@ -29,8 +29,10 @@ export default function PracticeLab({ division, grade, subject, authUser, onBack
   const [prompt, setPrompt] = useState('')
   const [topic, setTopic] = useState('')
   const [difficulty, setDifficulty] = useState('Developing')
+  const [questionType, setQuestionType] = useState('multiple-choice')
   const [options, setOptions] = useState(['', '', '', ''])
   const [correct, setCorrect] = useState('0')
+  const [correctText, setCorrectText] = useState('')
   const [explanation, setExplanation] = useState('')
   const [index, setIndex] = useState(0)
   const [answer, setAnswer] = useState(null)
@@ -117,12 +119,20 @@ export default function PracticeLab({ division, grade, subject, authUser, onBack
     event.preventDefault()
     if (!active) return
     const clean = options.map(value => value.trim())
-    if (!prompt.trim() || clean.some(value => !value) || !explanation.trim()) {
-      setMessage('Complete the question, all four choices and the explanation.'); return
+    if (!prompt.trim() || !explanation.trim()) {
+      setMessage('Complete the question and its explanation.'); return
     }
-    const question = { id: makeId(), prompt: prompt.trim(), topic: topic.trim() || 'General', difficulty, choices: clean, correctIndex: Number(correct), explanation: explanation.trim() }
+    if (questionType === 'multiple-choice' && clean.some(value => !value)) {
+      setMessage('Complete all four answer choices.'); return
+    }
+    if (questionType === 'short-answer' && !correctText.trim()) {
+      setMessage('Add the expected short answer.'); return
+    }
+    const question = questionType === 'short-answer'
+      ? { id: makeId(), type: 'short-answer', prompt: prompt.trim(), topic: topic.trim() || 'General', difficulty, correctAnswer: correctText.trim(), explanation: explanation.trim() }
+      : { id: makeId(), type: 'multiple-choice', prompt: prompt.trim(), topic: topic.trim() || 'General', difficulty, choices: clean, correctIndex: Number(correct), explanation: explanation.trim() }
     saveSet({ ...active, questions: [...questions, question] })
-    setPrompt(''); setTopic(''); setOptions(['','','','']); setCorrect('0'); setExplanation('')
+    setPrompt(''); setTopic(''); setOptions(['','','','']); setCorrect('0'); setCorrectText(''); setQuestionType('multiple-choice'); setExplanation('')
     setMessage('Question added to your practice set.')
   }
 
@@ -134,7 +144,10 @@ export default function PracticeLab({ division, grade, subject, authUser, onBack
 
   function checkAnswer() {
     if (answer === null || !current || checked) return
-    const isCorrect = Number(answer) === Number(current.correctIndex)
+    const normalise = value => String(value || '').trim().toLocaleLowerCase().replace(/[.,!?;:]+$/g, '').replace(/\s+/g, ' ')
+    const isCorrect = current.type === 'short-answer'
+      ? normalise(answer) === normalise(current.correctAnswer)
+      : Number(answer) === Number(current.correctIndex)
     if (isCorrect) setScore(value => value + 1)
     setAnswers(previous => [...previous, { questionId: current.id, correct: isCorrect }])
     setChecked(true)
@@ -204,14 +217,15 @@ export default function PracticeLab({ division, grade, subject, authUser, onBack
       {active && <div className="practice-question-editor">
         <div className="practice-heading"><div><span>ADD TO YOUR BANK</span><h3>{active.title}</h3></div><small>{questions.length} questions</small></div>
         <form onSubmit={addQuestion}>
+          <label>Question format<select value={questionType} onChange={e => setQuestionType(e.target.value)}><option value="multiple-choice">Multiple choice</option><option value="short-answer">Short answer</option></select></label>
           <label>Question prompt<textarea value={prompt} onChange={e => setPrompt(e.target.value)} rows={3} maxLength={500} placeholder="Write one clear question…" required /></label>
           <div className="practice-field-grid">
             <label>Topic tag<input value={topic} onChange={e => setTopic(e.target.value)} placeholder="e.g. Cell organelles" maxLength={70} /></label>
             <label>Difficulty<select value={difficulty} onChange={e => setDifficulty(e.target.value)}><option>Foundational</option><option>Developing</option><option>Challenging</option></select></label>
           </div>
-          <fieldset className="practice-options"><legend>Answer choices · select the correct option</legend>
+          {questionType === 'multiple-choice' ? <fieldset className="practice-options"><legend>Answer choices · select the correct option</legend>
             {options.map((choice,i) => <label className="practice-option" key={i}><input type="radio" name="practice-correct" value={i} checked={correct === String(i)} onChange={e => setCorrect(e.target.value)} /><span>{String.fromCharCode(65+i)}</span><input aria-label={'Option '+String.fromCharCode(65+i)} value={choice} onChange={e => setOptions(previous => previous.map((v,j) => i === j ? e.target.value : v))} placeholder={'Option '+String.fromCharCode(65+i)} maxLength={180} required /></label>)}
-          </fieldset>
+          </fieldset> : <label>Expected answer<input value={correctText} onChange={e => setCorrectText(e.target.value)} placeholder="Enter the expected short answer" maxLength={180} required /></label>}
           <label>Explanation<textarea value={explanation} onChange={e => setExplanation(e.target.value)} rows={2} maxLength={500} placeholder="Explain why the correct answer is right…" required /></label>
           <button className="practice-primary" type="submit">Add question +</button>
         </form>
@@ -226,8 +240,8 @@ export default function PracticeLab({ division, grade, subject, authUser, onBack
         <div className="practice-progress"><span style={{width: ((index+1)/questions.length*100)+'%'}} /></div>
         <div className="practice-question-meta"><span>{current.topic}</span><span>{current.difficulty}</span></div>
         <h2>{current.prompt}</h2>
-        <div className="practice-answer-options">{current.choices.map((choice,i) => <button type="button" key={i} disabled={checked} className={(answer === i ? 'is-selected ' : '')+(checked && i === Number(current.correctIndex) ? 'is-correct ' : '')+(checked && answer === i && i !== Number(current.correctIndex) ? 'is-incorrect' : '')} onClick={() => setAnswer(i)}><span>{String.fromCharCode(65+i)}</span>{choice}</button>)}</div>
-        {checked && <div className={'practice-explanation '+(Number(answer) === Number(current.correctIndex) ? 'is-correct' : 'is-incorrect')}><strong>{Number(answer) === Number(current.correctIndex) ? 'Correct answer!' : 'Not quite — use this to learn.'}</strong><p>{current.explanation}</p><small>Correct option: {String.fromCharCode(65+Number(current.correctIndex))} · {current.choices[Number(current.correctIndex)]}</small></div>}
+        {current.type === 'short-answer' ? <label className="practice-short-answer">Your answer<input type="text" value={answer ?? ''} disabled={checked} onChange={e => setAnswer(e.target.value)} onKeyDown={e => { if (e.key === 'Enter' && !checked && String(answer || '').trim()) checkAnswer() }} placeholder="Type your answer…" maxLength={180} /></label> : <div className="practice-answer-options">{(current.choices || []).map((choice,i) => <button type="button" key={i} disabled={checked} className={(answer === i ? 'is-selected ' : '')+(checked && i === Number(current.correctIndex) ? 'is-correct ' : '')+(checked && answer === i && i !== Number(current.correctIndex) ? 'is-incorrect' : '')} onClick={() => setAnswer(i)}><span>{String.fromCharCode(65+i)}</span>{choice}</button>)}</div>}
+        {checked && <div className={'practice-explanation '+(Number(answer) === Number(current.correctIndex) ? 'is-correct' : 'is-incorrect')}><strong>{Number(answer) === Number(current.correctIndex) ? 'Correct answer!' : 'Not quite — use this to learn.'}</strong><p>{current.explanation}</p><small>{current.type === 'short-answer' ? 'Expected answer: ' + current.correctAnswer : 'Correct option: ' + String.fromCharCode(65+Number(current.correctIndex)) + ' · ' + current.choices?.[Number(current.correctIndex)]}</small></div>}
         <div className="practice-session-actions">{!checked ? <button className="practice-primary" disabled={answer === null} onClick={checkAnswer}>Check answer</button> : <button className="practice-primary" onClick={nextQuestion}>{index+1 === questions.length ? 'Finish practice →' : 'Next question →'}</button>}<button className="practice-quiet" onClick={() => setView('home')}>Exit session</button></div>
       </> : <div className="practice-result"><span>✦</span><small>PRACTICE COMPLETE</small><h2>{score} / {questions.length}</h2><strong>{questions.length ? Math.round(score/questions.length*100)+'% correct' : 'Session complete'}</strong><p>{score === questions.length ? 'Excellent recall. Revisit the material over time to strengthen retention.' : 'Review the explanations, revisit the topic and try again when you are ready.'}</p><button className="practice-primary" onClick={() => start(active.id)}>Try again</button><button className="practice-quiet" onClick={() => setView('history')}>View results</button></div>}
     </section>}
