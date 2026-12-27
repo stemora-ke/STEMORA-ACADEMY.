@@ -8,9 +8,14 @@ STEMORA ACADEMY is a digital learning space being built around Kenya's Competenc
 
 - Browse the learning areas catalogue for Grades 7–12.
 - Explore the curriculum navigator and the currently entered strand/sub-strand content.
-- Register and sign in with Supabase email/password authentication.
-- Keep an authenticated session on the learner's device.
-- Create a private learner profile automatically when the database schema is installed.
+- Register and sign in with Supabase email/password authentication, with private learner profiles.
+- Use Solo Study for a focus timer, session history, weekly activity, topic checkpoints, study streaks, media preferences and a dated Study Planner.
+- Open Learn Space for a four-stage active-learning workflow with topic-specific draft notes and study checkpoints.
+- View a Mastery Dashboard that summarises curriculum progress, focus time, revision cards, practice accuracy and planner tasks.
+- Build flashcard decks and revision notes in Revision Studio, with spaced-repetition review.
+- Create multiple-choice, true/false and short-answer practice sets in Practice Lab, with explanations and attempt history.
+- See one of 100 original STEMORA daily study thoughts on the signed-in curriculum landing page and in Solo Study.
+- Save guest work locally and sync supported study data to a private Supabase account after the relevant SQL migrations are installed.
 
 Some areas of the wider STEMORA vision are still previews and are not yet connected to live services.
 
