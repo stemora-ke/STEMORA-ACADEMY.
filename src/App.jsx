@@ -743,7 +743,7 @@ function App() {
 
             <div className="intro-speaker">
               <span className={`intro-speaker-avatar intro-avatar-${scene.id}`}>
-                {scene.emoji}
+                <CharacterFigure variant={scene.id} />
               </span>
               <span>
                 <strong>{scene.speaker}</strong>
@@ -1035,10 +1035,10 @@ function App() {
 
             <div className="community-preview">
               <div className="community-orbit">
-                <span className="community-avatar avatar-a">👩🏽‍🔬</span>
-                <span className="community-avatar avatar-b">🧑🏾‍💻</span>
-                <span className="community-avatar avatar-c">👨🏻‍🚀</span>
-                <span className="community-avatar avatar-d">👩🏼‍🎨</span>
+                <span className="community-avatar avatar-a"><CharacterFigure variant="asha" /></span>
+                <span className="community-avatar avatar-b"><CharacterFigure variant="kito" /></span>
+                <span className="community-avatar avatar-c"><CharacterFigure variant="nova" /></span>
+                <span className="community-avatar avatar-d"><CharacterFigure variant="zuri" /></span>
                 <span className="community-avatar avatar-e">🧑🏽‍🎓</span>
                 <div className="community-center">🌟</div>
               </div>
