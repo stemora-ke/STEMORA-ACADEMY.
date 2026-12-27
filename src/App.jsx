@@ -545,6 +545,8 @@ function App() {
   const [communityLoading, setCommunityLoading] = useState(false)
   const [communityError, setCommunityError] = useState('')
   const [communityFeedback, setCommunityFeedback] = useState('')
+  const [isCommunityModerator, setIsCommunityModerator] = useState(false)
+  const [communityReports, setCommunityReports] = useState([])
   const [communityDraft, setCommunityDraft] = useState('')
   const [selectedCommunityGroup, setSelectedCommunityGroup] = useState('biology-circle')
   const [reportingPost, setReportingPost] = useState('')
@@ -556,10 +558,11 @@ function App() {
     async function loadCommunity() {
       setCommunityLoading(true)
       setCommunityError('')
-      const [groupsResult, membershipsResult, postsResult] = await Promise.all([
+      const [groupsResult, membershipsResult, postsResult, moderatorResult] = await Promise.all([
         supabase.from('community_groups').select('*').order('name'),
         supabase.from('community_memberships').select('group_id').eq('learner_id', authUser.id),
         supabase.from('community_posts').select('*').eq('status', 'visible').order('created_at', { ascending: false }).limit(80),
+        supabase.from('community_moderators').select('learner_id').eq('learner_id', authUser.id).maybeSingle(),
       ])
       if (!active) return
       const error = groupsResult.error || membershipsResult.error || postsResult.error
@@ -569,6 +572,24 @@ function App() {
         setCommunityGroups(groupsResult.data || [])
         setCommunityMemberships((membershipsResult.data || []).map(row => row.group_id))
         setCommunityPosts(postsResult.data || [])
+        const moderator = Boolean(moderatorResult.data?.learner_id)
+        setIsCommunityModerator(moderator)
+        if (moderator) {
+          const reportsResult = await supabase.from('community_reports').select('id, post_id, reason, created_at').order('created_at', { ascending: false }).limit(60)
+          if (!active) return
+          const postIds = [...new Set((reportsResult.data || []).map(report => report.post_id))]
+          const reportedPostsResult = postIds.length
+            ? await supabase.from('community_posts').select('*').in('id', postIds)
+            : { data: [], error: null }
+          if (reportsResult.error || reportedPostsResult.error) {
+            setCommunityError('The moderator queue could not be loaded.')
+          } else {
+            const reportedPosts = new Map((reportedPostsResult.data || []).map(post => [post.id, post]))
+            setCommunityReports((reportsResult.data || []).map(report => ({ ...report, post: reportedPosts.get(report.post_id) || null })))
+          }
+        } else {
+          setCommunityReports([])
+        }
         if (groupsResult.data?.length && !groupsResult.data.some(group => group.id === selectedCommunityGroup)) {
           setSelectedCommunityGroup(groupsResult.data[0].id)
         }
@@ -2360,6 +2381,17 @@ function App() {
     }
   }
 
+  async function hideReportedCommunityPost(postId) {
+    const { error } = await supabase.from('community_posts').update({ status: 'hidden' }).eq('id', postId)
+    if (error) {
+      setCommunityError(error.message)
+      return
+    }
+    setCommunityReports(current => current.map(report => report.post_id === postId && report.post ? { ...report, post: { ...report.post, status: 'hidden' } } : report))
+    await refreshCommunityPosts()
+    setCommunityFeedback('The reported post has been hidden from learner discussions.')
+  }
+
   function CommunityScreen() {
     const selectedGroup = communityGroups.find(group => group.id === selectedCommunityGroup)
     const groupPosts = communityPosts.filter(post => post.group_id === selectedCommunityGroup)
@@ -2423,6 +2455,32 @@ function App() {
                     })}
                   </div>
                 </section>
+
+                {isCommunityModerator && (
+                  <section className="community-moderator-panel">
+                    <div className="section-heading">
+                      <span className="eyebrow">MODERATOR TOOLS</span>
+                      <h2>Community <span>review queue.</span></h2>
+                      <p>Only designated moderators can view reports. Review reported content and hide posts that breach community rules.</p>
+                    </div>
+                    {communityReports.length ? communityReports.map(report => (
+                      <article className="community-report-card" key={report.id}>
+                        <div className="community-post-meta">
+                          <strong>{report.reason}</strong>
+                          <span>{new Date(report.created_at).toLocaleString()}</span>
+                        </div>
+                        {report.post ? (
+                          <>
+                            <p><strong>{report.post.author_display_name || 'Learner'}:</strong> {report.post.content}</p>
+                            {report.post.status === 'hidden'
+                              ? <span className="community-hidden-label">Post hidden</span>
+                              : <button className="quiet-button" onClick={() => hideReportedCommunityPost(report.post_id)}>Hide post</button>}
+                          </>
+                        ) : <p className="community-hidden-label">The reported post is no longer available.</p>}
+                      </article>
+                    )) : <div className="community-empty-state">No reports are waiting for review.</div>}
+                  </section>
+                )}
 
                 {selectedGroup && (
                   <section className="community-discussion-section">
