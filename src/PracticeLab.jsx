@@ -188,7 +188,7 @@ export default function PracticeLab({ division, grade, subject, authUser, onBack
           <label>Explanation<textarea value={explanation} onChange={e => setExplanation(e.target.value)} rows={2} maxLength={500} placeholder="Explain why the correct answer is right…" required /></label>
           <button className="practice-primary" type="submit">Add question +</button>
         </form>
-        {questions.length > 0 && <div className="practice-built-list"><h3>Questions in this set</h3>{questions.map((q,i) => <div key={q.id}><span>{String(i+1).padStart(2,'0')}</span><strong>{q.prompt}</strong><small>{q.topic} · {q.difficulty}</small></div>)}<button onClick={() => start(active.id)}>Start this set →</button></div>}
+        {questions.length > 0 && <div className="practice-built-list"><h3>Questions in this set</h3>{questions.map((q,i) => <div key={q.id}><span>{String(i+1).padStart(2,'0')}</span><strong>{q.prompt}</strong><small>{q.topic} · {q.difficulty}</small><button type="button" onClick={() => saveSet({ ...active, questions: questions.filter(item => item.id !== q.id) })}>Remove</button></div>)}<button onClick={() => start(active.id)}>Start this set →</button></div>}
       </div>}
       <div className="practice-existing"><h3>Your saved sets</h3>{sets.map(item => <button type="button" className={item.id === activeId ? 'is-active' : ''} key={item.id} onClick={() => setActiveId(item.id)}>{item.title}<span>{item.questions?.length || 0} Q</span></button>)}</div>
     </section>}
