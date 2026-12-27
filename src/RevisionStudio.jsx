@@ -302,7 +302,7 @@ export default function RevisionStudio({ division, grade, subject, authUser, onB
               <button type="button" className="revision-mode-card mode-violet" onClick={() => setTab('flashcards')}>
                 <span className="revision-mode-icon">▤</span><small>01 · BUILD MEMORY</small><strong>Flashcard Library</strong><p>Create question-and-answer cards and review them at your own pace.</p><b>Explore flashcards →</b>
               </button>
-              <button type="button" className="revision-mode-card mode-cyan" onClick={() => setTab('quiz')}>
+              <button type="button" className="revision-mode-card mode-cyan" onClick={() => { setActiveDeckId(''); setReviewIndex(0); setRevealed(false); setTab('quiz') }}>
                 <span className="revision-mode-icon">◉</span><small>02 · TEST RECALL</small><strong>Quick Recall</strong><p>Answer from memory before revealing the explanation on each card.</p><b>Start recalling →</b>
               </button>
               <button type="button" className="revision-mode-card mode-pink" onClick={beginNewNote}>
