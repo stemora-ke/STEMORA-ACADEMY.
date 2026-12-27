@@ -53,7 +53,7 @@ If Supabase email confirmation is enabled, a new learner must confirm their emai
 
 ## Community Hub database setup
 
-The first Community Hub release requires `supabase/community_hub.sql`. Run it once after `supabase/schema.sql` has created learner profiles. It creates subject groups, learner-owned memberships, group posts, and a private report queue. Learners must join a group before posting. Reports are not readable by ordinary learner accounts; a trusted moderator workflow is still required to review and action reports.
+The first Community Hub release requires `supabase/community_hub.sql`. Run it once after `supabase/schema.sql` has created learner profiles. It creates subject groups, learner-owned memberships, group posts, and a private report queue. Learners must join a group before posting. Reports are readable only by accounts explicitly assigned in `public.community_moderators`; those accounts receive a private review queue and can hide posts. Assign moderators through a trusted Supabase admin session or SQL Editor only. Never grant ordinary learners permission to assign moderators.
 
 This release intentionally has no direct messages, public contact details, or open stranger-to-stranger calls. Keep personal contact information and precise location out of posts. The Community Hub is for academic discussion and must be actively moderated before a broad public launch.
 
@@ -71,7 +71,7 @@ Curriculum content is being transcribed and checked against the Kenya Institute 
 
 ## Project safety
 
-- Keep all proposed changes on feature branches and review the draft pull request before merging.
+- Develop larger changes on feature branches, validate them with GitHub Actions, and merge only after review.
 - Do not commit environment files, passwords, access tokens, or service-role keys.
 - Do not collect unnecessary learner information.
 
