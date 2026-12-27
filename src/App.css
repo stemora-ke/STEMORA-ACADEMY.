@@ -2721,3 +2721,21 @@ a {
   .community-live-actions button { flex: 1; }
   .community-report-form select { width: 100%; }
 }
+
+
+.community-moderator-panel {
+  margin: 38px 0;
+  padding: 22px;
+  border: 1px solid rgba(255, 190, 90, .28);
+  border-radius: 22px;
+  background: linear-gradient(145deg, rgba(255, 190, 90, .07), rgba(25, 20, 48, .8));
+}
+.community-report-card {
+  margin-top: 12px;
+  padding: 16px;
+  border: 1px solid rgba(255, 190, 90, .22);
+  border-radius: 14px;
+  background: rgba(12, 10, 25, .55);
+}
+.community-report-card p { color: #e5def3; line-height: 1.6; overflow-wrap: anywhere; }
+.community-hidden-label { color: #9d94b9; font-size: .86rem; }
