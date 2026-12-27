@@ -35,7 +35,6 @@ export default function RevisionStudio({ division, grade, subject, authUser, onB
   const [activeDeckId, setActiveDeckId] = useState('')
   const [reviewIndex, setReviewIndex] = useState(0)
   const [revealed, setRevealed] = useState(false)
-  const [reviewMode, setReviewMode] = useState('flashcards')
   const [activeNoteId, setActiveNoteId] = useState('')
   const [noteTitleDraft, setNoteTitleDraft] = useState('')
   const [noteContentDraft, setNoteContentDraft] = useState('')
@@ -166,8 +165,7 @@ export default function RevisionStudio({ division, grade, subject, authUser, onB
     setActiveDeckId(deckId)
     setReviewIndex(0)
     setRevealed(false)
-    setReviewMode(mode)
-    setTab(mode)
+    setTab(mode === 'quiz' ? 'quiz' : 'flashcards-review')
   }
 
   function rateCurrentCard(result) {
@@ -359,7 +357,7 @@ export default function RevisionStudio({ division, grade, subject, authUser, onB
                   {activeCards.map((card, index) => (
                     <div className="revision-card-row" key={card.id}>
                       <span>{String(index + 1).padStart(2, '0')}</span><div><strong>{card.front}</strong><small>{card.lastResult === 'known' ? 'Marked as known' : card.lastResult === 'again' ? 'Needs another review' : 'Not reviewed yet'}</small></div>
-                      <button type="button" onClick={() => { setReviewIndex(index); setRevealed(false); setReviewMode('flashcards'); setTab('flashcards-review') }}>Preview</button>
+                      <button type="button" onClick={() => { setReviewIndex(index); setRevealed(false); setTab('flashcards-review') }}>Preview</button>
                     </div>
                   ))}
                 </div>
