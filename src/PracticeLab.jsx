@@ -42,8 +42,12 @@ export default function PracticeLab({ division, grade, subject, authUser, onBack
         const result = await supabase.from('practice_sets').select('*', { learner_id: authUser.id }, { order: 'updated_at.desc', limit: 200 })
         if (result.error) throw result.error
         const remoteSets = result.data || []
-        const mergedSets = [...new Map([...remoteSets, ...local].map(item => [item.id, item])).values()]
-          .sort((left, right) => new Date(right.updated_at || 0) - new Date(left.updated_at || 0))
+        const mergedMap = new Map()
+        for (const item of [...remoteSets, ...local]) {
+          const current = mergedMap.get(item.id)
+          if (!current || new Date(item.updated_at || 0) >= new Date(current.updated_at || 0)) mergedMap.set(item.id, item)
+        }
+        const mergedSets = [...mergedMap.values()].sort((left, right) => new Date(right.updated_at || 0) - new Date(left.updated_at || 0))
         // Preserve and upload guest-created sets when the learner signs in.
         const localIds = new Set(local.map(item => item.id))
         const uploads = await Promise.all(mergedSets.filter(item => localIds.has(item.id)).map(item => supabase.from('practice_sets').upsert({
