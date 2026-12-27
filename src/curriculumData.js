@@ -1081,8 +1081,8 @@ export const curriculumData = {
             { name: "2.3 Fabric Decoration (Screen Printing/Serigraphy)" }, { name: "2.4 Fabric Decoration (Block Printing)" }
           ]},
           { name: "3.0 Indigenous Crafts (3D Art)", subStrands: [
-            { name: "3.1 Pottery" }, { name: "3.2 Sculpture" }, { name: "3.2 Ornament and Jewellery" },
-            { name: "3.3 Weaving" }, { name: "3.4 Art Appreciation" }
+            { name: "3.1 Pottery" }, { name: "3.2 Sculpture" }, { name: "3.3 Ornament and Jewellery" },
+            { name: "3.4 Weaving" }, { name: "3.5 Art Appreciation" }
           ]}
         ]
       }
