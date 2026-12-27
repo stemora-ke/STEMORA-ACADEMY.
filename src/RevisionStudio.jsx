@@ -66,12 +66,18 @@ export default function RevisionStudio({ division, grade, subject, authUser, onB
         if (!active) return
         const remoteDecks = deckResult.data || []
         const localDecks = Array.isArray(local.decks) ? local.decks : []
-        const mergedDecks = [...new Map([...remoteDecks, ...localDecks].map(deck => [deck.id, deck])).values()]
-          .sort((a, b) => new Date(b.updated_at || 0) - new Date(a.updated_at || 0))
+        const mergeNewest = (remoteItems, localItems) => {
+          const merged = new Map()
+          for (const item of [...remoteItems, ...localItems]) {
+            const current = merged.get(item.id)
+            if (!current || new Date(item.updated_at || 0) >= new Date(current.updated_at || 0)) merged.set(item.id, item)
+          }
+          return [...merged.values()].sort((a, b) => new Date(b.updated_at || 0) - new Date(a.updated_at || 0))
+        }
+        const mergedDecks = mergeNewest(remoteDecks, localDecks)
         const remoteNotes = noteResult.data?.[0]?.documents || []
         const localNotes = Array.isArray(local.notes) ? local.notes : []
-        const mergedNotes = [...new Map([...remoteNotes, ...localNotes].map(note => [note.id, note])).values()]
-          .sort((a, b) => new Date(b.updated_at || 0) - new Date(a.updated_at || 0))
+        const mergedNotes = mergeNewest(remoteNotes, localNotes)
         // Merge local-first work into the private account instead of replacing it on sign-in.
         const localDeckIds = new Set(localDecks.map(deck => deck.id))
         const localNotesAreNewer = localNotes.some(note => !remoteNotes.some(remote => remote.id === note.id && new Date(remote.updated_at || 0) >= new Date(note.updated_at || 0)))
