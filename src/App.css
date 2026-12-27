@@ -2264,7 +2264,7 @@ a {
 .solo-topic-row input:focus-visible + .solo-topic-check { outline: 2px solid #73e3fa; outline-offset: 3px; }
 .solo-topic-row.is-complete .solo-topic-check {
   border-color: transparent;
-  background: linear-gradient(135deg, #77e4c0, #65d5f5);
+  background: var(--solo-accent, linear-gradient(135deg, #77e4c0, #65d5f5));
 }
 .solo-topic-row.is-complete .solo-topic-name { color: #8fe2cc; text-decoration: line-through; text-decoration-color: rgba(143,226,204,.45); }
 .solo-topic-name { flex: 1; font-size: 11px; line-height: 1.5; }
@@ -2397,3 +2397,51 @@ a {
   .solo-week-chart { gap: 6px; }
   .solo-audio-player { align-items: flex-start; }
 }
+
+
+.solo-subject-breakdown,
+.solo-recent-sessions {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(189, 170, 255, .12);
+}
+.solo-breakdown-title {
+  margin-bottom: 11px;
+  color: #cfc6e8;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: .6px;
+}
+.solo-breakdown-row { display: grid; gap: 6px; margin: 10px 0; }
+.solo-breakdown-row > div:first-child {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: #aaa4c1;
+  font-size: 9px;
+}
+.solo-breakdown-row strong { color: #d8d0ed; font-size: 9px; }
+.solo-breakdown-track {
+  height: 5px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: rgba(255,255,255,.06);
+}
+.solo-breakdown-track span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  box-shadow: 0 0 12px rgba(137, 122, 255, .22);
+}
+.solo-recent-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+  border-top: 1px solid rgba(190, 170, 255, .07);
+  color: #d4cde7;
+  font-size: 9px;
+}
+.solo-recent-row small { color: #918aa9; font-size: 8px; }
+.solo-recent-row strong { color: #86e3f5; font-size: 9px; }
