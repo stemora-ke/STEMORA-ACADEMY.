@@ -415,7 +415,7 @@ function CharacterFigure({ variant = 'nova', className = '' }) {
 
   if (isArrival) {
     return (
-      <svg className={\`stemora-figure stemora-figure-arrival \${className}\`} viewBox="0 0 220 320" role="img" aria-label="STEMORA universe illustration">
+      <svg className={`stemora-figure stemora-figure-arrival ${className}`} viewBox="0 0 220 320" role="img" aria-label="STEMORA universe illustration">
         <defs><linearGradient id="arrivalSuit" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#B99AFF"/><stop offset="1" stopColor="#5144A0"/></linearGradient></defs>
         <circle cx="110" cy="150" r="100" fill="#9B7BFF" opacity=".13"/>
         <path d="M77 137 Q54 151 51 195 L68 203 L91 158 M143 137 Q166 151 169 195 L152 203 L129 158" fill="#5144A0" stroke="#D9C9FF" strokeWidth="5" strokeLinejoin="round"/>
@@ -436,10 +436,10 @@ function CharacterFigure({ variant = 'nova', className = '' }) {
   }
 
   return (
-    <svg className={\`stemora-figure stemora-figure-\${variant} \${className}\`} viewBox="0 0 220 320" role="img" aria-label={label}>
+    <svg className={`stemora-figure stemora-figure-${variant} ${className}`} viewBox="0 0 220 320" role="img" aria-label={label}>
       <defs>
-        <linearGradient id={\`skin-\${variant}\`} x1="0" y1="0" x2="0" y2="1"><stop stopColor={skin}/><stop offset="1" stopColor={isKito ? '#5E392A' : '#87533F'}/></linearGradient>
-        <linearGradient id={\`cloth-\${variant}\`} x1="0" y1="0" x2="1" y2="1"><stop stopColor={suit}/><stop offset="1" stopColor={darkSuit}/></linearGradient>
+        <linearGradient id={`skin-${variant}`} x1="0" y1="0" x2="0" y2="1"><stop stopColor={skin}/><stop offset="1" stopColor={isKito ? '#5E392A' : '#87533F'}/></linearGradient>
+        <linearGradient id={`cloth-${variant}`} x1="0" y1="0" x2="1" y2="1"><stop stopColor={suit}/><stop offset="1" stopColor={darkSuit}/></linearGradient>
       </defs>
       <ellipse cx="110" cy="302" rx="58" ry="9" fill="#02040C" opacity=".38"/>
       {/* Legs and shoes are drawn first and stay attached to the hips. */}
@@ -447,42 +447,42 @@ function CharacterFigure({ variant = 'nova', className = '' }) {
       <path d="M76 278 Q91 273 106 283 L104 296 L65 296 Q62 286 76 278 M114 283 Q130 273 144 278 Q158 286 153 296 L116 296Z" fill="#242139" stroke="#111020" strokeWidth="2"/>
       <path d="M69 290 L103 290 M117 290 L150 290" stroke={trim} strokeWidth="2" opacity=".55"/>
       {/* Neck and arms sit behind the torso, so no detached hands appear. */}
-      <path d="M96 105 L96 137 L124 137 L124 105Z" fill={\`url(#skin-\${variant})\`}/>
-      <path d="M78 143 Q65 148 59 169 L47 220 Q44 235 56 240 Q68 243 73 229 L91 177 L99 153Z" fill={\`url(#cloth-\${variant})\`} stroke={darkSuit} strokeWidth="2"/>
-      <path d="M142 143 Q155 148 161 169 L173 220 Q176 235 164 240 Q152 243 147 229 L129 177 L121 153Z" fill={\`url(#cloth-\${variant})\`} stroke={darkSuit} strokeWidth="2"/>
-      <path d="M49 219 Q39 225 43 238 Q48 249 61 242 L70 231 Q64 221 57 219Z M171 219 Q181 225 177 238 Q172 249 159 242 L150 231 Q156 221 163 219Z" fill={\`url(#skin-\${variant})\`} stroke={skin} strokeWidth="1.5"/>
+      <path d="M96 105 L96 137 L124 137 L124 105Z" fill={`url(#skin-${variant})`}/>
+      <path d="M78 143 Q65 148 59 169 L47 220 Q44 235 56 240 Q68 243 73 229 L91 177 L99 153Z" fill={`url(#cloth-${variant})`} stroke={darkSuit} strokeWidth="2"/>
+      <path d="M142 143 Q155 148 161 169 L173 220 Q176 235 164 240 Q152 243 147 229 L129 177 L121 153Z" fill={`url(#cloth-${variant})`} stroke={darkSuit} strokeWidth="2"/>
+      <path d="M49 219 Q39 225 43 238 Q48 249 61 242 L70 231 Q64 221 57 219Z M171 219 Q181 225 177 238 Q172 249 159 242 L150 231 Q156 221 163 219Z" fill={`url(#skin-${variant})`} stroke={skin} strokeWidth="1.5"/>
       {/* Hands are small, attached to sleeve cuffs, and rest beside the hips. */}
-      <path d="M48 232 Q42 237 47 246 Q53 252 61 246 L65 239 Q58 232 48 232 M172 232 Q178 237 173 246 Q167 252 159 246 L155 239 Q162 232 172 232Z" fill={\`url(#skin-\${variant})\`}/>
+      <path d="M48 232 Q42 237 47 246 Q53 252 61 246 L65 239 Q58 232 48 232 M172 232 Q178 237 173 246 Q167 252 159 246 L155 239 Q162 232 172 232Z" fill={`url(#skin-${variant})`}/>
       {/* Main body silhouette. */}
-      <path d="M83 132 Q110 119 137 132 Q149 140 151 165 L157 224 Q110 239 63 224 L69 165 Q71 140 83 132Z" fill={\`url(#cloth-\${variant})\`} stroke={trim} strokeWidth="3" strokeLinejoin="round"/>
+      <path d="M83 132 Q110 119 137 132 Q149 140 151 165 L157 224 Q110 239 63 224 L69 165 Q71 140 83 132Z" fill={`url(#cloth-${variant})`} stroke={trim} strokeWidth="3" strokeLinejoin="round"/>
       <path d="M90 137 Q110 151 130 137 L136 169 Q110 182 84 169Z" fill={darkSuit} opacity=".6"/>
       {/* Character-specific clothing and identity details. */}
       {isSumeiya && <>
-        <path d="M79 132 Q110 153 141 132 L151 226 Q110 239 69 226Z" fill={\`url(#cloth-\${variant})\`} stroke="#B9E9CE" strokeWidth="2"/>
+        <path d="M79 132 Q110 153 141 132 L151 226 Q110 239 69 226Z" fill={`url(#cloth-${variant})`} stroke="#B9E9CE" strokeWidth="2"/>
         <path d="M75 140 Q58 111 69 70 Q73 31 110 27 Q147 31 151 70 Q162 111 145 140 Q136 118 110 118 Q84 118 75 140Z" fill="#287C5D" stroke="#B9E9CE" strokeWidth="3"/>
-        <path d="M79 73 Q82 36 110 35 Q138 36 141 73 L139 104 Q130 126 110 132 Q90 126 81 104Z" fill={\`url(#skin-\${variant})\`}/>
+        <path d="M79 73 Q82 36 110 35 Q138 36 141 73 L139 104 Q130 126 110 132 Q90 126 81 104Z" fill={`url(#skin-${variant})`}/>
         <path d="M77 70 Q80 29 110 27 Q140 29 143 70 Q127 57 110 59 Q93 57 77 70Z" fill="#287C5D"/>
         <path d="M76 95 Q73 125 96 143 Q110 153 124 143 Q147 125 144 95" fill="none" stroke="#B9E9CE" strokeWidth="4"/>
         <path d="M110 151 L110 224" stroke="#C8F1D9" strokeWidth="2" opacity=".7"/>
       </>}
       {isZuri && <>
-        <path d="M78 137 L110 157 L142 137 L151 225 L69 225Z" fill={\`url(#cloth-\${variant})\`} stroke="#FFD7EA" strokeWidth="2"/>
+        <path d="M78 137 L110 157 L142 137 L151 225 L69 225Z" fill={`url(#cloth-${variant})`} stroke="#FFD7EA" strokeWidth="2"/>
         <path d="M82 138 L65 159 L72 226 L88 226 L100 160Z" fill="#E9A5C8" stroke="#FFD7EA" strokeWidth="2"/>
         <path d="M138 138 L155 159 L148 226 L132 226 L120 160Z" fill="#E9A5C8" stroke="#FFD7EA" strokeWidth="2"/>
         <path d="M110 149 L110 225 M94 176 L126 176 M94 195 L126 195" stroke="#FFE0EF" strokeWidth="2"/>
         <circle cx="110" cy="165" r="3.5" fill="#F8D58B"/><circle cx="110" cy="185" r="3.5" fill="#F8D58B"/><circle cx="110" cy="205" r="3.5" fill="#F8D58B"/>
         <path d="M80 74 Q78 35 110 31 Q144 33 143 80 L148 135 Q132 153 137 166 L83 166 Q88 149 72 132Z" fill="#21151D"/>
-        <path d="M80 72 Q82 38 110 37 Q138 38 140 72 L136 105 Q110 124 84 105Z" fill={\`url(#skin-\${variant})\`}/>
+        <path d="M80 72 Q82 38 110 37 Q138 38 140 72 L136 105 Q110 124 84 105Z" fill={`url(#skin-${variant})`}/>
         <path d="M80 67 Q84 31 110 31 Q139 33 142 69 Q127 52 110 54 Q93 53 80 67Z" fill="#21151D"/>
         <path d="M143 76 Q164 103 151 139" fill="none" stroke="#D7A14B" strokeWidth="4" strokeLinecap="round"/>
       </>}
       {isOrioki && <>
-        <path d="M78 135 L110 154 L142 135 L151 224 L69 224Z" fill={\`url(#cloth-\${variant})\`} stroke="#D8B98D" strokeWidth="2"/>
+        <path d="M78 135 L110 154 L142 135 L151 224 L69 224Z" fill={`url(#cloth-${variant})`} stroke="#D8B98D" strokeWidth="2"/>
         <path d="M89 139 L110 160 L131 139 L125 224 L95 224Z" fill="#F0E8F5"/>
         <path d="M110 160 L99 177 L110 218 L121 177Z" fill="#403A61"/>
         <path d="M88 145 L72 169 L81 179 L98 157 M132 145 L148 169 L139 179 L122 157" fill="none" stroke="#D8B98D" strokeWidth="3"/>
         <path d="M69 77 Q58 28 86 23 Q97 8 111 18 Q130 5 143 25 Q165 36 151 83 L146 119 L74 119Z" fill="#241722" stroke="#3C2838" strokeWidth="3"/>
-        <path d="M82 70 Q82 39 110 39 Q138 39 138 70 L133 105 Q110 123 87 105Z" fill={\`url(#skin-\${variant})\`}/>
+        <path d="M82 70 Q82 39 110 39 Q138 39 138 70 L133 105 Q110 123 87 105Z" fill={`url(#skin-${variant})`}/>
         <path d="M82 61 Q82 34 110 34 Q138 34 138 61" fill="none" stroke="#241722" strokeWidth="9" strokeLinecap="round"/>
         <path d="M68 51 Q53 38 66 23 Q79 10 91 23 M152 51 Q167 38 154 23 Q141 10 129 23 M73 76 Q59 93 76 107 M147 76 Q161 93 144 107" fill="none" stroke="#241722" strokeWidth="10" strokeLinecap="round"/>
         <rect x="82" y="65" width="24" height="18" rx="6" fill="none" stroke="#2B2030" strokeWidth="3"/>
@@ -490,7 +490,7 @@ function CharacterFigure({ variant = 'nova', className = '' }) {
         <path d="M106 72 L114 72" stroke="#2B2030" strokeWidth="3"/>
       </>}
       {!isSumeiya && !isZuri && !isOrioki && <>
-        <path d="M80 72 Q77 31 110 27 Q144 31 141 72 L135 105 Q110 126 85 105Z" fill={\`url(#skin-\${variant})\`}/>
+        <path d="M80 72 Q77 31 110 27 Q144 31 141 72 L135 105 Q110 126 85 105Z" fill={`url(#skin-${variant})`}/>
         <path d="M80 66 Q82 29 110 29 Q138 29 141 66 Q125 50 110 52 Q94 50 80 66Z" fill={hair}/>
         <path d="M110 143 L110 222 M91 170 L129 170" stroke={trim} strokeWidth="3" opacity=".85"/>
       </>}
