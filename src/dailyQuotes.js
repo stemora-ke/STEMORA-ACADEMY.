@@ -104,7 +104,9 @@ export const dailyQuotes = [
 ]
 
 export function getDailyQuote(date = new Date()) {
-  const start = new Date(date.getFullYear(), 0, 0)
-  const dayOfYear = Math.floor((new Date(date.getFullYear(), date.getMonth(), date.getDate()) - start) / 86400000)
+  const year = date.getFullYear()
+  const today = Date.UTC(year, date.getMonth(), date.getDate())
+  const firstDay = Date.UTC(year, 0, 1)
+  const dayOfYear = Math.floor((today - firstDay) / 86400000) + 1
   return dailyQuotes[(dayOfYear - 1) % dailyQuotes.length]
 }
