@@ -1086,6 +1086,64 @@ export const curriculumData = {
           ]}
         ]
       }
+      "Chemistry": {
+        officialSource: "https://drive.google.com/file/d/1Xp7ws5c4_FEE84KdHw9YFEuaz1S_8xaz/preview",
+        sourceEdition: "KICD October 2025",
+        strands: [
+          { name: "1.0 Inorganic Chemistry", subStrands: [{ name: "1.1 The mole" }, { name: "1.2 Non-metals" }] },
+          { name: "2.0 Physical Chemistry", subStrands: [{ name: "2.1 Salts" }, { name: "2.2 Gas Laws" }, { name: "2.3 Reaction Rates" }] },
+          { name: "3.0 Organic Chemistry", subStrands: [{ name: "3.1 Hydrocarbons" }] }
+        ]
+      },
+      "Core Mathematics": {
+        officialSource: "https://drive.google.com/file/d/10-EFHm5J8wzO8h_zzEstrBKDMeOdrrGY/preview",
+        sourceEdition: "KICD October 2025",
+        strands: [
+          { name: "1.0 Numbers and Algebra", subStrands: [
+            { name: "1.1 Quadratic Expressions and Equations" }, { name: "1.2 Irrational numbers" },
+            { name: "1.3 Linear Inequalities" }, { name: "1.4 Logarithms II" },
+            { name: "1.5 Formulae and Variations" }, { name: "1.6 Sequences and Series" }, { name: "1.7 Matrices I" }
+          ]},
+          { name: "2.0 Measurements and Geometry", subStrands: [
+            { name: "2.1 Approximation and Errors" }, { name: "2.2 Angle Properties of a Circle" },
+            { name: "2.3 Commercial Arithmetic" }, { name: "2.4 Circles, Chords and Tangents" },
+            { name: "2.5 Trigonometry II" }, { name: "2.6 Graphical Methods" }
+          ]},
+          { name: "3.0 Statistics and Probability", subStrands: [{ name: "3.1 Permutations and combinations" }, { name: "3.2 Probability II" }] },
+          { name: "4.0 Calculus", subStrands: [{ name: "4.1 Functions" }, { name: "4.2 Differentiation I" }] }
+        ]
+      },
+      "Physics": {
+        officialSource: "https://drive.google.com/file/d/1RVLrkaBcX1ZgbSjJ3d21CaCW1A84ZDSQ/preview",
+        sourceEdition: "KICD October 2025",
+        strands: [
+          { name: "1.0 Mechanics and Thermal Physics", subStrands: [
+            { name: "1.1 Fluid flow" }, { name: "1.2 Linear Motion" }, { name: "1.3 Projectile motion" },
+            { name: "1.4 Dimensional analysis" }, { name: "1.5 Heat Transmission" }
+          ]},
+          { name: "2.0 Waves and Optics", subStrands: [
+            { name: "2.1 Refraction of light" }, { name: "2.2 Electromagnetic waves" }, { name: "2.3 Thermionic emission and its applications" }
+          ]},
+          { name: "3.0 Electricity and Magnetism", subStrands: [
+            { name: "3.1 Capacitors" }, { name: "3.2 Magnetic effect of electric current" }, { name: "3.3 Diodes" }
+          ]},
+          { name: "4.0 Environmental and Space Physics", subStrands: [{ name: "4.1 Physics of wind formation" }, { name: "4.2 Introduction to Rockets" }] }
+        ]
+      },
+      "General Science": {
+        officialSource: "https://drive.google.com/file/d/1vWVsPhCo-L0RIDc8IQek9f8TNXqc8XgU/preview",
+        sourceEdition: "KICD October 2025",
+        strands: [
+          { name: "1.0 Life Science", subStrands: [
+            { name: "1.1 Transport in Animals" }, { name: "1.2 Gaseous Exchange" }, { name: "1.3 Human Reproduction" },
+            { name: "1.4 Response and Coordination" }, { name: "1.5 Human Nervous System" }, { name: "1.6 Sensory and Endocrine System" }
+          ]},
+          { name: "2.0 Matter and Chemical Reactions", subStrands: [{ name: "2.1 Salts II" }, { name: "2.2 The Mole" }, { name: "2.3 Hydrocarbons" }] },
+          { name: "3.0 Natural Physical Science", subStrands: [
+            { name: "3.1 Thin Lenses" }, { name: "3.2 Newton's Laws of Motion" }, { name: "3.3 Uniform Circular Motion" }, { name: "3.4 Heating Effect of Current" }
+          ]}
+        ]
+      },
     },
     "Grade 12": {
       "Fasihi ya Kiswahili": {
@@ -1142,7 +1200,90 @@ export const curriculumData = {
             { name: "3.4 Non-Fiction: Commentaries, Manifestos, Documentaries, Blogs and Paper opinions" }
           ]}
         ]
-      }
+      },
+      "Biology": {
+        officialSource: "https://drive.google.com/file/d/1YNHD3E0kZ55o_B2HBtcWQPKttHBA6-W1/preview",
+        sourceEdition: "KICD March 2026",
+        strands: [
+          { name: "1.0 Cell Biology and Biodiversity", subStrands: [{ name: "1.1 Genetics" }, { name: "1.2 Evolution" }] },
+          { name: "2.0 Anatomy and Physiology of Plants", subStrands: [{ name: "2.1 Response and Coordination" }, { name: "2.2 Support and Movement" }] },
+          { name: "3.0 Anatomy and Physiology of Animals", subStrands: [{ name: "3.1 Response and Coordination" }, { name: "3.2 Support and Movement" }] }
+        ]
+      },
+      "Chemistry": {
+        officialSource: "https://drive.google.com/file/d/1GcLr251w5DqDlHQXTtdFy3HPdS6jWf1q/preview",
+        sourceEdition: "KICD March 2026",
+        strands: [
+          { name: "1.0 Inorganic Chemistry", subStrands: [{ name: "1.1 Industrial manufacture of inorganic chemicals" }, { name: "1.2 Carbon and extraction of Metals" }] },
+          { name: "2.0 Physical Chemistry", subStrands: [
+            { name: "2.1 Energy Changes in physical and chemical processes" }, { name: "2.2 Electrochemistry" }, { name: "2.3 Nuclear chemistry" }
+          ]},
+          { name: "3.0 Organic Chemistry", subStrands: [
+            { name: "3.1 Alkanols" }, { name: "3.2 Alkanoic acids" }, { name: "3.3 Detergents" }, { name: "3.4 Polymers" }
+          ]}
+        ]
+      },
+      "Core Mathematics": {
+        officialSource: "https://drive.google.com/file/d/1fWQgXTbmpU4jcrUeBj8LiOlvVcAJSrQP/preview",
+        sourceEdition: "KICD March 2026",
+        strands: [
+          { name: "1.0 Numbers and Algebra", subStrands: [
+            { name: "1.1 Sets" }, { name: "1.2 Binomial Expansions" }, { name: "1.3 Compound Proportions, Rates of Work and Mixtures" }, { name: "1.4 Linear Programming" }
+          ]},
+          { name: "2.0 Measurements and Geometry", subStrands: [
+            { name: "2.1 Matrices and Transformations" }, { name: "2.2 Area Approximations: counting squares, trapezoidal rule, mid-ordinate rule" },
+            { name: "2.3 Loci" }, { name: "2.4 Three-dimensional Geometry" }, { name: "2.5 Trigonometry III" }, { name: "2.6 Vectors II" }, { name: "2.7 Navigation" }
+          ]},
+          { name: "3.0 Statistics and Probability", subStrands: [{ name: "3.1 Statistics II" }] },
+          { name: "4.0 Calculus", subStrands: [{ name: "4.1 Differentiation II" }, { name: "4.2 Integration" }] }
+        ]
+      },
+      "Essential Mathematics": {
+        officialSource: "https://drive.google.com/file/d/1EZY-DH1iHY8iCTg8JDf6xkaUKOPHWP2E/preview",
+        sourceEdition: "KICD March 2026",
+        strands: [
+          { name: "1.0 Numbers and Algebra", subStrands: [
+            { name: "1.1 Sets" }, { name: "1.2 Compound proportions, rates of work and mixtures" },
+            { name: "1.3 Linear inequalities" }, { name: "1.4 Linear programming" }
+          ]},
+          { name: "2.0 Measurements and Geometry", subStrands: [
+            { name: "2.1 Area approximations" }, { name: "2.2 Vectors" }, { name: "2.3 Navigation" }, { name: "2.4 Commercial Arithmetic III" }
+          ]},
+          { name: "3.0 Statistics and Probability", subStrands: [{ name: "3.1 Statistics III" }, { name: "3.2 Probability III" }] }
+        ]
+      },
+      "General Science": {
+        officialSource: "https://drive.google.com/file/d/1sZigVO4-SD6cxio9wXcbAkPuL5u14GG0/preview",
+        sourceEdition: "KICD March 2026",
+        strands: [
+          { name: "1.0 Life Science", subStrands: [
+            { name: "1.1 The Ecosystems" }, { name: "1.2 Cell Division" }, { name: "1.3 Introduction to Genetics" },
+            { name: "1.4 Evolution and Biodiversity" }, { name: "1.5 Skeletal and Muscular System" }
+          ]},
+          { name: "2.0 Matter and Chemical Reactions", subStrands: [
+            { name: "2.1 Carbon and its Oxides" }, { name: "2.2 Alkanols, Alkanoic Acids and Esters" },
+            { name: "2.3 Detergents" }, { name: "2.4 Polymers" }, { name: "2.5 Electrolysis" }
+          ]},
+          { name: "3.0 Natural Physical Science", subStrands: [
+            { name: "3.1 Electrostatics" }, { name: "3.2 Current Electricity" }, { name: "3.3 Mains Electricity" },
+            { name: "3.4 Projectile Motion" }, { name: "3.5 Electromagnetic Spectrum" }
+          ]}
+        ]
+      },
+      "Physics": {
+        officialSource: "https://drive.google.com/file/d/19s1ooB6CzN5RB9hAz85T0HemYdCx3sf9/preview",
+        sourceEdition: "KICD March 2026 (design status should be rechecked before launch)",
+        strands: [
+          { name: "1.0 Mechanics and Thermal Physics", subStrands: [
+            { name: "1.1 Dynamics" }, { name: "1.2 Uniform Circular motion" }, { name: "1.3 Floating and Sinking" }, { name: "1.4 Quantity of Heat" }
+          ]},
+          { name: "2.0 Waves and Optics", subStrands: [{ name: "2.1 Thin lenses" }, { name: "2.2 Photoelectric effect" }] },
+          { name: "3.0 Electricity and Magnetism", subStrands: [
+            { name: "3.1 Electromagnetic induction" }, { name: "3.2 Mains electricity" }, { name: "3.3 Transistors" }
+          ]},
+          { name: "4.0 Environmental and Space Physics", subStrands: [{ name: "4.1 Introduction to Satellites" }] }
+        ]
+      },
     }
   },
 };
