@@ -539,6 +539,45 @@ function App() {
   const [soloFeedback, setSoloFeedback] = useState('')
   const [sessionStartedAt, setSessionStartedAt] = useState(null)
   const [timerNow, setTimerNow] = useState(Date.now())
+  const [communityGroups, setCommunityGroups] = useState([])
+  const [communityMemberships, setCommunityMemberships] = useState([])
+  const [communityPosts, setCommunityPosts] = useState([])
+  const [communityLoading, setCommunityLoading] = useState(false)
+  const [communityError, setCommunityError] = useState('')
+  const [communityFeedback, setCommunityFeedback] = useState('')
+  const [communityDraft, setCommunityDraft] = useState('')
+  const [selectedCommunityGroup, setSelectedCommunityGroup] = useState('biology-circle')
+  const [reportingPost, setReportingPost] = useState('')
+  const [reportReason, setReportReason] = useState('Unkind or bullying')
+
+  useEffect(() => {
+    if (screen !== 'community' || !authUser?.id) return undefined
+    let active = true
+    async function loadCommunity() {
+      setCommunityLoading(true)
+      setCommunityError('')
+      const [groupsResult, membershipsResult, postsResult] = await Promise.all([
+        supabase.from('community_groups').select('*').order('name'),
+        supabase.from('community_memberships').select('group_id').eq('learner_id', authUser.id),
+        supabase.from('community_posts').select('*').eq('status', 'visible').order('created_at', { ascending: false }).limit(80),
+      ])
+      if (!active) return
+      const error = groupsResult.error || membershipsResult.error || postsResult.error
+      if (error) {
+        setCommunityError(error.message.includes('does not exist') ? 'The Community Hub database setup is still required. Run supabase/community_hub.sql in your Supabase SQL Editor, then reload this page.' : error.message)
+      } else {
+        setCommunityGroups(groupsResult.data || [])
+        setCommunityMemberships((membershipsResult.data || []).map(row => row.group_id))
+        setCommunityPosts(postsResult.data || [])
+        if (groupsResult.data?.length && !groupsResult.data.some(group => group.id === selectedCommunityGroup)) {
+          setSelectedCommunityGroup(groupsResult.data[0].id)
+        }
+      }
+      setCommunityLoading(false)
+    }
+    loadCommunity()
+    return () => { active = false }
+  }, [screen, authUser?.id])
 
   useEffect(() => {
     let active = true
@@ -2259,59 +2298,195 @@ function App() {
     )
   }
 
+  async function refreshCommunityPosts() {
+    const { data, error } = await supabase.from('community_posts').select('*').eq('status', 'visible').order('created_at', { ascending: false }).limit(80)
+    if (error) setCommunityError(error.message)
+    else setCommunityPosts(data || [])
+  }
+
+  async function joinCommunityGroup(groupId) {
+    if (!authUser?.id) return navigate('signin')
+    setCommunityFeedback('')
+    const { error } = await supabase.from('community_memberships').insert({ group_id: groupId, learner_id: authUser.id })
+    if (error && error.code !== '23505') setCommunityError(error.message)
+    else {
+      setCommunityMemberships(current => current.includes(groupId) ? current : [...current, groupId])
+      setCommunityFeedback('You joined the group. Welcome to the conversation!')
+    }
+  }
+
+  async function leaveCommunityGroup(groupId) {
+    const { error } = await supabase.from('community_memberships').delete().eq('group_id', groupId).eq('learner_id', authUser.id)
+    if (error) setCommunityError(error.message)
+    else {
+      setCommunityMemberships(current => current.filter(id => id !== groupId))
+      setCommunityFeedback('You left the group.')
+    }
+  }
+
+  async function publishCommunityPost(event) {
+    event.preventDefault()
+    const content = communityDraft.trim()
+    if (!content || !authUser?.id) return
+    if (!communityMemberships.includes(selectedCommunityGroup)) {
+      setCommunityError('Join this subject group before posting.')
+      return
+    }
+    const { error } = await supabase.from('community_posts').insert({
+      group_id: selectedCommunityGroup,
+      author_id: authUser.id,
+      content,
+    })
+    if (error) setCommunityError(error.message)
+    else {
+      setCommunityDraft('')
+      setCommunityError('')
+      setCommunityFeedback('Your post has been shared with this group.')
+      await refreshCommunityPosts()
+    }
+  }
+
+  async function submitCommunityReport(postId) {
+    if (!authUser?.id) return
+    const { error } = await supabase.from('community_reports').insert({
+      reporter_id: authUser.id,
+      post_id: postId,
+      reason: reportReason,
+    })
+    if (error && error.code !== '23505') setCommunityError(error.message)
+    else {
+      setReportingPost('')
+      setCommunityFeedback('Report submitted. Thank you for helping keep the community safe.')
+    }
+  }
+
   function CommunityScreen() {
+    const selectedGroup = communityGroups.find(group => group.id === selectedCommunityGroup)
+    const groupPosts = communityPosts.filter(post => post.group_id === selectedCommunityGroup)
     return (
       <PageShell>
         <div className="page-intro">
           <span className="eyebrow">THE STEMORA COMMUNITY</span>
           <h1>Curiosity brings us <span>together.</span></h1>
-          <p>
-            A welcoming space where learners can share interests,
-            exchange ideas and grow together.
-          </p>
+          <p>Find a subject circle, exchange thoughtful questions and learn alongside other curious minds.</p>
         </div>
 
-        <section className="community-welcome-panel">
-          <div className="community-welcome-art">🌍✨</div>
-          <div>
-            <span className="eyebrow">A PLACE FOR EVERY CURIOUS MIND</span>
-            <h2>Your ideas belong here.</h2>
-            <p>
-              Discover shared interests, celebrate creativity and
-              find inspiration from other learners.
-            </p>
-          </div>
-        </section>
+        {!authUser ? (
+          <section className="community-welcome-panel">
+            <div className="community-welcome-art">🌍✨</div>
+            <div>
+              <span className="eyebrow">A SAFER SPACE TO LEARN TOGETHER</span>
+              <h2>Your ideas belong here.</h2>
+              <p>Sign in to explore subject groups and participate. Your account name is shown on posts; private contact details are not displayed.</p>
+              <button className="primary-button" onClick={() => navigate('signin')}>Sign in to explore groups</button>
+            </div>
+          </section>
+        ) : (
+          <>
+            <section className="community-welcome-panel">
+              <div className="community-welcome-art">🌍✨</div>
+              <div>
+                <span className="eyebrow">A PLACE FOR EVERY CURIOUS MIND</span>
+                <h2>Learn together. Be respectful.</h2>
+                <p>Join subject groups, ask academic questions and share ideas. No public direct messages or open stranger-to-stranger calls.</p>
+              </div>
+            </section>
 
-        <div className="community-card-grid">
-          {communityIdeas.map(item => (
-            <article
-              className="community-topic-card"
-              key={item.title}
-              style={{ '--topic-color': item.color }}
-            >
-              <span>{item.icon}</span>
-              <h2>{item.title}</h2>
-              <p>{item.text}</p>
-            </article>
-          ))}
-        </div>
+            {communityError && <div className="community-alert" role="alert">{communityError}</div>}
+            {communityFeedback && <div className="community-feedback" role="status">{communityFeedback}</div>}
+            {communityLoading && <p className="community-loading">Loading your learning circles…</p>}
+
+            {!communityLoading && !communityError && (
+              <>
+                <section className="community-groups-section">
+                  <div className="section-heading">
+                    <span className="eyebrow">FIND YOUR CIRCLE</span>
+                    <h2>Subject <span>groups.</span></h2>
+                    <p>Join a group to read and share posts in that learning space.</p>
+                  </div>
+                  <div className="community-live-grid">
+                    {communityGroups.map(group => {
+                      const joined = communityMemberships.includes(group.id)
+                      return (
+                        <article className={`community-live-card ${selectedCommunityGroup === group.id ? 'is-selected' : ''}`} key={group.id} style={{ '--topic-color': group.accent }}>
+                          <span className="community-live-subject">{group.subject}</span>
+                          <h3>{group.name}</h3>
+                          <p>{group.description}</p>
+                          <div className="community-live-actions">
+                            <button className="secondary-button" onClick={() => setSelectedCommunityGroup(group.id)}>Open group</button>
+                            {joined
+                              ? <button className="quiet-button" onClick={() => leaveCommunityGroup(group.id)}>Leave</button>
+                              : <button className="primary-button" onClick={() => joinCommunityGroup(group.id)}>Join group</button>}
+                          </div>
+                        </article>
+                      )
+                    })}
+                  </div>
+                </section>
+
+                {selectedGroup && (
+                  <section className="community-discussion-section">
+                    <div className="community-discussion-heading">
+                      <div>
+                        <span className="eyebrow">GROUP DISCUSSION</span>
+                        <h2>{selectedGroup.name}</h2>
+                      </div>
+                      <span className="community-member-state">{communityMemberships.includes(selectedGroup.id) ? 'Member' : 'Previewing group'}</span>
+                    </div>
+
+                    {communityMemberships.includes(selectedGroup.id) ? (
+                      <form className="community-compose" onSubmit={publishCommunityPost}>
+                        <label htmlFor="community-post">Share an academic question or discovery</label>
+                        <textarea id="community-post" value={communityDraft} onChange={event => setCommunityDraft(event.target.value)} maxLength={1200} rows={4} placeholder="What are you curious about? Keep posts kind and avoid sharing private information." />
+                        <div className="community-compose-footer">
+                          <span>{communityDraft.length}/1200 characters</span>
+                          <button className="primary-button" type="submit" disabled={!communityDraft.trim()}>Publish post</button>
+                        </div>
+                      </form>
+                    ) : (
+                      <div className="community-join-prompt">Join this group to contribute to its discussion.</div>
+                    )}
+
+                    <div className="community-post-list">
+                      {groupPosts.length ? groupPosts.map(post => (
+                        <article className="community-post-card" key={post.id}>
+                          <div className="community-post-meta">
+                            <strong>{post.author_display_name || 'Learner'}</strong>
+                            <span>{new Date(post.created_at).toLocaleString()}</span>
+                          </div>
+                          <p>{post.content}</p>
+                          {post.author_id !== authUser.id && (
+                            reportingPost === post.id ? (
+                              <div className="community-report-form">
+                                <select value={reportReason} onChange={event => setReportReason(event.target.value)}>
+                                  <option>Unkind or bullying</option>
+                                  <option>Spam</option>
+                                  <option>Unsafe personal information</option>
+                                  <option>Other concern</option>
+                                </select>
+                                <button className="quiet-button" onClick={() => submitCommunityReport(post.id)}>Submit report</button>
+                                <button className="quiet-button" onClick={() => setReportingPost('')}>Cancel</button>
+                              </div>
+                            ) : <button className="community-report-link" onClick={() => setReportingPost(post.id)}>Report post</button>
+                          )}
+                        </article>
+                      )) : <div className="community-empty-state">No posts here yet. A thoughtful first question can get the conversation started.</div>}
+                    </div>
+                  </section>
+                )}
+              </>
+            )}
+          </>
+        )}
 
         <div className="community-note">
-          <span>🌟</span>
+          <span>🛡️</span>
           <div>
-            <strong>The community experience is being designed.</strong>
-            <p>
-              These are preview sections, not live member accounts or
-              conversations. Real community features will include
-              privacy, moderation and learner-safety controls.
-            </p>
+            <strong>Community safety comes first.</strong>
+            <p>Posts can be reported. Keep personal contact details, exact locations and private information out of public posts. Direct messaging and open calls are not part of this first release.</p>
           </div>
         </div>
-
-        <BackButton destination="welcome">
-          ← Back to homepage
-        </BackButton>
+        <BackButton destination="welcome">← Back to homepage</BackButton>
       </PageShell>
     )
   }
