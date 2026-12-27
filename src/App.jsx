@@ -1878,7 +1878,7 @@ function App() {
           </div>
 
           <section className="solo-panel solo-planner-panel">
-            <div className="solo-panel-heading"><div><span className="solo-section-kicker">STUDY PLANNER · DEVICE SAVED</span><h2>Turn intentions into a plan.</h2><p className="solo-muted-copy">Add specific tasks for your study sessions. Planner tasks are saved in this browser.</p></div><strong className="solo-planner-count">{soloPlanTasks.filter(task => task.done).length}/{soloPlanTasks.length} done</strong></div>
+            <div className="solo-panel-heading"><div><span className="solo-section-kicker">{authUser?.id ? 'STUDY PLANNER · ACCOUNT SYNC' : 'STUDY PLANNER · DEVICE SAVED'}</span><h2>Turn intentions into a plan.</h2><p className="solo-muted-copy">{authUser?.id ? 'Your tasks sync to your learner account when the updated Solo Study database migration is installed.' : 'Tasks are saved in this browser. Sign in and install the planner migration to sync across devices.'}</p></div><strong className="solo-planner-count">{soloPlanTasks.filter(task => task.done).length}/{soloPlanTasks.length} done</strong></div>
             <form className="solo-planner-form" onSubmit={addPlanTask}>
               <label>What will you work on?<input value={planDraft} onChange={event => setPlanDraft(event.target.value)} placeholder="e.g. Practise quadratic equations" maxLength={120} required /></label>
               <label>Study date<input type="date" value={planDate} onChange={event => setPlanDate(event.target.value)} required /></label>
