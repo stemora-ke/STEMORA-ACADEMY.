@@ -99,7 +99,7 @@ const academyCharacters = [
     id: 'nova',
     name: 'Nova',
     role: 'Academy Guide',
-    emoji: '🧑🏽‍🚀',
+    emoji: '✦',
     accent: '#B58CFF',
     description: 'Your friendly guide through the STEMORA universe.',
     personality: 'Confident, warm and encouraging.',
@@ -107,9 +107,9 @@ const academyCharacters = [
   },
   {
     id: 'asha',
-    name: 'Sumeya',
+    name: 'Sumeiya',
     role: 'Biology Explorer',
-    emoji: '👩🏽‍🔬',
+    emoji: '🌿',
     accent: '#65D98A',
     description: 'A curious Biology explorer who loves understanding life and the natural world.',
     personality: 'Thoughtful, observant and curious.',
@@ -120,7 +120,7 @@ const academyCharacters = [
     id: 'zuri',
     name: 'Zuri',
     role: 'Chemistry Inventor',
-    emoji: '👩🏾‍🔬',
+    emoji: '⚗️',
     accent: '#FF75C8',
     description: 'An inventive Chemistry explorer who turns questions into experiments and discoveries.',
     personality: 'Energetic, creative and playful.',
@@ -131,7 +131,7 @@ const academyCharacters = [
     id: 'kito',
     name: 'Kito',
     role: 'Physics Adventurer',
-    emoji: '🧑🏿‍🚀',
+    emoji: '🪐',
     accent: '#68B9FF',
     description: 'An analytical adventurer fascinated by motion, energy, forces and space.',
     personality: 'Analytical, adventurous and thoughtful.',
@@ -141,9 +141,9 @@ const academyCharacters = [
     id: 'ivy',
     name: 'Orioki',
     role: 'Academy Custodian',
-    emoji: '👩🏽‍💼',
+    emoji: '✧',
     accent: '#D6A36A',
-    description: 'The senior guardian and overseer of STEMORA ACADEMY. Ivy helps guide the community and is a point of contact for questions, concerns and complaints.',
+    description: 'The senior guardian and overseer of STEMORA ACADEMY. Orioki helps guide the community and is a point of contact for questions, concerns and complaints.',
     personality: 'Intelligent, confident, welcoming and authoritative.',
     world: 'Academy leadership',
     identity: 'Natural full Afro hairstyle, caramel-brown complexion, glasses and formal professional outfits.'
@@ -181,10 +181,10 @@ const introScenes = [
     kind: 'character',
     eyebrow: 'THE BIOLOGY WORLD',
     title: 'The living world is full of mysteries.',
-    speaker: 'SUMEYA',
+    speaker: 'SUMEIYA',
     role: 'Biology Explorer',
     emoji: '👩🏽‍🔬',
-    dialogue: 'I’m Sumeya. I love asking how living things work. Come with me and let’s explore the tiny details and big wonders of life.',
+    dialogue: 'I’m Sumeiya. I love asking how living things work. Come with me and let’s explore the tiny details and big wonders of life.',
     voice: 'Curious, thoughtful and observant',
     accent: '#65D98A'
   },
@@ -401,17 +401,17 @@ const soloSubjectColors = {
 
 
 function CharacterFigure({ variant = 'nova', className = '' }) {
-  const isSumeya = variant === 'asha'
+  const isSumeiya = variant === 'asha'
   const isZuri = variant === 'zuri'
   const isOrioki = variant === 'ivy'
   const isKito = variant === 'kito'
   const isArrival = variant === 'arrival'
-  const skin = isSumeya ? '#9B634B' : isZuri ? '#B87955' : isOrioki ? '#A96F50' : isKito ? '#754A35' : '#B87955'
-  const suit = isSumeya ? '#23845E' : isZuri ? '#B83E83' : isOrioki ? '#403A61' : isKito ? '#286AA8' : '#6851A8'
-  const darkSuit = isSumeya ? '#15563F' : isZuri ? '#762650' : isOrioki ? '#292743' : isKito ? '#194B7D' : '#45377E'
-  const trim = isSumeya ? '#C8F1D9' : isZuri ? '#FFE0EF' : isOrioki ? '#E3C99F' : isKito ? '#C5E8FF' : '#E2D4FF'
+  const skin = isSumeiya ? '#9B634B' : isZuri ? '#B87955' : isOrioki ? '#A96F50' : isKito ? '#754A35' : '#B87955'
+  const suit = isSumeiya ? '#23845E' : isZuri ? '#B83E83' : isOrioki ? '#403A61' : isKito ? '#286AA8' : '#6851A8'
+  const darkSuit = isSumeiya ? '#15563F' : isZuri ? '#762650' : isOrioki ? '#292743' : isKito ? '#194B7D' : '#45377E'
+  const trim = isSumeiya ? '#C8F1D9' : isZuri ? '#FFE0EF' : isOrioki ? '#E3C99F' : isKito ? '#C5E8FF' : '#E2D4FF'
   const hair = isOrioki ? '#241722' : isKito ? '#17131A' : '#21151D'
-  const label = isSumeya ? 'Sumeya, Biology Explorer, wearing a teal hijab' : isZuri ? 'Zuri, Chemistry Inventor, wearing a colourful Indian kurta and dupatta' : isOrioki ? 'Orioki, Academy Custodian, with a natural full Afro hairstyle and glasses' : isKito ? 'Kito, Physics Adventurer' : 'Nova, Academy Guide'
+  const label = isSumeiya ? 'Sumeiya, Biology Explorer, wearing a teal hijab' : isZuri ? 'Zuri, Chemistry Inventor, wearing a colourful Indian kurta and dupatta' : isOrioki ? 'Orioki, Academy Custodian, with a natural full Afro hairstyle and glasses' : isKito ? 'Kito, Physics Adventurer' : 'Nova, Academy Guide'
 
   if (isArrival) {
     return (
@@ -443,7 +443,7 @@ function CharacterFigure({ variant = 'nova', className = '' }) {
       </defs>
       <ellipse cx="110" cy="302" rx="58" ry="9" fill="#02040C" opacity=".38"/>
       {/* Legs and shoes are drawn first and stay attached to the hips. */}
-      <path d="M83 220 L78 279 Q91 289 105 281 L110 225 M110 225 L115 281 Q129 289 142 279 L137 220Z" fill={isSumeya || isZuri ? '#29263B' : '#25243A'} stroke="#17162B" strokeWidth="2"/>
+      <path d="M83 220 L78 279 Q91 289 105 281 L110 225 M110 225 L115 281 Q129 289 142 279 L137 220Z" fill={isSumeiya || isZuri ? '#29263B' : '#25243A'} stroke="#17162B" strokeWidth="2"/>
       <path d="M76 278 Q91 273 106 283 L104 296 L65 296 Q62 286 76 278 M114 283 Q130 273 144 278 Q158 286 153 296 L116 296Z" fill="#242139" stroke="#111020" strokeWidth="2"/>
       <path d="M69 290 L103 290 M117 290 L150 290" stroke={trim} strokeWidth="2" opacity=".55"/>
       {/* Neck and arms sit behind the torso, so no detached hands appear. */}
@@ -457,7 +457,7 @@ function CharacterFigure({ variant = 'nova', className = '' }) {
       <path d="M83 132 Q110 119 137 132 Q149 140 151 165 L157 224 Q110 239 63 224 L69 165 Q71 140 83 132Z" fill={\`url(#cloth-\${variant})\`} stroke={trim} strokeWidth="3" strokeLinejoin="round"/>
       <path d="M90 137 Q110 151 130 137 L136 169 Q110 182 84 169Z" fill={darkSuit} opacity=".6"/>
       {/* Character-specific clothing and identity details. */}
-      {isSumeya && <>
+      {isSumeiya && <>
         <path d="M79 132 Q110 153 141 132 L151 226 Q110 239 69 226Z" fill={\`url(#cloth-\${variant})\`} stroke="#B9E9CE" strokeWidth="2"/>
         <path d="M75 140 Q58 111 69 70 Q73 31 110 27 Q147 31 151 70 Q162 111 145 140 Q136 118 110 118 Q84 118 75 140Z" fill="#287C5D" stroke="#B9E9CE" strokeWidth="3"/>
         <path d="M79 73 Q82 36 110 35 Q138 36 141 73 L139 104 Q130 126 110 132 Q90 126 81 104Z" fill={\`url(#skin-\${variant})\`}/>
@@ -489,7 +489,7 @@ function CharacterFigure({ variant = 'nova', className = '' }) {
         <rect x="114" y="65" width="24" height="18" rx="6" fill="none" stroke="#2B2030" strokeWidth="3"/>
         <path d="M106 72 L114 72" stroke="#2B2030" strokeWidth="3"/>
       </>}
-      {!isSumeya && !isZuri && !isOrioki && <>
+      {!isSumeiya && !isZuri && !isOrioki && <>
         <path d="M80 72 Q77 31 110 27 Q144 31 141 72 L135 105 Q110 126 85 105Z" fill={\`url(#skin-\${variant})\`}/>
         <path d="M80 66 Q82 29 110 29 Q138 29 141 66 Q125 50 110 52 Q94 50 80 66Z" fill={hair}/>
         <path d="M110 143 L110 222 M91 170 L129 170" stroke={trim} strokeWidth="3" opacity=".85"/>
