@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import { supabase } from './lib/supabase'
 import { curriculumData } from './curriculumData'
 import { curriculumCatalog } from './curriculumCatalog'
+import { getDailyQuote } from './dailyQuotes'
 import RevisionStudio from './RevisionStudio'
 import PracticeLab from './PracticeLab'
 import './App.css'
@@ -1193,6 +1194,11 @@ function App() {
   function CurriculumScreen() {
     return (
       <PageShell>
+        {authUser?.id && <section className="daily-quote-card daily-quote-welcome">
+          <span className="daily-quote-kicker">✦ YOUR DAILY STUDY THOUGHT</span>
+          <blockquote>“{getDailyQuote()}”</blockquote>
+          <div><span>STEMORA ORIGINAL</span><small>One thought for today. A new one tomorrow.</small></div>
+        </section>}
         <div className="page-intro">
           <span className="eyebrow">CURRICULUM NAVIGATOR</span>
           <h1>Choose your <span>learning world.</span></h1>
@@ -1716,6 +1722,12 @@ function App() {
               {soloSyncStatus === 'synced' ? 'Synced to your account' : soloSyncStatus === 'syncing' ? 'Syncing your study data' : 'Saved on this device'}
             </div>
           </div>
+
+          <section className="daily-quote-card daily-quote-study">
+            <span className="daily-quote-kicker">✦ TODAY'S STUDY THOUGHT</span>
+            <blockquote>“{getDailyQuote()}”</blockquote>
+            <div><span>STEMORA ORIGINAL</span><small>{authUser?.id ? 'A fresh thought for your learning journey each day.' : 'A fresh thought for every learner, every day.'}</small></div>
+          </section>
 
           <div className="solo-selection-panel">
             <div className="solo-selection-copy">
