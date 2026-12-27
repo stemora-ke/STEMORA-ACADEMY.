@@ -4,6 +4,14 @@ import './PracticeLab.css'
 
 const PREFIX = 'stemora_practice_lab_'
 const makeId = () => window.crypto?.randomUUID?.() || 'q-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8)
+const mergeByLatest = items => {
+  const merged = new Map()
+  for (const item of items) {
+    const current = merged.get(item.id)
+    if (!current || new Date(item.updated_at || 0) >= new Date(current.updated_at || 0)) merged.set(item.id, item)
+  }
+  return [...merged.values()]
+}
 const readLocal = id => {
   try { const data = JSON.parse(localStorage.getItem(PREFIX + id) || 'null'); return Array.isArray(data) ? data : [] }
   catch { return [] }
@@ -34,7 +42,9 @@ export default function PracticeLab({ division, grade, subject, authUser, onBack
   useEffect(() => {
     let live = true
     async function load() {
-      const local = readLocal(owner)
+      const accountLocal = readLocal(owner)
+      const guestLocal = authUser?.id ? readLocal('guest') : []
+      const local = mergeByLatest([...accountLocal, ...guestLocal])
       if (live) setSets(local)
       if (!authUser?.id) { if (live) { setSync('local'); setReady(true) } return }
       setSync('syncing')
