@@ -146,6 +146,123 @@ export const authoredLessons = {
       }
     ]
   }
+
+  'Senior School|Grade 11|Chemistry|1.1 The mole': {
+    title: 'The mole',
+    subtitle: 'Connect the tiny particle world to quantities that can be measured in the laboratory.',
+    estimatedMinutes: 25,
+    outcomes: [
+      'Explain why chemists use the mole as a counting unit.',
+      'State the Avogadro constant and use its units correctly.',
+      'Calculate amount of substance from mass and molar mass.',
+      'Relate amount of substance to the number of particles.'
+    ],
+    vocabulary: [
+      { term: 'Amount of substance', definition: 'A physical quantity that measures the number of specified elementary entities in a sample; its SI unit is the mole (mol).' },
+      { term: 'Mole', definition: 'The amount of substance containing exactly 6.02214076 × 10²³ specified elementary entities.' },
+      { term: 'Avogadro constant', definition: 'The number of specified entities per mole: 6.02214076 × 10²³ mol⁻¹.' },
+      { term: 'Molar mass', definition: 'The mass of one mole of a substance, commonly expressed in grams per mole (g mol⁻¹).' },
+      { term: 'Relative formula mass', definition: 'The sum of the relative atomic masses in a chemical formula; its numerical value corresponds to molar mass in g mol⁻¹.' }
+    ],
+    sections: [
+      {
+        heading: 'Why chemists need the mole',
+        paragraphs: [
+          'Atoms, ions and molecules are far too small to count one by one in an ordinary laboratory sample. A visible sample contains an enormous number of particles.',
+          'Chemists therefore use a counting unit called the mole, just as a dozen represents 12 items. One mole represents 6.02214076 × 10²³ specified entities. The entities must always be identified: they may be atoms, molecules, ions or formula units.'
+        ],
+        bullets: [
+          '1 mol of carbon atoms contains 6.02214076 × 10²³ carbon atoms.',
+          '1 mol of water contains 6.02214076 × 10²³ water molecules.',
+          '1 mol of sodium chloride contains 6.02214076 × 10²³ formula units of sodium chloride.'
+        ],
+        callout: 'Always state what is being counted. One mole of atoms is not the same description as one mole of molecules.'
+      },
+      {
+        heading: 'The Avogadro constant',
+        paragraphs: [
+          'The Avogadro constant is represented by Nₐ. Its value is 6.02214076 × 10²³ mol⁻¹. In many school calculations it is rounded to 6.02 × 10²³ mol⁻¹.',
+          'If the amount of substance is known, multiply it by the Avogadro constant to find the number of entities.'
+        ],
+        bullets: [
+          'Number of entities: N = n × Nₐ',
+          'Amount of substance: n = N ÷ Nₐ',
+          'N is a count of entities; n is measured in moles.'
+        ]
+      },
+      {
+        heading: 'Molar mass',
+        paragraphs: [
+          'Molar mass is the mass of one mole of a substance. It is represented by M and is commonly measured in g mol⁻¹.',
+          'For an element, the molar mass in g mol⁻¹ has the same numerical value as its relative atomic mass. For a compound, add the relative atomic masses of all atoms shown in its formula.'
+        ],
+        table: [
+          ['Substance', 'Calculation', 'Molar mass'],
+          ['Carbon, C', 'Ar = 12', '12 g mol⁻¹'],
+          ['Water, H₂O', '(2 × 1) + 16', '18 g mol⁻¹'],
+          ['Carbon dioxide, CO₂', '12 + (2 × 16)', '44 g mol⁻¹'],
+          ['Magnesium oxide, MgO', '24 + 16', '40 g mol⁻¹']
+        ],
+        callout: 'Use the relative atomic masses supplied in the question or the data booklet. The values in this table are rounded school-level examples.'
+      },
+      {
+        heading: 'Calculating moles from mass',
+        paragraphs: [
+          'The relationship between mass, amount of substance and molar mass is n = m ÷ M. Make sure mass and molar mass use compatible units.',
+          'The same relationship can be rearranged: m = n × M and M = m ÷ n.'
+        ],
+        bullets: [
+          'n = amount of substance in mol',
+          'm = mass in g',
+          'M = molar mass in g mol⁻¹'
+        ],
+        callout: 'A useful unit check: g ÷ (g mol⁻¹) leaves mol.'
+      },
+      {
+        heading: 'Worked example',
+        paragraphs: [
+          'Calculate the amount of substance in 9.0 g of water. The relative atomic masses are H = 1 and O = 16.',
+          'Step 1: Calculate the molar mass of water: M(H₂O) = (2 × 1) + 16 = 18 g mol⁻¹.',
+          'Step 2: Apply n = m ÷ M: n = 9.0 g ÷ 18 g mol⁻¹ = 0.50 mol.',
+          'Therefore, 9.0 g of water contains 0.50 mol of water molecules.',
+          'To find the number of molecules: N = 0.50 × 6.02 × 10²³ = 3.01 × 10²³ molecules.'
+        ],
+        callout: 'Write the formula, substitute values with units, calculate, then state the answer with its unit and the entity being counted.'
+      }
+    ],
+    questions: [
+      {
+        prompt: 'What does one mole of a substance contain?',
+        options: ['12 particles', '6.02 × 10²³ specified entities', '1 gram of particles', '6.02 × 10²³ grams'],
+        answer: 1,
+        explanation: 'One mole contains exactly 6.02214076 × 10²³ specified elementary entities.'
+      },
+      {
+        prompt: 'What is the usual unit for molar mass?',
+        options: ['mol', 'g', 'g mol⁻¹', 'mol g⁻¹'],
+        answer: 2,
+        explanation: 'Molar mass is mass per amount of substance, commonly expressed in grams per mole.'
+      },
+      {
+        prompt: 'Calculate the molar mass of carbon dioxide, CO₂. (C = 12, O = 16)',
+        options: ['28 g mol⁻¹', '32 g mol⁻¹', '44 g mol⁻¹', '48 g mol⁻¹'],
+        answer: 2,
+        explanation: 'CO₂ contains one carbon and two oxygen atoms: 12 + (2 × 16) = 44 g mol⁻¹.'
+      },
+      {
+        prompt: 'How many moles are present in 10 g of calcium carbonate if its molar mass is 100 g mol⁻¹?',
+        options: ['0.01 mol', '0.10 mol', '1.0 mol', '10 mol'],
+        answer: 1,
+        explanation: 'Use n = m ÷ M = 10 g ÷ 100 g mol⁻¹ = 0.10 mol.'
+      },
+      {
+        prompt: 'What is the number of molecules in 0.25 mol of a molecular substance? Use Nₐ = 6.02 × 10²³ mol⁻¹.',
+        options: ['1.505 × 10²³', '2.408 × 10²⁴', '6.02 × 10²³', '2.408 × 10²²'],
+        answer: 0,
+        explanation: 'N = n × Nₐ = 0.25 × 6.02 × 10²³ = 1.505 × 10²³ molecules.'
+      }
+    ]
+  },
 };
 
 export function getAuthoredLesson({ division, grade, subject, topic }) {
