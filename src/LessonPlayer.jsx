@@ -10,18 +10,21 @@ export default function LessonPlayer({ lesson, storageKey, onMarkComplete, isCom
   const [answers, setAnswers] = useState({})
   const [checked, setChecked] = useState({})
   const [showResults, setShowResults] = useState(false)
+  const [loadedKey, setLoadedKey] = useState('')
 
   useEffect(() => {
     const saved = readProgress(storageKey)
     setAnswers(saved.answers || {})
     setChecked(saved.checked || {})
     setShowResults(Boolean(saved.showResults))
+    setLoadedKey(storageKey)
   }, [storageKey])
 
   useEffect(() => {
+    if (loadedKey !== storageKey) return
     try { localStorage.setItem(storageKey, JSON.stringify({ answers, checked, showResults, updatedAt: new Date().toISOString() })) }
     catch { /* The lesson remains usable if browser storage is unavailable. */ }
-  }, [storageKey, answers, checked, showResults])
+  }, [storageKey, loadedKey, answers, checked, showResults])
 
   const score = useMemo(() => lesson.questions.reduce((total, question, index) => total + (checked[index] && Number(answers[index]) === question.answer ? 1 : 0), 0), [lesson.questions, answers, checked])
   const answeredCount = Object.keys(answers).filter(index => answers[index] !== undefined && answers[index] !== '').length
@@ -32,12 +35,6 @@ export default function LessonPlayer({ lesson, storageKey, onMarkComplete, isCom
     setChecked(previous => ({ ...previous, [index]: true }))
   }
 
-  function finishAssessment() {
-    const next = {}
-    lesson.questions.forEach((_, index) => { if (answers[index] !== undefined && answers[index] !== '') next[index] = true })
-    setChecked(next)
-    setShowResults(true)
-  }
 
   function resetAssessment() {
     setAnswers({})
