@@ -399,6 +399,25 @@ const soloSubjectColors = {
   Agriculture: '#A3E635',
 }
 
+
+function CharacterFigure({ variant = 'nova', className = '' }) {
+  return (
+    <span className={`stemora-figure stemora-figure-${variant} ${className}`} aria-hidden="true">
+      <span className="figure-hair" />
+      <span className="figure-head"><span className="figure-eyes" /></span>
+      <span className="figure-neck" />
+      <span className="figure-torso" />
+      <span className="figure-arm figure-arm-left" />
+      <span className="figure-arm figure-arm-right" />
+      <span className="figure-leg figure-leg-left" />
+      <span className="figure-leg figure-leg-right" />
+      <span className="figure-boot figure-boot-left" />
+      <span className="figure-boot figure-boot-right" />
+      <span className="figure-detail" />
+    </span>
+  )
+}
+
 function App() {
   const [screen, setScreen] = useState('intro')
   const [division, setDivision] = useState('')
@@ -759,7 +778,7 @@ function App() {
                       key={member.id}
                       title={member.role}
                     >
-                      <span>{member.emoji}</span>
+                      <CharacterFigure variant={member.id} />
                       <small>{member.speaker}</small>
                     </div>
                   ))}
@@ -767,7 +786,7 @@ function App() {
             ) : (
               <div className={`intro-hero-character intro-hero-${scene.id}`}>
                 <span className="intro-character-aura"></span>
-                <span className="intro-character-emoji">{scene.emoji}</span>
+                <CharacterFigure variant={scene.id} className="intro-character-emoji" />
                 <span className="intro-character-platform"></span>
               </div>
             )}
@@ -887,7 +906,7 @@ function App() {
 
   function PageShell({ children }) {
     return (
-      <div className="cosmic-world">
+      <div className={`cosmic-world cosmic-${screen}`}>
         <Header />
 
         <main className="world-content">
@@ -994,9 +1013,9 @@ function App() {
               <div className="art-orbit orbit-one"></div>
               <div className="art-orbit orbit-two"></div>
               <div className="art-planet">🌍</div>
-              <div className="art-character character-one">🧑‍🚀</div>
-              <div className="art-character character-two">🦊</div>
-              <div className="art-character character-three">🤖</div>
+              <div className="art-character character-one"><CharacterFigure variant="nova" /></div>
+              <div className="art-character character-two"><CharacterFigure variant="asha" /></div>
+              <div className="art-character character-three"><CharacterFigure variant="kito" /></div>
               <div className="art-float float-one">🧪</div>
               <div className="art-float float-two">📚</div>
               <div className="art-float float-three">💡</div>
@@ -1215,7 +1234,7 @@ function App() {
                 style={{ '--character-accent': character.accent }}
               >
                 <div className="character-portrait">
-                  <span>{character.emoji}</span>
+                  <CharacterFigure variant={character.id} />
                 </div>
 
                 <div className="character-profile-info">
@@ -2215,7 +2234,7 @@ function App() {
     return (
       <PageShell>
         <div className="gateway-panel">
-          <div className="gateway-mascot">🧑‍🚀</div>
+          <div className="gateway-mascot"><CharacterFigure variant="nova" /></div>
           <span className="eyebrow">YOUR NEXT ADVENTURE</span>
           <h1>Welcome to <span>STEMORA.</span></h1>
           <p>
@@ -2258,7 +2277,7 @@ function App() {
     return (
       <PageShell>
         <div className="gateway-panel account-panel">
-          <div className="gateway-mascot">{signup ? '🌟' : '👋'}</div>
+          <div className="gateway-mascot"><CharacterFigure variant="ivy" /></div>
           <span className="eyebrow">STEMORA LEARNER ACCOUNTS</span>
           <h1>{signup ? 'Your journey begins.' : 'Welcome back.'}</h1>
           <p>{signup
