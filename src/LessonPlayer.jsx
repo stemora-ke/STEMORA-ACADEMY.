@@ -13,6 +13,8 @@ export default function LessonPlayer({ lesson, storageKey, onMarkComplete, isCom
   const [resultCompletedAt, setResultCompletedAt] = useState('')
   const [loadedKey, setLoadedKey] = useState('')
 
+  const score = useMemo(() => lesson.questions.reduce((total, question, index) => total + (checked[index] && Number(answers[index]) === question.answer ? 1 : 0), 0), [lesson.questions, answers, checked])
+
   useEffect(() => {
     const saved = readProgress(storageKey)
     setAnswers(saved.answers || {})
@@ -24,11 +26,21 @@ export default function LessonPlayer({ lesson, storageKey, onMarkComplete, isCom
 
   useEffect(() => {
     if (loadedKey !== storageKey) return
-    try { localStorage.setItem(storageKey, JSON.stringify({ answers, checked, showResults, score, totalQuestions: lesson.questions.length, lessonTitle: lesson.title, topicName: topic?.sub_strand_name || topic?.name || '', resultCompletedAt: showResults ? (resultCompletedAt || new Date().toISOString()) : '', updatedAt: new Date().toISOString() })) }
-    catch { /* The lesson remains usable if browser storage is unavailable. */ }
+    try {
+      localStorage.setItem(storageKey, JSON.stringify({
+        answers,
+        checked,
+        showResults,
+        score,
+        totalQuestions: lesson.questions.length,
+        lessonKey: storageKey,
+        lessonTitle: lesson.title,
+        topicName: topic?.sub_strand_name || topic?.name || '',
+        resultCompletedAt: showResults ? (resultCompletedAt || new Date().toISOString()) : '',
+        updatedAt: new Date().toISOString()
+      }))
+    } catch { /* The lesson remains usable if browser storage is unavailable. */ }
   }, [storageKey, loadedKey, answers, checked, showResults, score, lesson, topic, resultCompletedAt])
-
-  const score = useMemo(() => lesson.questions.reduce((total, question, index) => total + (checked[index] && Number(answers[index]) === question.answer ? 1 : 0), 0), [lesson.questions, answers, checked])
   const answeredCount = Object.keys(answers).filter(index => answers[index] !== undefined && answers[index] !== '').length
   const allChecked = lesson.questions.every((_, index) => checked[index])
 
