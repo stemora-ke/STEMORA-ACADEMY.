@@ -1753,6 +1753,8 @@ function App() {
         subject: soloSubject,
         strand_name: strand.name,
         sub_strand_name: subStrand.name,
+        official_source: selectedSubjectData?.officialSource || '',
+        source_edition: selectedSubjectData?.sourceEdition || '',
       })),
     )
     const completedTopics = topicItems.filter(topic => soloTopicProgress[topic.topic_key]).length
