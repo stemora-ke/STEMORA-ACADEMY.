@@ -96,7 +96,7 @@ STEMORA includes 100 original, internally written study reflections. A learner s
 
 ## Practice question formats
 
-Practice Lab supports multiple-choice questions with four options and short-answer questions with an expected answer. Both formats require an explanation so learners can review the reasoning after submitting an answer. The current question bank is learner-created; it is not an official or preloaded KICD exam question bank.
+Practice Lab supports multiple-choice questions with four options, true/false questions, and short-answer questions with an expected answer. Both formats require an explanation so learners can review the reasoning after submitting an answer. The current question bank is learner-created; it is not an official or preloaded KICD exam question bank.
 
 
 ## Learn Space and Mastery Dashboard
