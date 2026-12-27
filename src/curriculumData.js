@@ -1221,6 +1221,81 @@ export const curriculumData = {
           { name: "Clothing and Textiles", subStrands: [{ name: "Yarns and Fabrics" }, { name: "Pattern Blocks and Pattern Grading" }, { name: "Clothing Construction Processes: Pockets" }, { name: "Clothing Construction Processes: Openings" }, { name: "Clothing Construction Processes: Sewing Notions (fastenings, trimmings)" }, { name: "Clothing Construction Processes: Waistbands and Hems" }] }
         ]
       },
+      "Islamic Religious Education": {
+        officialSource: "https://drive.google.com/file/d/1Zy9LG0TLNZDbhKGeoNRW8qkl3_Nhat60/preview",
+        sourceEdition: "KICD Grade 11 design (source locator cross-checked)",
+        strands: [
+          { name: "Study of the Qur'an and Hadith", subStrands: [{ name: "Translation of the Qur'an (Tarjamatul-Qur'an)" }, { name: "Selected Surah/Verses" }, { name: "Ulum al-Hadith: Contemporary collections of Hadith" }, { name: "Selected Hadith (justice, leadership, honouring guests)" }] },
+          { name: "Fiqh Al Ibadat Wal Muamalat", subStrands: [{ name: "Secondary sources of Sharia" }, { name: "Ijtihad" }, { name: "Founders of schools of jurisprudence" }, { name: "Islamic finance" }, { name: "The Institution of Waqf" }, { name: "Care for the orphans" }] },
+          { name: "Akhlaq (Moral Teachings)", subStrands: [{ name: "Virtues" }, { name: "Prohibitions in Islam" }] },
+          { name: "Islamic History and Civilisation", subStrands: [{ name: "Abbasid Dynasty" }, { name: "Fatimid Dynasty" }, { name: "Islam in Africa: Egypt, Nigeria" }, { name: "Influence of Islam in Africa" }, { name: "Muslim Scholars" }] }
+        ]
+      },
+      "Marine & Fisheries Technology": {
+        officialSource: "https://drive.google.com/file/d/10Nir4B0MA8VbV9nZg99liydb0l8vAf5k/preview",
+        sourceEdition: "KICD Grade 11 design (source locator cross-checked)",
+        strands: [
+          { name: "Fish Biology and Ecology", subStrands: [{ name: "Fish Taxonomy" }, { name: "Fish Physiology" }] },
+          { name: "Aquaculture", subStrands: [{ name: "Fish cage" }, { name: "Fish Harvesting and Post-Harvest Handling" }, { name: "Fish Value Addition" }, { name: "Fish Marketing" }] },
+          { name: "Capture Fisheries", subStrands: [{ name: "Fundamentals of Fisheries Management" }, { name: "Fishing gears and Methods" }] }
+        ]
+      },
+      "Media Technology": {
+        officialSource: "https://drive.google.com/file/d/11DdWMqmo0TNawArGPc_3UdaWNFS9k09E/preview",
+        sourceEdition: "KICD Grade 11 design (source locator cross-checked)",
+        strands: [
+          { name: "Media Content Creation", subStrands: [{ name: "Fundamentals of Emerging Media Technology" }, { name: "Pre-production" }, { name: "Production" }, { name: "Post-production" }] },
+          { name: "Media Components", subStrands: [{ name: "Photography" }, { name: "Digital Video Production" }, { name: "Audio Production" }] },
+          { name: "Media Entrepreneurship", subStrands: [{ name: "Media ownership and management" }] }
+        ]
+      },
+      "Metalwork": {
+        officialSource: "https://drive.google.com/file/d/1UMtvORnVoqqHs97JtDhGxieJACNY3RXf/preview",
+        sourceEdition: "KICD Grade 11 design (source locator cross-checked)",
+        strands: [
+          { name: "Fundamentals of Metalwork", subStrands: [{ name: "Workshop planning and organization" }, { name: "Fire and Fire Fighting" }] },
+          { name: "Tools and materials in Metalwork", subStrands: [{ name: "Precision measuring tools" }, { name: "Machine tools" }, { name: "Alloy steels" }, { name: "Project" }] },
+          { name: "Related drawing in Metalwork", subStrands: [{ name: "Surface development" }] },
+          { name: "Metal Joining and Finishing Processes", subStrands: [{ name: "Soft Soldering" }, { name: "Brazing" }, { name: "Manual Metal Arc Welding" }, { name: "Project" }] }
+        ]
+      },
+      "Music and Dance": {
+        officialSource: "https://drive.google.com/file/d/1nh-7wbrjH19ajvQ3NhUDt0ZwSimHr-GQ/preview",
+        sourceEdition: "KICD Grade 11 design (source locator cross-checked)",
+        strands: [
+          { name: "Foundations of Music and Dance", subStrands: [{ name: "Rhythm" }, { name: "Melody in Minor Keys" }, { name: "Translation" }, { name: "Setting Text to Music" }, { name: "Three-Part Harmony" }, { name: "Music Production" }, { name: "Dance Production" }] },
+          { name: "Performing", subStrands: [{ name: "Kenyan Folk dances" }, { name: "Choral Music" }, { name: "Kenyan Indigenous Instrumental Ensembles" }, { name: "Western Musical Instruments (Solo Performer)" }, { name: "Contemporary Dances from Africa" }] },
+          { name: "Critical Appreciation", subStrands: [{ name: "Kenyan Folk Dances" }, { name: "Classical Music (Baroque and Classical)" }, { name: "Music and Dance and Mass Media" }] }
+        ]
+      },
+      "Sports and Recreation": {
+        officialSource: "https://drive.google.com/file/d/1s2CkgXcxSyi_8iLmrj3Z-8yb7Crqmf6B/preview",
+        sourceEdition: "KICD Grade 11 design (source locator cross-checked)",
+        strands: [
+          { name: "Health and Fitness", subStrands: [{ name: "Sports and Society" }, { name: "Fitness training methods, Interval training, Circuit training, Fartlek training" }, { name: "Principles of Training" }, { name: "Aerobics" }, { name: "Recreation and Wellness" }, { name: "Injuries in Sports and Recreation" }] },
+          { name: "Coaching", subStrands: [{ name: "Basic Training Methods" }, { name: "Risk Management in Sports" }, { name: "Organisation of Sports and Recreation Activities" }, { name: "Competition Formats in Sports" }, { name: "Tactical Skills in Athletics II" }, { name: "Formations in Games II" }, { name: "Talent Selection and Nurturing" }] },
+          { name: "Officiating", subStrands: [{ name: "Code of Conduct for Officials" }, { name: "Officiating Games II" }, { name: "Officiating Field Events II" }] }
+        ]
+      },
+      "Theatre and Film": {
+        officialSource: "https://drive.google.com/file/d/1l9_K6XK772Hq6DHiknbHEJ58FxCMzrAr/preview",
+        sourceEdition: "KICD Grade 11 design (source locator cross-checked)",
+        strands: [
+          { name: "Creating", subStrands: [{ name: "Introduction to Film" }, { name: "Writing Fictional Film" }, { name: "Documentary Film Writing" }, { name: "Pre-production" }] },
+          { name: "Production", subStrands: [{ name: "Acting for Film" }, { name: "Film Directing" }, { name: "Design in Film" }] },
+          { name: "Theatre, Film and Society", subStrands: [{ name: "Film Judging" }, { name: "Film and Community" }] }
+        ]
+      },
+      "Woodwork": {
+        officialSource: "https://drive.google.com/file/d/1B0-eesVyrLVg8bxBU5NDEVLTIZYsjnqn/preview",
+        sourceEdition: "KICD Grade 11 design (source locator cross-checked)",
+        strands: [
+          { name: "Foundations of Woodwork", subStrands: [{ name: "Trends in woodwork" }, { name: "Health and Safety in the Workshop" }, { name: "Portable Power Tools" }, { name: "Woodworking Machines" }] },
+          { name: "Materials", subStrands: [{ name: "Timber Defects" }, { name: "Manufactured boards" }] },
+          { name: "Timber processes and products", subStrands: [{ name: "Mass Production of timber Items" }, { name: "Finishing" }, { name: "Project Activity: Furniture Item" }] },
+          { name: "Related drawings", subStrands: [{ name: "Orthographic Drawing" }, { name: "Detailed drawing" }] }
+        ]
+      },
     },
     "Grade 12": {
       "Fasihi ya Kiswahili": {
@@ -1436,6 +1511,82 @@ export const curriculumData = {
           { name: "Practical Geography", subStrands: [{ name: "Map Reading and Interpretation" }, { name: "Statistical Methods" }, { name: "Elementary Surveying" }] },
           { name: "Natural Systems and Processes", subStrands: [{ name: "Action of wind and water in arid areas" }, { name: "Lakes" }, { name: "Oceans, Seas and Coasts" }, { name: "Underground Water" }, { name: "Karst Scenery" }, { name: "Glaciation" }] },
           { name: "Human and Economic Activities", subStrands: [{ name: "Fishing" }, { name: "Trade" }, { name: "Settlement and urbanisation" }] }
+        ]
+      },
+      "Hindu Religious Education": {
+        officialSource: "https://drive.google.com/file/d/1iKZKexi-iy90d5x2igJb52YKAtcLVhu_/preview",
+        sourceEdition: "KICD Grade 12 design (source locator cross-checked)",
+        strands: [
+          { name: "Manifestations of Paramatma", subStrands: [{ name: "Practitioners of Sanatan/Vedic faith" }, { name: "Practitioners of Buddhist faith" }, { name: "Practitioners of Sikh faith" }, { name: "Comparative Religion" }] },
+          { name: "Scriptures", subStrands: [{ name: "Scriptural teachings in contemporary life" }, { name: "Religious communities' influence in Kenya" }, { name: "Propagation of faiths" }, { name: "Impact of African Traditional Religion" }] },
+          { name: "Principles of Dharma", subStrands: [{ name: "Core Beliefs" }, { name: "Reincarnation and re-birth" }, { name: "Introduction to the Gunas" }] },
+          { name: "Cultural Practices", subStrands: [{ name: "Religious Practices in Culture across all four faiths" }, { name: "Cultural Perspectives on Road Safety" }] }
+        ]
+      },
+      "History and Citizenship": {
+        officialSource: "https://drive.google.com/file/d/1tPOlPbfa8ePIYSQq5v9vwMUI1zpiRz9R/preview",
+        sourceEdition: "KICD Grade 12 design (source locator cross-checked)",
+        strands: [
+          { name: "Themes in Kenyan History and Citizenship", subStrands: [{ name: "Critical Issues in Kenyan History and Citizenship" }, { name: "Contemporary migrations, settlements and expansion in Kenya" }, { name: "Colonialism in Contemporary Society" }, { name: "Major Economic developments and challenges in Kenya since independence" }, { name: "The Constitutional implementation challenges and remedies" }, { name: "Structure and functions of the National Government of Kenya" }, { name: "External security in Kenya" }] },
+          { name: "Themes in African History and Citizenship", subStrands: [{ name: "Human developments in Africa" }, { name: "African Civilisations" }, { name: "Social, Economic and Political changes during the colonial period" }, { name: "Social and Economic challenges and reforms in post-independent Africa" }, { name: "Conflict Resolutions in Independent Africa" }] },
+          { name: "Themes in World History and Citizenship", subStrands: [{ name: "The Russian Revolution" }, { name: "International organisations (United Nations, BRICS Plus)" }, { name: "International Conventions on Human rights for special groups" }, { name: "African Diaspora" }] },
+          { name: "Themes in Contemporary History and Citizenship", subStrands: [{ name: "The 4th Generation of Industrial Revolution" }, { name: "Peace and conflict transformation at the global level" }, { name: "Kenyan innovations and their adoption in other countries" }] }
+        ]
+      },
+      "Home Science": {
+        officialSource: "https://drive.google.com/file/d/1VdYXsYI114EgPqnwlWJ7Dn9Jmv2Xbct-/preview",
+        sourceEdition: "KICD Grade 12 design (source locator cross-checked)",
+        strands: [
+          { name: "Food and Nutrition", subStrands: [{ name: "Meals for Special Occasions" }, { name: "Convenience Foods" }, { name: "Pastry Making" }, { name: "Yeast Products" }, { name: "Careers in Food and Nutrition" }] },
+          { name: "Home Management", subStrands: [{ name: "Care of the Home: Exterior Environment" }, { name: "Consumer Protection" }, { name: "Special Treatment in Laundry Work" }, { name: "Ventilation and Lighting" }, { name: "Maternal Health Care" }, { name: "Child Health Care" }, { name: "Careers in Home Management" }] },
+          { name: "Clothing and Textiles", subStrands: [{ name: "Clothing Construction Processes: Facings" }, { name: "Clothing Construction Processes: Collars" }, { name: "Clothing Construction Processes: Sleeves and Cuffs" }, { name: "Garment Design and Sketching" }, { name: "Entrepreneurship in Clothing and Textiles" }] }
+        ]
+      },
+      "Marine & Fisheries Technology": {
+        officialSource: "https://drive.google.com/file/d/1pu5vXuuB0ef7Ew1mbVSTpqsJ54e-TLc4/preview",
+        sourceEdition: "KICD Grade 12 design (source locator cross-checked)",
+        strands: [
+          { name: "Fish Biology and Ecology", subStrands: [{ name: "Excretion and osmoregulation in fishes" }, { name: "Buoyancy, Locomotion and Movement in Fishes" }, { name: "Fish Reproduction" }, { name: "Fish Ecology and Ecosystems" }] },
+          { name: "Aquaculture", subStrands: [{ name: "Ornamental Fish culture" }, { name: "Fish feeds and feeding" }, { name: "Record keeping in aquaculture" }, { name: "Technologies and Innovations in aquaculture" }] },
+          { name: "Capture Fisheries", subStrands: [{ name: "Conservation of marine and freshwater environments" }, { name: "Weather and climatic conditions in marine and freshwater" }, { name: "Fishery by-products and their industrial uses" }] },
+          { name: "Marine Operations and Blue Economy", subStrands: [{ name: "Safety of Humans and Equipment in Marine Activities" }, { name: "Safety of Humans and Equipment Undertaking Marine Activities" }, { name: "Marine Resource Utilisation" }, { name: "Blue Economy and Marine Entrepreneurship" }] }
+        ]
+      },
+      "Media Technology": {
+        officialSource: "https://drive.google.com/file/d/1w1pWPDnjM1lVfqXou8ZWkmwBI4a8B7xH/preview",
+        sourceEdition: "KICD Grade 12 design (source locator cross-checked)",
+        strands: [
+          { name: "Media Content Creation", subStrands: [{ name: "Fundamentals of Emerging Media Technology" }, { name: "Pre-production" }, { name: "Production" }, { name: "Post-production" }, { name: "Project Activity (Live stream)" }] },
+          { name: "Media Components", subStrands: [{ name: "Photography: technology and techniques" }, { name: "Digital Video Production" }, { name: "Audio Production" }] },
+          { name: "Media Entrepreneurship", subStrands: [{ name: "Media ownership and management" }] }
+        ]
+      },
+      "Metalwork": {
+        officialSource: "https://drive.google.com/file/d/1OhSGrdsU4-06mTX7bTE5Dkx9WgjRWdpA/preview",
+        sourceEdition: "KICD Grade 12 design (source locator cross-checked)",
+        strands: [
+          { name: "Fundamentals of Metalwork", subStrands: [{ name: "Career Opportunities in Metalwork" }, { name: "Metalwork related businesses" }] },
+          { name: "Tools and Materials in Metalwork", subStrands: [{ name: "Heat treatment of steel" }, { name: "Centre Lathe" }, { name: "Project 1" }] },
+          { name: "Related Drawing in Metalwork", subStrands: [{ name: "Assembly Drawings" }] },
+          { name: "Metal Joining and Finishing Processes", subStrands: [{ name: "Gas Welding" }, { name: "Forging" }, { name: "Surface Finishing Processes" }, { name: "Project 2" }] }
+        ]
+      },
+      "Music and Dance": {
+        officialSource: "https://drive.google.com/file/d/1_HKWsDxTc60lFusFbbuN5IufZiqEapZN/preview",
+        sourceEdition: "KICD Grade 12 design (source locator cross-checked)",
+        strands: [
+          { name: "Foundations of Music and Dance", subStrands: [{ name: "Foundations of Music and Dance" }, { name: "Rhythm" }, { name: "Instrumental Transposition" }, { name: "Setting Text to Music" }, { name: "Four-Part Harmony" }, { name: "Music Notation Software" }, { name: "Dance Production" }] },
+          { name: "Performing", subStrands: [{ name: "Contemporary Songs from Kenya" }, { name: "Western Ensembles" }, { name: "Kenyan-Western Instrumental Ensembles" }, { name: "Western Musical Instruments (Solo)" }, { name: "Contemporary Dances from the Rest of the World" }] },
+          { name: "Critical Appreciation", subStrands: [{ name: "Kenyan Contemporary Songs" }, { name: "Classical Music (Romantic to Present)" }, { name: "Music and Dance Industry" }] }
+        ]
+      },
+      "Sports and Recreation": {
+        officialSource: "https://drive.google.com/file/d/1imCyMeOYWYoV0ZvustqxwN5xIU08EwKU/preview",
+        sourceEdition: "KICD Grade 12 design (source locator cross-checked)",
+        strands: [
+          { name: "Health and Fitness", subStrands: [{ name: "Exercise and Nutrition Requirement" }, { name: "Principles of training: Specificity, Overload and Progression" }, { name: "Injuries in Sports and Recreation" }] },
+          { name: "Coaching", subStrands: [{ name: "Basic Elements of Sports Coaching" }, { name: "Management of Sports and Recreation Activities" }, { name: "Team Management" }, { name: "Tactical Skills and Formations" }, { name: "Talent Exposure and Monetization" }] },
+          { name: "Officiating", subStrands: [{ name: "Game Officials" }, { name: "Officiating Athletics III" }, { name: "Officiating Games III" }, { name: "Ethical Issues in Sports and Recreation" }] }
         ]
       },
     }
