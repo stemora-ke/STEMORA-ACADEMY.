@@ -10,6 +10,7 @@ export default function LessonPlayer({ lesson, storageKey, onMarkComplete, isCom
   const [answers, setAnswers] = useState({})
   const [checked, setChecked] = useState({})
   const [showResults, setShowResults] = useState(false)
+  const [resultCompletedAt, setResultCompletedAt] = useState('')
   const [loadedKey, setLoadedKey] = useState('')
 
   useEffect(() => {
@@ -17,14 +18,15 @@ export default function LessonPlayer({ lesson, storageKey, onMarkComplete, isCom
     setAnswers(saved.answers || {})
     setChecked(saved.checked || {})
     setShowResults(Boolean(saved.showResults))
+    setResultCompletedAt(saved.resultCompletedAt || '')
     setLoadedKey(storageKey)
   }, [storageKey])
 
   useEffect(() => {
     if (loadedKey !== storageKey) return
-    try { localStorage.setItem(storageKey, JSON.stringify({ answers, checked, showResults, updatedAt: new Date().toISOString() })) }
+    try { localStorage.setItem(storageKey, JSON.stringify({ answers, checked, showResults, score, totalQuestions: lesson.questions.length, lessonTitle: lesson.title, topicName: topic?.sub_strand_name || topic?.name || '', resultCompletedAt: showResults ? (resultCompletedAt || new Date().toISOString()) : '', updatedAt: new Date().toISOString() })) }
     catch { /* The lesson remains usable if browser storage is unavailable. */ }
-  }, [storageKey, loadedKey, answers, checked, showResults])
+  }, [storageKey, loadedKey, answers, checked, showResults, score, lesson, topic, resultCompletedAt])
 
   const score = useMemo(() => lesson.questions.reduce((total, question, index) => total + (checked[index] && Number(answers[index]) === question.answer ? 1 : 0), 0), [lesson.questions, answers, checked])
   const answeredCount = Object.keys(answers).filter(index => answers[index] !== undefined && answers[index] !== '').length
@@ -40,6 +42,7 @@ export default function LessonPlayer({ lesson, storageKey, onMarkComplete, isCom
     setAnswers({})
     setChecked({})
     setShowResults(false)
+    setResultCompletedAt('')
   }
 
   return <main className="lesson-player">
@@ -85,7 +88,7 @@ export default function LessonPlayer({ lesson, storageKey, onMarkComplete, isCom
         {!checked[index] ? <button className="lesson-check-button" disabled={answers[index] === undefined} onClick={() => checkQuestion(index)}>Check answer</button> : <div className="lesson-explanation"><strong>{Number(answers[index]) === question.answer ? 'Correct — well reasoned.' : 'Not quite. Review the explanation.'}</strong><p>{question.explanation}</p></div>}
       </article>)}
       <div className="lesson-assessment-footer">
-        {showResults ? <div className="lesson-result"><strong>Your score: {score}/{lesson.questions.length}</strong><p>{score === lesson.questions.length ? 'Excellent recall. Try explaining the whole topic without looking at the lesson.' : score >= 4 ? 'Strong understanding. Revisit any explanation that was unclear.' : 'Use the explanations to revise, then try the questions again.'}</p></div> : <button className="lesson-primary-button" disabled={!allChecked} onClick={() => setShowResults(true)}>View assessment summary</button>}
+        {showResults ? <div className="lesson-result"><strong>Your score: {score}/{lesson.questions.length}</strong><p>{score === lesson.questions.length ? 'Excellent recall. Try explaining the whole topic without looking at the lesson.' : score >= 4 ? 'Strong understanding. Revisit any explanation that was unclear.' : 'Use the explanations to revise, then try the questions again.'}</p></div> : <button className="lesson-primary-button" disabled={!allChecked} onClick={() => { setResultCompletedAt(new Date().toISOString()); setShowResults(true) }}>View assessment summary</button>}
         <button className="lesson-secondary-button" onClick={resetAssessment}>Reset questions</button>
       </div>
     </section>
