@@ -15,6 +15,7 @@ STEMORA ACADEMY is a digital learning space being built around Kenya's Competenc
 - Build flashcard decks and revision notes in Revision Studio, with spaced-repetition review.
 - Create multiple-choice, true/false and short-answer practice sets in Practice Lab, with explanations and attempt history.
 - See one of 100 original STEMORA daily study thoughts on the signed-in curriculum landing page and in Solo Study.
+- Join authenticated subject groups in the first Community Hub release, publish group discussions, and report posts that need moderator attention.
 - Save guest work locally and sync supported study data to a private Supabase account after the relevant SQL migrations are installed.
 
 Some areas of the wider STEMORA vision are still previews and are not yet connected to live services.
@@ -43,10 +44,18 @@ Use the Supabase **publishable** key only. Never put a Supabase service-role key
 2. Open **SQL Editor** and run the contents of `supabase/schema.sql` once.
 3. In the Vercel project settings, add `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` for the environments you intend to test.
 4. Redeploy the preview after changing environment variables.
+5. Run `supabase/solo_study.sql`, `supabase/revision_studio.sql`, and `supabase/practice_lab.sql` for the corresponding private study features.
+6. Run `supabase/community_hub.sql` to enable subject groups, group memberships, discussions, and post reports.
 
 The SQL creates the `public.profiles` table, applies row-level security so learners can access only their own profile, and creates a profile automatically when an authentication user is registered.
 
 If Supabase email confirmation is enabled, a new learner must confirm their email before signing in. The registration screen displays a confirmation message in that case.
+
+## Community Hub database setup
+
+The first Community Hub release requires `supabase/community_hub.sql`. Run it once after `supabase/schema.sql` has created learner profiles. It creates subject groups, learner-owned memberships, group posts, and a private report queue. Learners must join a group before posting. Reports are not readable by ordinary learner accounts; a trusted moderator workflow is still required to review and action reports.
+
+This release intentionally has no direct messages, public contact details, or open stranger-to-stranger calls. Keep personal contact information and precise location out of posts. The Community Hub is for academic discussion and must be actively moderated before a broad public launch.
 
 ## Validation
 
