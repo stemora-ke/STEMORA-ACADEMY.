@@ -2445,3 +2445,23 @@ a {
 }
 .solo-recent-row small { color: #918aa9; font-size: 8px; }
 .solo-recent-row strong { color: #86e3f5; font-size: 9px; }
+
+
+/* Study Planner — structured tasks inside Solo Study */
+.solo-planner-panel{margin:18px 0;border-color:rgba(119,196,255,.2);background:linear-gradient(145deg,rgba(26,29,65,.94),rgba(15,28,48,.94))}
+.solo-planner-count{padding:9px 12px;border:1px solid rgba(104,217,245,.25);border-radius:999px;color:#8de8f5;font-size:12px;white-space:nowrap}
+.solo-planner-form{display:grid;grid-template-columns:minmax(0,2fr) minmax(130px,1fr) minmax(110px,.7fr) auto;align-items:end;gap:12px;margin:18px 0}
+.solo-planner-form label{display:grid;gap:7px;color:#b9b2d2;font-size:10px;font-weight:800}
+.solo-planner-form input,.solo-planner-form select{width:100%;min-height:43px;padding:10px 12px;border:1px solid rgba(180,164,226,.22);border-radius:10px;background:#171a36;color:#f5f1ff;font:inherit;font-size:11px}
+.solo-planner-form .primary-button{min-height:43px;padding:0 15px;white-space:nowrap}
+.solo-planner-list{display:grid;gap:8px;margin-top:14px}
+.solo-planner-list article{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border:1px solid rgba(180,164,226,.14);border-radius:12px;background:rgba(15,18,40,.58)}
+.solo-planner-list article>label{display:flex;align-items:center;gap:11px;min-width:0;cursor:pointer}
+.solo-planner-list article>label input{width:16px;height:16px;accent-color:#70dff0}
+.solo-planner-list article>label span{display:grid;gap:4px;min-width:0}
+.solo-planner-list article strong{color:#f4f0ff;font-size:11px;overflow-wrap:anywhere}
+.solo-planner-list article small{color:#9f98b9;font-size:9px}
+.solo-planner-list article.is-done strong{text-decoration:line-through;color:#9992ad}
+.solo-planner-list article>button{width:28px;height:28px;border:1px solid rgba(255,120,160,.2);border-radius:8px;background:rgba(255,100,140,.08);color:#ff9dbb;font-size:18px;cursor:pointer}
+@media(max-width:850px){.solo-planner-form{grid-template-columns:1fr 1fr}.solo-planner-form label:first-child{grid-column:1/-1}}
+@media(max-width:520px){.solo-planner-form{grid-template-columns:1fr}.solo-planner-form label:first-child{grid-column:auto}.solo-planner-form .primary-button{width:100%}}
