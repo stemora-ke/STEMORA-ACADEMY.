@@ -7,6 +7,7 @@ import { getDailyQuote } from './dailyQuotes'
 import RevisionStudio from './RevisionStudio'
 import PracticeLab from './PracticeLab'
 import MasteryDashboard from './MasteryDashboard'
+import LearnSpace from './LearnSpace'
 import './App.css'
 
 
@@ -1798,6 +1799,17 @@ function App() {
       onOpenPractice={() => navigate('practice')}
     />
 
+    if (screen === 'learn') return <LearnSpace
+      division={soloDivision}
+      grade={soloGrade}
+      subject={soloSubject}
+      topicItems={topicItems}
+      topicProgress={soloTopicProgress}
+      authUser={authUser}
+      onBack={() => navigate('solo')}
+      onMarkComplete={handleTopicToggle}
+    />
+
     return (
       <PageShell>
         <div className="solo-study-page" style={{ '--solo-accent': subjectAccent }}>
@@ -2061,6 +2073,7 @@ function App() {
           </section>
 
           <div className="solo-bottom-actions">
+            <button className="secondary-button" onClick={() => navigate('learn')}>Enter Learn Space ✦</button>
             <button className="secondary-button" onClick={() => navigate('mastery')}>Open Mastery Dashboard ◈</button>
             <button className="secondary-button" onClick={() => navigate('revision')}>Open Revision Studio ✦</button>
             <button className="secondary-button" onClick={() => navigate('practice')}>Open Practice Lab ◈</button>
@@ -2318,6 +2331,7 @@ function App() {
   if (screen === 'curriculum') return <CurriculumScreen />
   if (screen === 'solo') return <SoloStudyScreen />
   if (screen === 'mastery') return <SoloStudyScreen />
+  if (screen === 'learn') return <SoloStudyScreen />
   if (screen === 'practice') return (
     <PageShell>
       <PracticeLab division={soloDivision} grade={soloGrade} subject={soloSubject} authUser={authUser} onBack={() => navigate('solo')} />
