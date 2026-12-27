@@ -2478,3 +2478,133 @@ a {
 .daily-quote-welcome{margin:0 0 28px}
 .daily-quote-study{margin:0 0 20px;border-color:rgba(56,217,245,.2)}
 @media(max-width:600px){.daily-quote-card{padding:18px}.daily-quote-card::after{right:12px;font-size:58px}.daily-quote-card blockquote{font-size:17px}}
+
+
+/* STEMORA WORLD ATMOSPHERES — distinct colour dimensions */
+.cosmic-world {
+  --world-glow: rgba(142, 91, 255, .18);
+  position: relative;
+  isolation: isolate;
+  transition: background 420ms ease;
+}
+.cosmic-world::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 12% 12%, var(--world-glow), transparent 42%),
+    radial-gradient(ellipse at 88% 78%, rgba(51, 190, 235, .10), transparent 38%);
+  transition: background 420ms ease;
+}
+.cosmic-subject { --world-glow: color-mix(in srgb, var(--subject-color, #a78bfa) 27%, transparent); }
+.cosmic-subject .subject-hero-panel {
+  background:
+    radial-gradient(ellipse at 90% 15%, color-mix(in srgb, var(--subject-color) 28%, transparent), transparent 48%),
+    linear-gradient(135deg, rgba(34, 29, 66, .98), rgba(13, 18, 42, .98));
+  border-color: color-mix(in srgb, var(--subject-color) 55%, transparent);
+  box-shadow: 0 22px 70px color-mix(in srgb, var(--subject-color) 13%, transparent);
+}
+.subject-world-card {
+  background:
+    radial-gradient(ellipse at 100% 0%, color-mix(in srgb, var(--subject-color) 20%, transparent), transparent 58%),
+    linear-gradient(145deg, rgba(34, 29, 66, .96), rgba(15, 20, 45, .98));
+  border-color: color-mix(in srgb, var(--subject-color) 30%, var(--border));
+}
+.subject-world-card:hover {
+  box-shadow: 0 18px 48px color-mix(in srgb, var(--subject-color) 22%, transparent);
+}
+.grade-card:nth-child(3n+1) { --card-accent: #65d98a; }
+.grade-card:nth-child(3n+2) { --card-accent: #ff75c8; }
+.grade-card:nth-child(3n) { --card-accent: #68b9ff; }
+.experience-card {
+  background:
+    radial-gradient(ellipse at 100% 0%, color-mix(in srgb, var(--card-accent) 18%, transparent), transparent 60%),
+    linear-gradient(145deg, rgba(34, 29, 66, .96), rgba(15, 20, 45, .98));
+}
+.experience-card:hover {
+  box-shadow: 0 18px 48px color-mix(in srgb, var(--card-accent) 20%, transparent);
+}
+
+/* Full-body, CSS-built STEMORA character illustrations (no floating-head emoji). */
+.stemora-figure {
+  --skin: #a96f50;
+  --hair: #24182a;
+  --outfit: #8562d9;
+  --trim: #e6c8ff;
+  position: relative;
+  display: inline-block;
+  width: 112px;
+  height: 174px;
+  flex: 0 0 auto;
+  vertical-align: middle;
+  filter: drop-shadow(0 10px 12px rgba(0,0,0,.28));
+}
+.stemora-figure-asha { --skin:#9b634b; --hair:#17121b; --outfit:#267d58; --trim:#b8f4ce; }
+.stemora-figure-zuri { --skin:#b77b58; --hair:#24151a; --outfit:#b43f88; --trim:#ffd1ed; }
+.stemora-figure-kito { --skin:#70452f; --hair:#17131a; --outfit:#2869aa; --trim:#b9e2ff; }
+.stemora-figure-ivy { --skin:#a96f50; --hair:#21151d; --outfit:#4d426f; --trim:#e5c9a2; }
+.stemora-figure-arrival { --skin:#b77b58; --hair:#25192a; --outfit:#6651a9; --trim:#e4d5ff; }
+.figure-head {
+  position:absolute; z-index:3; left:39px; top:18px; width:35px; height:42px;
+  border-radius:46% 46% 43% 43%; background:var(--skin);
+  box-shadow: inset 0 -4px 0 rgba(0,0,0,.09);
+}
+.figure-hair {
+  position:absolute; z-index:4; left:34px; top:12px; width:45px; height:29px;
+  border-radius:48% 48% 28% 28%; background:var(--hair);
+}
+.stemora-figure-asha .figure-hair,
+.stemora-figure-zuri .figure-hair,
+.stemora-figure-ivy .figure-hair { height:42px; top:9px; border-radius:55% 55% 35% 35%; }
+.stemora-figure-ivy .figure-hair { width:53px; left:30px; height:48px; border-radius:50% 50% 35% 35%; }
+.figure-eyes {
+  position:absolute; left:8px; top:20px; width:4px; height:4px; border-radius:50%;
+  background:#211722; box-shadow:13px 0 #211722;
+}
+.figure-neck { position:absolute; z-index:2; left:51px; top:54px; width:12px; height:13px; background:var(--skin); }
+.figure-torso {
+  position:absolute; z-index:2; left:31px; top:63px; width:52px; height:59px;
+  border-radius:17px 17px 10px 10px; background:var(--outfit);
+  border:2px solid color-mix(in srgb, var(--trim) 40%, transparent);
+}
+.figure-arm {
+  position:absolute; z-index:1; top:68px; width:15px; height:53px;
+  border-radius:12px; background:var(--skin); transform-origin:top center;
+}
+.figure-arm-left { left:23px; transform:rotate(13deg); }
+.figure-arm-right { right:22px; transform:rotate(-13deg); }
+.figure-leg {
+  position:absolute; z-index:1; top:115px; width:18px; height:42px;
+  border-radius:8px 8px 5px 5px; background:color-mix(in srgb, var(--outfit) 70%, #17152b);
+}
+.figure-leg-left { left:39px; }
+.figure-leg-right { left:59px; }
+.figure-boot {
+  position:absolute; z-index:2; top:151px; width:24px; height:12px;
+  border-radius:5px 8px 4px 4px; background:#242139;
+}
+.figure-boot-left { left:35px; }
+.figure-boot-right { left:57px; }
+.figure-detail {
+  position:absolute; z-index:4; left:53px; top:76px; width:8px; height:22px;
+  border-radius:4px; background:var(--trim); opacity:.9;
+}
+.intro-character-emoji { position:absolute; z-index:3; left:50%; top:50%; transform:translate(-50%,-48%); width:180px; height:260px; }
+.intro-character-emoji .stemora-figure { transform:scale(1.45); transform-origin:center center; }
+.character-portrait { display:grid; place-items:center; min-height:210px; overflow:hidden; }
+.character-portrait .stemora-figure { transform:scale(1.12); transform-origin:center 70%; }
+.intro-speaker-avatar { display:grid; place-items:center; overflow:visible; width:62px; height:76px; border-radius:0; background:transparent; }
+.intro-speaker-avatar .stemora-figure { transform:scale(.48); transform-origin:center center; }
+.intro-team-member .stemora-figure { transform:scale(.48); transform-origin:center 85%; }
+.intro-team-member { overflow:visible; }
+.art-character { display:grid; place-items:center; width:105px; height:155px; border:0; background:transparent; box-shadow:none; }
+.art-character .stemora-figure { transform:scale(.78); transform-origin:center center; }
+.gateway-mascot { display:grid; place-items:center; height:190px; overflow:hidden; }
+.gateway-mascot .stemora-figure { transform:scale(1.05); transform-origin:center 70%; }
+
+@media (max-width: 640px) {
+  .stemora-figure { transform:scale(.86); transform-origin:center bottom; }
+  .intro-character-emoji { transform:translate(-50%,-48%) scale(.82); }
+}
