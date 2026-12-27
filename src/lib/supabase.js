@@ -36,7 +36,8 @@ async function request(path, { method = 'GET', body, accessToken, prefer } = {})
   if (accessToken) headers.Authorization = `Bearer ${accessToken}`
   if (prefer) headers.Prefer = prefer
 
-  const response = await fetch(`${SUPABASE_URL.replace(/\\/$/, '')}${path}`, {
+  const projectUrl = SUPABASE_URL.endsWith('/') ? SUPABASE_URL.slice(0, -1) : SUPABASE_URL
+  const response = await fetch(`${projectUrl}${path}`, {
     method,
     headers,
     body: body === undefined ? undefined : JSON.stringify(body),
