@@ -2539,9 +2539,9 @@ a {
 }
 .intro-character-emoji {
   position:absolute; z-index:3; left:50%; top:50%;
-  transform:translate(-50%,-48%); width:230px; height:310px;
+  transform:translate(-50%,-48%); width:220px; height:320px;
 }
-.intro-character-emoji.stemora-figure { width:230px; height:310px; }
+.intro-character-emoji.stemora-figure { width:220px; height:320px; }
 .character-portrait {
   display:grid; place-items:center; min-height:250px; overflow:hidden;
   background:radial-gradient(ellipse at 50% 82%, color-mix(in srgb, var(--character-accent) 18%, transparent), transparent 62%);
