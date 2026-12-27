@@ -72,3 +72,31 @@ create policy "Learners manage their own study preferences"
 grant select, insert, update, delete on public.topic_progress to authenticated;
 grant select, insert on public.study_sessions to authenticated;
 grant select, insert, update, delete on public.study_preferences to authenticated;
+
+
+-- Private study planner tasks. IDs are text so existing browser-generated task IDs remain valid.
+create table if not exists public.study_plan_tasks (
+  id text primary key,
+  learner_id uuid not null references auth.users (id) on delete cascade,
+  title text not null check (char_length(title) between 1 and 120),
+  due_date date not null,
+  priority text not null default 'Normal' check (priority in ('Low', 'Normal', 'High')),
+  subject text not null,
+  done boolean not null default false,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  completed_at timestamptz
+);
+
+create index if not exists study_plan_tasks_learner_due_idx
+  on public.study_plan_tasks (learner_id, due_date asc);
+
+alter table public.study_plan_tasks enable row level security;
+drop policy if exists "Learners manage their own study plan tasks" on public.study_plan_tasks;
+create policy "Learners manage their own study plan tasks"
+  on public.study_plan_tasks for all
+  to authenticated
+  using (auth.uid() = learner_id)
+  with check (auth.uid() = learner_id);
+
+grant select, insert, update, delete on public.study_plan_tasks to authenticated;
