@@ -71,3 +71,8 @@ Until the Solo Study tables are installed, the workspace keeps progress on the c
 ## Revision Studio database setup
 
 The Revision Studio adds private flashcard decks and revision notebooks. After the Solo Study migration, run `supabase/revision_studio.sql` once in the Supabase SQL Editor. It creates learner-owned tables protected by row-level security. Until the migration is installed, flashcards and notes remain saved in the current browser/device.
+
+ 
+## Practice Lab database setup
+
+The Practice & Mastery Lab stores learner-created multiple-choice question sets and practice attempts. After the Revision Studio migration, run `supabase/practice_lab.sql` once in the Supabase SQL Editor. The table is protected by row-level security so each authenticated learner can access only their own practice sets. Until the migration is installed, practice sets remain saved in the current browser/device.
