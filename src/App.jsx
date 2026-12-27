@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import { supabase } from './lib/supabase'
 import { curriculumData } from './curriculumData'
 import { curriculumCatalog } from './curriculumCatalog'
+import RevisionStudio from './RevisionStudio'
 import './App.css'
 
 
@@ -797,6 +798,7 @@ function App() {
           <button onClick={() => navigate('discover')}>Discover</button>
           <button onClick={() => navigate('curriculum')}>Explore</button>
           <button onClick={() => navigate('solo')}>Solo Study</button>
+          <button onClick={() => navigate('revision')}>Revision Studio</button>
           <button onClick={() => navigate('create')}>Create</button>
           <button onClick={() => navigate('community')}>Community</button>
           <button onClick={() => navigate('tertiary')}>University</button>
@@ -1919,6 +1921,7 @@ function App() {
           </section>
 
           <div className="solo-bottom-actions">
+            <button className="secondary-button" onClick={() => navigate('revision')}>Open Revision Studio ✦</button>
             <button className="secondary-button" onClick={() => navigate('curriculum')}>Open curriculum navigator →</button>
             <button className="secondary-button" onClick={() => navigate('discover')}>Back to discovery</button>
           </div>
@@ -2172,6 +2175,17 @@ function App() {
   if (screen === 'discover') return <DiscoverScreen />
   if (screen === 'curriculum') return <CurriculumScreen />
   if (screen === 'solo') return <SoloStudyScreen />
+  if (screen === 'revision') return (
+    <PageShell>
+      <RevisionStudio
+        division={soloDivision}
+        grade={soloGrade}
+        subject={soloSubject}
+        authUser={authUser}
+        onBack={() => navigate('solo')}
+      />
+    </PageShell>
+  )
   if (screen === 'tertiary') return <TertiaryScreen />
   if (screen === 'grades') return <GradesScreen />
   if (screen === 'subjects') return <SubjectsScreen />
