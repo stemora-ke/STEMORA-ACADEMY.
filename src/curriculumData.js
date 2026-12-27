@@ -1085,7 +1085,7 @@ export const curriculumData = {
             { name: "3.4 Weaving" }, { name: "3.5 Art Appreciation" }
           ]}
         ]
-      }
+      },
       "Chemistry": {
         officialSource: "https://drive.google.com/file/d/1Xp7ws5c4_FEE84KdHw9YFEuaz1S_8xaz/preview",
         sourceEdition: "KICD October 2025",
