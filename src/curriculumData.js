@@ -1589,6 +1589,35 @@ export const curriculumData = {
           { name: "Officiating", subStrands: [{ name: "Game Officials" }, { name: "Officiating Athletics III" }, { name: "Officiating Games III" }, { name: "Ethical Issues in Sports and Recreation" }] }
         ]
       },
+      "Power Mechanics": {
+        officialSource: "https://drive.google.com/file/d/131IL-58X4hfxxYP9_Ta3c-V9Dxuo0Qo3/preview",
+        sourceEdition: "KICD Grade 12 design (source locator cross-checked)",
+        strands: [
+          { name: "Fundamentals of Power Mechanics", subStrands: [{ name: "Careers in Power Mechanics" }, { name: "Business enterprises related to Power Mechanics" }, { name: "Motor Vehicle batteries" }, { name: "Management of Road Transport" }] },
+          { name: "Related Drawing", subStrands: [{ name: "Surface Development of prisms" }, { name: "Surface Development of pyramids" }, { name: "Assembly drawing and Sectioning" }] },
+          { name: "Motor Vehicle Systems", subStrands: [{ name: "Electrical Systems" }, { name: "Electronic systems" }, { name: "Vehicle transmission systems" }, { name: "Oxy-acetylene welding in motor vehicles" }] },
+          { name: "Engines", subStrands: [{ name: "Four-stroke Diesel Engine" }, { name: "Two-stroke Diesel engines" }, { name: "Diesel fuel systems" }, { name: "Special engines" }] }
+        ]
+      },
+      "Theatre and Film": {
+        officialSource: "https://drive.google.com/file/d/1DShWBYhePIV9hvLrDXpYbr-PnesyVFEe/preview",
+        sourceEdition: "KICD Grade 12 design (source locator cross-checked)",
+        strands: [
+          { name: "Creating", subStrands: [{ name: "Adaptation in Theatre and Film" }] },
+          { name: "Production", subStrands: [{ name: "Performing in Theatre and Film" }, { name: "Directing in Theatre and Film" }, { name: "Design in Theatre and Film" }, { name: "Project (either Theatre or Film)" }] },
+          { name: "Theatre, Film and Society", subStrands: [{ name: "Theatre and Film Management" }, { name: "Policy and Ethics in Theatre and Film" }] }
+        ]
+      },
+      "Woodwork": {
+        officialSource: "https://drive.google.com/file/d/1f9UaX2QeG1nyNpD__ASZ-V6JDMi2QuXx/preview",
+        sourceEdition: "KICD Grade 12 design (source locator cross-checked)",
+        strands: [
+          { name: "Foundations of Woodwork", subStrands: [{ name: "Occupational Information" }, { name: "Emergency Management" }, { name: "Entrepreneurship in Woodwork" }] },
+          { name: "Materials", subStrands: [{ name: "Blending wood with other materials" }] },
+          { name: "Timber processes and products", subStrands: [{ name: "Furniture Making" }, { name: "Framed Wooden Doors and Windows" }, { name: "Fittings" }, { name: "Upholstery" }, { name: "Project Activity" }] },
+          { name: "Related drawings", subStrands: [{ name: "Design in Woodwork" }, { name: "Estimation of Materials" }] }
+        ]
+      },
     }
   },
 };
