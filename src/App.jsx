@@ -1039,7 +1039,7 @@ function App() {
                 <span className="community-avatar avatar-b"><CharacterFigure variant="kito" /></span>
                 <span className="community-avatar avatar-c"><CharacterFigure variant="nova" /></span>
                 <span className="community-avatar avatar-d"><CharacterFigure variant="zuri" /></span>
-                <span className="community-avatar avatar-e">🧑🏽‍🎓</span>
+                <span className="community-avatar avatar-e"><CharacterFigure variant="ivy" /></span>
                 <div className="community-center">🌟</div>
               </div>
 
