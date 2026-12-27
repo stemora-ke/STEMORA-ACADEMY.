@@ -6,7 +6,7 @@ function readProgress(key) {
   catch { return {} }
 }
 
-export default function LessonPlayer({ lesson, storageKey, onMarkComplete, isComplete, topic }) {
+export default function LessonPlayer({ lesson, storageKey, onMarkComplete, isComplete, topic, sourceUrl, sourceEdition }) {
   const [answers, setAnswers] = useState({})
   const [checked, setChecked] = useState({})
   const [showResults, setShowResults] = useState(false)
@@ -94,6 +94,7 @@ export default function LessonPlayer({ lesson, storageKey, onMarkComplete, isCom
       <div><span className="lesson-label">YOUR LEARNING CHECKPOINT</span><h3>{isComplete ? 'Topic checkpoint recorded' : 'Ready to record this topic?'}</h3><p>Record the curriculum checkpoint after studying the explanations and attempting the retrieval questions. Your assessment score is shown separately from topic coverage.</p></div>
       <button disabled={isComplete || !allChecked} onClick={() => onMarkComplete(topic)}>{isComplete ? 'Checkpoint recorded ✓' : 'Mark topic studied ✓'}</button>
     </section>
+    {sourceUrl && <p className="lesson-source-note">Curriculum reference: <a href={sourceUrl} target="_blank" rel="noopener noreferrer">{sourceEdition || 'Official curriculum design'} ↗</a>. Lesson explanations and questions are original STEMORA learning materials.</p>}
     <p className="lesson-storage-note">Lesson responses are currently saved in this browser on this device. Cross-device lesson progress will be connected in a later account-sync milestone.</p>
   </main>
 }
