@@ -35,6 +35,7 @@ export default function RevisionStudio({ division, grade, subject, authUser, onB
   const [activeDeckId, setActiveDeckId] = useState('')
   const [reviewIndex, setReviewIndex] = useState(0)
   const [revealed, setRevealed] = useState(false)
+  const [reviewQueueIds, setReviewQueueIds] = useState(null)
   const [activeNoteId, setActiveNoteId] = useState('')
   const [noteTitleDraft, setNoteTitleDraft] = useState('')
   const [noteContentDraft, setNoteContentDraft] = useState('')
@@ -63,8 +64,27 @@ export default function RevisionStudio({ division, grade, subject, authUser, onB
         const error = deckResult.error || noteResult.error
         if (error) throw error
         if (!active) return
-        setDecks(deckResult.data || [])
-        setNotes(noteResult.data?.[0]?.documents || [])
+        const remoteDecks = deckResult.data || []
+        const localDecks = Array.isArray(local.decks) ? local.decks : []
+        const mergedDecks = [...new Map([...remoteDecks, ...localDecks].map(deck => [deck.id, deck])).values()]
+          .sort((a, b) => new Date(b.updated_at || 0) - new Date(a.updated_at || 0))
+        const remoteNotes = noteResult.data?.[0]?.documents || []
+        const localNotes = Array.isArray(local.notes) ? local.notes : []
+        const mergedNotes = [...new Map([...remoteNotes, ...localNotes].map(note => [note.id, note])).values()]
+          .sort((a, b) => new Date(b.updated_at || 0) - new Date(a.updated_at || 0))
+        // Merge local-first work into the private account instead of replacing it on sign-in.
+        const localDeckIds = new Set(localDecks.map(deck => deck.id))
+        const localNotesAreNewer = localNotes.some(note => !remoteNotes.some(remote => remote.id === note.id && new Date(remote.updated_at || 0) >= new Date(note.updated_at || 0)))
+        await Promise.all([
+          ...mergedDecks.filter(deck => localDeckIds.has(deck.id)).map(deck => supabase.from('revision_decks').upsert({
+            id: deck.id, learner_id: authUser.id, division: deck.division || division, grade: deck.grade || grade,
+            subject: deck.subject || subject, title: deck.title, cards: deck.cards || [],
+            created_at: deck.created_at || new Date().toISOString(), updated_at: deck.updated_at || new Date().toISOString(),
+          }, { onConflict: 'id' })),
+          ...(localNotesAreNewer ? [supabase.from('revision_notes').upsert({ learner_id: authUser.id, documents: mergedNotes, updated_at: new Date().toISOString() }, { onConflict: 'learner_id' })] : []),
+        ])
+        setDecks(mergedDecks)
+        setNotes(mergedNotes)
         setSyncStatus('synced')
       } catch {
         if (!active) return
@@ -89,7 +109,9 @@ export default function RevisionStudio({ division, grade, subject, authUser, onB
 
   const activeDeck = decks.find(deck => deck.id === activeDeckId) || null
   const activeCards = Array.isArray(activeDeck?.cards) ? activeDeck.cards : []
-  const currentCard = activeCards[reviewIndex] || null
+  const reviewCards = reviewQueueIds ? activeCards.filter(card => reviewQueueIds.includes(card.id)) : activeCards
+  const currentCard = reviewCards[reviewIndex] || null
+  const dueCards = decks.reduce((total, deck) => total + (deck.cards || []).filter(card => !card.dueAt || new Date(card.dueAt).getTime() <= Date.now()).length, 0)
   const totalCards = decks.reduce((total, deck) => total + (Array.isArray(deck.cards) ? deck.cards.length : 0), 0)
   const masteredCards = decks.reduce((total, deck) => total + (deck.cards || []).filter(card => card.lastResult === 'known').length, 0)
   const activeNote = notes.find(note => note.id === activeNoteId) || null
@@ -161,8 +183,12 @@ export default function RevisionStudio({ division, grade, subject, authUser, onB
     setNewBack('')
   }
 
-  function startReview(deckId, mode) {
+  function startReview(deckId, mode, dueOnly = false) {
+    const deck = decks.find(item => item.id === deckId)
+    const now = Date.now()
+    const queue = (deck?.cards || []).filter(card => !dueOnly || !card.dueAt || new Date(card.dueAt).getTime() <= now)
     setActiveDeckId(deckId)
+    setReviewQueueIds(dueOnly ? queue.map(card => card.id) : null)
     setReviewIndex(0)
     setRevealed(false)
     setTab(mode === 'quiz' ? 'quiz' : 'flashcards-review')
@@ -170,12 +196,17 @@ export default function RevisionStudio({ division, grade, subject, authUser, onB
 
   function rateCurrentCard(result) {
     if (!activeDeck || !currentCard) return
-    const nextCards = activeCards.map((card, index) => index === reviewIndex
-      ? { ...card, lastResult: result, reviewCount: Number(card.reviewCount || 0) + 1, lastReviewedAt: new Date().toISOString() }
+    const reviewed = reviewCards[reviewIndex]
+    const now = new Date()
+    const previousInterval = Math.max(0, Number(reviewed.intervalDays || 0))
+    const nextInterval = result === 'again' ? 0 : previousInterval < 1 ? 1 : previousInterval < 3 ? 3 : previousInterval < 7 ? 7 : previousInterval < 14 ? 14 : 30
+    const dueAt = new Date(now.getTime() + (result === 'again' ? 10 * 60 * 1000 : nextInterval * 24 * 60 * 60 * 1000)).toISOString()
+    const nextCards = activeCards.map(card => card.id === reviewed.id
+      ? { ...card, lastResult: result, reviewCount: Number(card.reviewCount || 0) + 1, lastReviewedAt: now.toISOString(), intervalDays: nextInterval, dueAt }
       : card)
-    updateLocalDeck({ ...activeDeck, cards: nextCards, updated_at: new Date().toISOString() })
+    updateLocalDeck({ ...activeDeck, cards: nextCards, updated_at: now.toISOString() })
     setRevealed(false)
-    setReviewIndex(index => Math.min(index + 1, activeCards.length))
+    setReviewIndex(index => Math.min(index + 1, reviewCards.length))
   }
 
   function beginNewNote() {
@@ -296,6 +327,12 @@ export default function RevisionStudio({ division, grade, subject, authUser, onB
             <article><span>MARKED AS KNOWN</span><strong>{masteredCards}</strong><small>Cards you have mastered</small></article>
             <article><span>REVISION NOTEBOOKS</span><strong>{notes.length}</strong><small>Your saved explanations</small></article>
           </section>
+          <section className="revision-panel revision-due-panel">
+            <div className="revision-section-heading"><div><span>SPACED REPETITION</span><h2>{dueCards} card{dueCards === 1 ? '' : 's'} ready for review.</h2></div><small>Short intervals first, longer intervals as recall improves.</small></div>
+            {decks.some(deck => (deck.cards || []).some(card => !card.dueAt || new Date(card.dueAt).getTime() <= Date.now()))
+              ? <div className="revision-deck-grid">{decks.filter(deck => (deck.cards || []).some(card => !card.dueAt || new Date(card.dueAt).getTime() <= Date.now())).map(deck => <article className="revision-deck-card" key={deck.id}><span>◷</span><div><strong>{deck.title}</strong><small>{deck.cards.filter(card => !card.dueAt || new Date(card.dueAt).getTime() <= Date.now()).length} due · {deck.subject}</small></div><button type="button" onClick={() => startReview(deck.id, 'flashcards', true)}>Review due →</button></article>)}</div>
+              : <p className="revision-empty">You are up to date. Your next review cards will appear here when they are due.</p>}
+          </section>
           <section className="revision-dimensions">
             <div className="revision-section-heading"><div><span>CHOOSE YOUR LEARNING MODE</span><h2>Different ways to understand.</h2></div><p>Switch methods to move from first learning to confident recall.</p></div>
             <div className="revision-mode-grid">
@@ -356,7 +393,7 @@ export default function RevisionStudio({ division, grade, subject, authUser, onB
                 <div className="revision-card-list">
                   {activeCards.map((card, index) => (
                     <div className="revision-card-row" key={card.id}>
-                      <span>{String(index + 1).padStart(2, '0')}</span><div><strong>{card.front}</strong><small>{card.lastResult === 'known' ? 'Marked as known' : card.lastResult === 'again' ? 'Needs another review' : 'Not reviewed yet'}</small></div>
+                      <span>{String(index + 1).padStart(2, '0')}</span><div><strong>{card.front}</strong><small>{!card.dueAt || new Date(card.dueAt).getTime() <= Date.now() ? 'Due now' : 'Next review ' + formatDate(card.dueAt)} · {card.lastResult === 'known' ? 'Known' : card.lastResult === 'again' ? 'Review again' : 'New'}</small></div>
                       <button type="button" onClick={() => { setReviewIndex(index); setRevealed(false); setTab('flashcards-review') }}>Preview</button>
                     </div>
                   ))}
@@ -395,8 +432,8 @@ export default function RevisionStudio({ division, grade, subject, authUser, onB
 
       {(tab === 'quiz' || tab === 'flashcards-review') && activeDeck && (
         <section className={'revision-review-panel ' + (tab === 'quiz' ? 'is-quiz' : '')}>
-          <div className="revision-section-heading"><div><span>{tab === 'quiz' ? 'QUICK RECALL' : 'FLASHCARD REVIEW'}</span><h2>{activeDeck.title}</h2></div><small>Card {Math.min(reviewIndex + 1, activeCards.length)} of {activeCards.length}</small></div>
-          {reviewIndex < activeCards.length && currentCard ? (
+          <div className="revision-section-heading"><div><span>{tab === 'quiz' ? 'QUICK RECALL' : 'FLASHCARD REVIEW'}</span><h2>{activeDeck.title}</h2></div><small>Card {Math.min(reviewIndex + 1, reviewCards.length)} of {reviewCards.length}</small></div>
+          {reviewIndex < reviewCards.length && currentCard ? (
             <>
               <button type="button" className={'revision-flip-card ' + (revealed ? 'is-revealed' : '')} onClick={() => setRevealed(value => !value)} aria-label={revealed ? 'Show question side' : 'Reveal answer'}>
                 <span>{revealed ? 'ANSWER' : tab === 'quiz' ? 'TRY TO RECALL' : 'QUESTION'}</span><strong>{revealed ? currentCard.back : currentCard.front}</strong><small>{revealed ? 'Tap to return to the question' : 'Tap to reveal the answer'}</small>
@@ -408,7 +445,7 @@ export default function RevisionStudio({ division, grade, subject, authUser, onB
             </>
           ) : (
             <div className="revision-complete">
-              <span>✦</span><h3>Review complete.</h3><p>You reached the end of this deck. The cards you marked as known are tracked in your library.</p>
+              <span>✦</span><h3>{reviewQueueIds ? 'Due review complete.' : 'Review complete.'}</h3><p>You reached the end of this {reviewQueueIds ? 'due review queue' : 'deck'}. Your next review dates have been scheduled based on your recall ratings.</p>
               <button type="button" className="revision-primary" onClick={() => startReview(activeDeck.id, tab === 'quiz' ? 'quiz' : 'flashcards')}>Review this deck again</button>
               <button type="button" className="revision-secondary" onClick={() => setTab('flashcards')}>Back to flashcard library</button>
             </div>
