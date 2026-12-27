@@ -103,8 +103,16 @@ create policy "Signed-in learners can read visible community posts"
   on public.community_posts for select to authenticated using (status = 'visible');
 
 drop policy if exists "Learners can create their own community posts" on public.community_posts;
-create policy "Learners can create their own community posts"
-  on public.community_posts for insert to authenticated with check (auth.uid() = author_id);
+create policy "Learners can create posts in groups they joined"
+  on public.community_posts for insert to authenticated
+  with check (
+    auth.uid() = author_id
+    and exists (
+      select 1 from public.community_memberships m
+       where m.group_id = community_posts.group_id
+         and m.learner_id = auth.uid()
+    )
+  );
 
 drop policy if exists "Authors can hide their own community posts" on public.community_posts;
 create policy "Authors can hide their own community posts"
