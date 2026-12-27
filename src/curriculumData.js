@@ -1144,6 +1144,83 @@ export const curriculumData = {
           ]}
         ]
       },
+      "Building Construction": {
+        officialSource: "https://drive.google.com/file/d/1Oy5eGKsV7gGzMMU7kHhZ7LwHpRshPuXu/preview",
+        sourceEdition: "KICD Grade 11 design (source locator cross-checked)",
+        strands: [
+          { name: "Foundation of Building Construction", subStrands: [{ name: "Construction Hand Power Tools" }, { name: "Construction Plant" }, { name: "Site Organisation" }, { name: "Appropriate Technology in Building" }] },
+          { name: "Related Drawing", subStrands: [{ name: "Orthographic Projection" }, { name: "Computer Aided Drawing (CAD)" }] },
+          { name: "Building Construction Processes", subStrands: [{ name: "Masonry Superstructure Walling" }, { name: "Timber Superstructure Walling" }, { name: "Wall Openings" }, { name: "Scaffolding" }, { name: "Roof Construction" }, { name: "Doors" }, { name: "Windows" }] },
+          { name: "Building Services", subStrands: [{ name: "Domestic Water Supply" }, { name: "Sanitary Appliances" }, { name: "Drainage Systems" }, { name: "Building Construction Project" }] }
+        ]
+      },
+      "Community Service Learning": {
+        officialSource: "https://drive.google.com/file/d/1bLrkKq-wn2csEEaCcDnvYmEtamU6rWlb/preview",
+        sourceEdition: "KICD Grade 11 design (source locator cross-checked)",
+        strands: [
+          { name: "Citizenship", subStrands: [{ name: "Civic Dialogue" }, { name: "Advocacy in the School Community" }, { name: "Leadership Development" }, { name: "Intercultural Competence" }] },
+          { name: "Life Skills Education", subStrands: [{ name: "Nurturing Empathy" }, { name: "Negotiation Skills" }, { name: "Building Consensus" }] },
+          { name: "Action Research", subStrands: [{ name: "Problem Identification Process" }, { name: "Implementation and Reflection" }] },
+          { name: "Social Entrepreneurship", subStrands: [{ name: "Social Enterprise Development" }, { name: "Social Enterprise Promotion" }, { name: "Social Enterprise Management" }] }
+        ]
+      },
+      "Computer Studies": {
+        officialSource: "https://drive.google.com/file/d/1vBGOwcqmvR8vkJok_T0GQbncQpC2m1M2/preview",
+        sourceEdition: "KICD Grade 11 design (source locator cross-checked)",
+        strands: [
+          { name: "Foundation of Computer Studies", subStrands: [{ name: "Data Representation" }, { name: "Binary Arithmetic Operations" }, { name: "Logic Gates" }, { name: "Logic Circuits" }] },
+          { name: "Computer Networking", subStrands: [{ name: "Computer Network Standards and Protocols" }, { name: "Network Security" }] },
+          { name: "Software Development", subStrands: [{ name: "Object Oriented Programming (OOP) Concepts" }, { name: "Object Oriented Programming Implementation" }, { name: "Relational Database Fundamentals" }, { name: "Structured Query Language (SQL)" }, { name: "Web Development Fundamentals" }] }
+        ]
+      },
+      "Electricity": {
+        officialSource: "https://drive.google.com/file/d/1D1omnXw9u2KIYHGbxs7m1kjoZ9O7J0H5/preview",
+        sourceEdition: "KICD Grade 11 design (source locator cross-checked)",
+        strands: [
+          { name: "Fundamentals of Electricity", subStrands: [{ name: "Single Phase AC Circuits" }, { name: "Orthographic Projection" }, { name: "Electrical Diagrams" }] },
+          { name: "Electrical Machines", subStrands: [{ name: "Measuring Instruments" }, { name: "DC Generators" }, { name: "Single Phase AC Generators" }] },
+          { name: "Electrical Installation", subStrands: [{ name: "Wiring Systems and Regulations" }, { name: "Earthing and Excess Current Protection" }, { name: "Inspection and Testing" }] },
+          { name: "Electronics", subStrands: [{ name: "Power Supplies" }, { name: "Single Stage Bipolar Junction Transistor (BJT) Amplifier" }, { name: "Introduction to Digital Electronics" }, { name: "Project Identification" }] }
+        ]
+      },
+      "Essential Mathematics": {
+        officialSource: "https://drive.google.com/file/d/12E5lUfgjalNpY_YFZvSpBWjepoPmB2Oq/preview",
+        sourceEdition: "KICD Grade 11 design (source locator cross-checked)",
+        strands: [
+          { name: "Numbers and Algebra", subStrands: [{ name: "Quadratic Equations" }, { name: "Matrices" }, { name: "Variations" }, { name: "Sequence and series" }] },
+          { name: "Measurements and Geometry", subStrands: [{ name: "Approximations and Errors" }, { name: "Distance, time and Speed" }, { name: "Commercial Arithmetic II" }, { name: "Rotation" }, { name: "Scale Drawing (linear scale, bearing)" }] },
+          { name: "Statistics and Probability", subStrands: [{ name: "Statistics II" }, { name: "Probability II" }] }
+        ]
+      },
+      "Hindu Religious Education": {
+        officialSource: "https://drive.google.com/file/d/1qFNwG_S6YfMRq-BDGs6kescnW9wOlvI0/preview",
+        sourceEdition: "KICD Grade 11 design (source locator cross-checked)",
+        strands: [
+          { name: "Manifestations of Paramatma", subStrands: [{ name: "Concepts of Paramatma in Sanatan/Vedic faith" }, { name: "Jain faith" }, { name: "Buddhist faith" }, { name: "Sikh faith" }] },
+          { name: "Scriptures", subStrands: [{ name: "Significance of Scriptures (Sanatan, Jain, Buddhist, Sikh)" }, { name: "Religious Influences" }, { name: "Prominent Personalities" }] },
+          { name: "Principles of Dharma", subStrands: [{ name: "Core Beliefs" }, { name: "Concepts of Karma" }] },
+          { name: "Cultural Practices", subStrands: [{ name: "Religious practices in the four faiths" }, { name: "Social practices in the four faiths" }] }
+        ]
+      },
+      "History and Citizenship": {
+        officialSource: "https://drive.google.com/file/d/1vCrTIPSFiFy2G8Jho3_yQ5pxut1_SUVx/preview",
+        sourceEdition: "KICD Grade 11 design (source locator cross-checked)",
+        strands: [
+          { name: "Themes in Kenyan History and Citizenship", subStrands: [{ name: "Critical issues in Kenyan History and Citizenship" }, { name: "Political, Economic and Social organisations in Kenya in the 20th Century" }, { name: "Kenyans' Response to Colonialism" }, { name: "Public resources in the Constitution of Kenya (2010)" }, { name: "Major social developments and challenges in Kenya since independence" }, { name: "Structure and functions of the County governments of Kenya" }, { name: "Internal Security in Kenya" }] },
+          { name: "Themes in African History and Citizenship", subStrands: [{ name: "Human Developments in Africa" }, { name: "African Civilisations in South and Central Africa" }, { name: "Colonial Administration in Africa" }, { name: "Political developments and challenges in independent Africa" }, { name: "Internal conflicts in Africa (intra-state wars and regional conflicts)" }] },
+          { name: "Themes in World History and Citizenship", subStrands: [{ name: "The French Revolutions" }, { name: "Aligned and Non-Aligned Movements from 1970 to 2020" }, { name: "International Instruments of Human Rights" }, { name: "Global diversity" }, { name: "The 2nd Generation of Industrial revolution" }] },
+          { name: "Themes in Contemporary History and Citizenship", subStrands: [{ name: "Conflict, Transformation and Peace" }, { name: "Peace and conflict transformation" }, { name: "Inclusivity and Interdependence" }] }
+        ]
+      },
+      "Home Science": {
+        officialSource: "https://drive.google.com/file/d/1syYY2i8-6Mu7OTbr9sQyAqk34QOETAKA/preview",
+        sourceEdition: "KICD Grade 11 design (source locator cross-checked)",
+        strands: [
+          { name: "Food and Nutrition", subStrands: [{ name: "Planning Family Meals" }, { name: "Meal Service" }, { name: "Food Preservation" }, { name: "Cake Making and Decoration" }] },
+          { name: "Home Management", subStrands: [{ name: "Personal Appearance and Etiquette" }, { name: "Time and Energy Management" }, { name: "Control of Household Pests and Insects" }, { name: "Laundering of Fabrics" }, { name: "Interior Decoration" }, { name: "Budgeting" }] },
+          { name: "Clothing and Textiles", subStrands: [{ name: "Yarns and Fabrics" }, { name: "Pattern Blocks and Pattern Grading" }, { name: "Clothing Construction Processes: Pockets" }, { name: "Clothing Construction Processes: Openings" }, { name: "Clothing Construction Processes: Sewing Notions (fastenings, trimmings)" }, { name: "Clothing Construction Processes: Waistbands and Hems" }] }
+        ]
+      },
     },
     "Grade 12": {
       "Fasihi ya Kiswahili": {
@@ -1282,6 +1359,83 @@ export const curriculumData = {
             { name: "3.1 Electromagnetic induction" }, { name: "3.2 Mains electricity" }, { name: "3.3 Transistors" }
           ]},
           { name: "4.0 Environmental and Space Physics", subStrands: [{ name: "4.1 Introduction to Satellites" }] }
+        ]
+      },
+      "Agriculture": {
+        officialSource: "https://drive.google.com/file/d/1gfH3cDl2282221lDeCgFHmdNhLhr6U2t/preview",
+        sourceEdition: "KICD Grade 12 design (source locator cross-checked)",
+        strands: [
+          { name: "Crop Production", subStrands: [{ name: "Soil Erosion Control: cut-off drains, terraces, gabions" }, { name: "Ornamental Cropping" }, { name: "Crop Protection: Disease Control" }, { name: "Forage Crops: types, growing, ensiling" }] },
+          { name: "Animal Production", subStrands: [{ name: "Livestock Nutrition" }, { name: "Animal Breeding" }, { name: "Animal Health: Disease Control" }, { name: "Non-conventional Livestock and Companion Animals" }] },
+          { name: "Agricultural Technologies and Entrepreneurship", subStrands: [{ name: "Urban and Peri-urban Agriculture" }, { name: "Powered Agricultural Implements" }, { name: "Agricultural Biotechnology" }, { name: "Agribusiness Accounts: balance sheet, profit and loss account" }, { name: "Business and Career Opportunities in Agriculture" }] }
+        ]
+      },
+      "Aviation": {
+        officialSource: "https://drive.google.com/file/d/1xVmHEQWLmz0nerCxwOdE9ouq3kcjm-7j/preview",
+        sourceEdition: "KICD Grade 12 design (source locator cross-checked)",
+        strands: [
+          { name: "Foundations of Aviation", subStrands: [{ name: "Flight Safety" }, { name: "Aviation Security" }, { name: "Career Opportunities in Aviation" }] },
+          { name: "Aircraft Construction", subStrands: [{ name: "Aircraft Systems" }, { name: "Aircraft Basic Maintenance" }, { name: "Aircraft Related Drawing: Surface Development" }] },
+          { name: "Flight Operations", subStrands: [{ name: "Aircraft Stability and Control" }, { name: "Introduction to Simulated Flying" }, { name: "Introduction to Unmanned Aircraft Systems (Drones)" }] },
+          { name: "Airport Operations", subStrands: [{ name: "Cargo Handling" }, { name: "Aviation Entrepreneurship" }] }
+        ]
+      },
+      "Building Construction": {
+        officialSource: "https://drive.google.com/file/d/1r84vSdYuUxgv3joxvFyShSI2n1xgF0Xr/preview",
+        sourceEdition: "KICD Grade 12 design (source locator cross-checked)",
+        strands: [
+          { name: "Foundation of Building Construction", subStrands: [{ name: "Building Construction Project Phase II" }, { name: "Careers and Entrepreneurship in Building Construction" }] },
+          { name: "Related Drawing", subStrands: [{ name: "Introduction to Building Drawing" }, { name: "Building Drawing" }, { name: "Computer Aided Drawing" }] },
+          { name: "Building Construction Processes", subStrands: [{ name: "Wall Finishes" }, { name: "Floor Finishes" }, { name: "Ceilings" }, { name: "Fixings and Fittings" }, { name: "Pre-cast Concrete Products" }, { name: "Building Material Schedules" }] },
+          { name: "Building Services", subStrands: [{ name: "Waste Water Disposal" }, { name: "Maintenance of Plumbing Systems" }, { name: "Electrical Services" }] }
+        ]
+      },
+      "Business Studies": {
+        officialSource: "https://drive.google.com/file/d/15pl2sGv6-x3hYyZPrn0QavTz0toPXZ9h/preview",
+        sourceEdition: "KICD Grade 12 design (source locator cross-checked)",
+        strands: [
+          { name: "Business and its Environment", subStrands: [{ name: "Types of Business Ownership" }, { name: "Networking in Business" }, { name: "Entrepreneurship" }, { name: "Marketing" }] },
+          { name: "Financial Records in Business", subStrands: [{ name: "Income Statement" }, { name: "Statement of Financial Position" }, { name: "Cash Flow Statement" }, { name: "End-of-Year Adjustments" }] },
+          { name: "Business and Money Management", subStrands: [{ name: "Insurance" }, { name: "Foreign Exchange Markets" }, { name: "Money Markets" }] },
+          { name: "Government and Global Influence in Business", subStrands: [{ name: "Public Finance" }, { name: "Inflation" }, { name: "Economic Integration" }, { name: "National Income" }] }
+        ]
+      },
+      "Community Service Learning": {
+        officialSource: "https://drive.google.com/file/d/1V0UL6mPGkAI8GhwVyaphU0uEbnK6vm8n/preview",
+        sourceEdition: "KICD Grade 12 design (source locator cross-checked)",
+        strands: [
+          { name: "Citizenship", subStrands: [{ name: "Advocacy in the Community" }, { name: "Leadership Development" }] },
+          { name: "Life Skills Education", subStrands: [{ name: "Building Resilience" }, { name: "Support Systems" }, { name: "Making Important Choices" }] },
+          { name: "Action Research", subStrands: [{ name: "Problem Validation" }, { name: "Implementation and Reflection" }] },
+          { name: "Social Entrepreneurship", subStrands: [{ name: "Social Enterprise Evaluation" }, { name: "Social Enterprise Innovation" }, { name: "Social Enterprise Exhibition" }] }
+        ]
+      },
+      "Computer Studies": {
+        officialSource: "https://drive.google.com/file/d/1cHrNaL3KqtunkI5TIo_2Cw_CDrcP9JgW/preview",
+        sourceEdition: "KICD Grade 12 design (source locator cross-checked)",
+        strands: [
+          { name: "Foundation of Computer Studies", subStrands: [{ name: "Emerging Technologies" }, { name: "Artificial Intelligence (AI) Concepts" }, { name: "Artificial Intelligence (AI) Implications and Ethics" }, { name: "Robotics" }, { name: "Data Analysis and Visualisation" }, { name: "Career Opportunities" }, { name: "Professional Ethics and Legal Issues in Computing" }] },
+          { name: "Computer Networking", subStrands: [{ name: "Network Troubleshooting" }, { name: "Cybersecurity" }, { name: "Cloud Computing" }, { name: "Social and Ethical Issues in Networking" }] },
+          { name: "Software Development", subStrands: [{ name: "Data structures (Arrays, Stacks and Queues)" }, { name: "Web Development II" }, { name: "Software Development Life Cycle (SDLC)" }, { name: "Software Project Management" }] }
+        ]
+      },
+      "Electricity": {
+        officialSource: "https://drive.google.com/file/d/1QllA6XnET5CuOzLtzY6Q5Xp7wKjNk6OK/preview",
+        sourceEdition: "KICD Grade 12 design (source locator cross-checked)",
+        strands: [
+          { name: "Fundamentals of Electricity", subStrands: [{ name: "Assembly Drawing" }, { name: "Computer Aided Drafting and Design (CADD)" }, { name: "Fabrication Techniques" }, { name: "Career Pathways, Career Opportunities and Entrepreneurship" }] },
+          { name: "Electrical Machines", subStrands: [{ name: "Direct Current (DC) Motors" }, { name: "Single Phase Alternating Current (AC) Motors" }, { name: "Single Phase Alternating Current (AC) Transformers" }] },
+          { name: "Electrical Installation", subStrands: [{ name: "Solar Photovoltaic Installation" }, { name: "Lamps and Lamp Circuits" }] },
+          { name: "Electronics", subStrands: [{ name: "Combinational Logic Circuits" }, { name: "Home-based Automatic Systems" }, { name: "Project Implementation" }] }
+        ]
+      },
+      "Geography": {
+        officialSource: "https://drive.google.com/file/d/1hNjIpVt41AJhUO8y8LN0dwJYQX6IHoLa/preview",
+        sourceEdition: "KICD Grade 12 design (source locator cross-checked)",
+        strands: [
+          { name: "Practical Geography", subStrands: [{ name: "Map Reading and Interpretation" }, { name: "Statistical Methods" }, { name: "Elementary Surveying" }] },
+          { name: "Natural Systems and Processes", subStrands: [{ name: "Action of wind and water in arid areas" }, { name: "Lakes" }, { name: "Oceans, Seas and Coasts" }, { name: "Underground Water" }, { name: "Karst Scenery" }, { name: "Glaciation" }] },
+          { name: "Human and Economic Activities", subStrands: [{ name: "Fishing" }, { name: "Trade" }, { name: "Settlement and urbanisation" }] }
         ]
       },
     }
