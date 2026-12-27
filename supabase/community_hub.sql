@@ -44,6 +44,11 @@ create table if not exists public.community_posts (
 create index if not exists community_posts_group_created_idx
   on public.community_posts (group_id, created_at desc);
 
+create table if not exists public.community_moderators (
+  learner_id uuid primary key references auth.users(id) on delete cascade,
+  assigned_at timestamptz not null default now()
+);
+
 create table if not exists public.community_reports (
   id uuid primary key default gen_random_uuid(),
   reporter_id uuid not null references auth.users(id) on delete cascade,
@@ -81,6 +86,7 @@ alter table public.community_groups enable row level security;
 alter table public.community_memberships enable row level security;
 alter table public.community_posts enable row level security;
 alter table public.community_reports enable row level security;
+alter table public.community_moderators enable row level security;
 
 drop policy if exists "Signed-in learners can view community groups" on public.community_groups;
 create policy "Signed-in learners can view community groups"
@@ -119,6 +125,38 @@ create policy "Authors can hide their own community posts"
   on public.community_posts for update to authenticated
   using (auth.uid() = author_id) with check (auth.uid() = author_id and status = 'hidden');
 
+drop policy if exists "Moderators can view community reports" on public.community_reports;
+create policy "Moderators can view community reports"
+  on public.community_reports for select to authenticated
+  using (
+    exists (
+      select 1 from public.community_moderators m
+       where m.learner_id = auth.uid()
+    )
+  );
+
+drop policy if exists "Moderators can hide reported posts" on public.community_posts;
+create policy "Moderators can hide reported posts"
+  on public.community_posts for update to authenticated
+  using (
+    exists (
+      select 1 from public.community_moderators m
+       where m.learner_id = auth.uid()
+    )
+  )
+  with check (
+    exists (
+      select 1 from public.community_moderators m
+       where m.learner_id = auth.uid()
+    )
+    and status in ('visible', 'hidden')
+  );
+
+drop policy if exists "Moderators can view their moderator status" on public.community_moderators;
+create policy "Moderators can view their moderator status"
+  on public.community_moderators for select to authenticated
+  using (auth.uid() = learner_id);
+
 drop policy if exists "Learners can report community posts" on public.community_reports;
 create policy "Learners can report community posts"
   on public.community_reports for insert to authenticated with check (auth.uid() = reporter_id);
@@ -126,7 +164,8 @@ create policy "Learners can report community posts"
 grant select on public.community_groups to authenticated;
 grant select, insert, delete on public.community_memberships to authenticated;
 grant select, insert, update on public.community_posts to authenticated;
-grant insert on public.community_reports to authenticated;
+grant select, insert on public.community_reports to authenticated;
+grant select on public.community_moderators to authenticated;
 
 -- Reports are intentionally not readable by ordinary learners.
 -- Review them through a trusted moderator/admin workflow using server-side credentials only.
