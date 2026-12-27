@@ -76,3 +76,14 @@ The Revision Studio adds private flashcard decks and revision notebooks. After t
 ## Practice Lab database setup
 
 The Practice & Mastery Lab stores learner-created multiple-choice question sets and practice attempts. After the Revision Studio migration, run `supabase/practice_lab.sql` once in the Supabase SQL Editor. The table is protected by row-level security so each authenticated learner can access only their own practice sets. Until the migration is installed, practice sets remain saved in the current browser/device.
+
+
+## Revision Studio spaced repetition
+
+Flashcards now track review dates. Mark a card as needing another attempt to bring it back in about ten minutes; successful recall schedules progressively longer intervals (1, 3, 7, 14, then 30 days). The overview shows cards that are due, and learners can review only the due queue. Existing cards without a review date are treated as due.
+
+## Solo Study planner
+
+The Solo Study planner supports dated tasks, priorities, completion tracking, and deletion. Planner tasks are currently stored in the browser on the device; they are not yet part of the Supabase cloud-sync schema. Guest planner tasks are carried into the signed-in browser session when an account is used on the same device.
+
+Revision Studio and Practice Lab merge local records with account records by most recent update time when syncing. Guest-created decks, notes, and practice sets are uploaded to the signed-in learner's private account after a successful database setup.
