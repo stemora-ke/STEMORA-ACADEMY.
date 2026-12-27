@@ -16,6 +16,15 @@ function readLocalState(ownerId) {
   }
 }
 
+function mergeByLatest(items) {
+  const merged = new Map()
+  for (const item of items) {
+    const current = merged.get(item.id)
+    if (!current || new Date(item.updated_at || 0) >= new Date(current.updated_at || 0)) merged.set(item.id, item)
+  }
+  return [...merged.values()]
+}
+
 function formatDate(value) {
   if (!value) return 'Just now'
   return new Date(value).toLocaleDateString('en', { day: 'numeric', month: 'short', year: 'numeric' })
@@ -43,7 +52,12 @@ export default function RevisionStudio({ division, grade, subject, authUser, onB
   useEffect(() => {
     let active = true
     async function loadRevisionData() {
-      const local = readLocalState(ownerId)
+      const accountLocal = readLocalState(ownerId)
+      const guestLocal = authUser?.id ? readLocalState('guest') : { decks: [], notes: [] }
+      const local = {
+        decks: mergeByLatest([...(accountLocal.decks || []), ...(guestLocal.decks || [])]),
+        notes: mergeByLatest([...(accountLocal.notes || []), ...(guestLocal.notes || [])]),
+      }
       if (!active) return
       setDecks(Array.isArray(local.decks) ? local.decks : [])
       setNotes(Array.isArray(local.notes) ? local.notes : [])
@@ -400,7 +414,7 @@ export default function RevisionStudio({ division, grade, subject, authUser, onB
                   {activeCards.map((card, index) => (
                     <div className="revision-card-row" key={card.id}>
                       <span>{String(index + 1).padStart(2, '0')}</span><div><strong>{card.front}</strong><small>{!card.dueAt || new Date(card.dueAt).getTime() <= Date.now() ? 'Due now' : 'Next review ' + formatDate(card.dueAt)} · {card.lastResult === 'known' ? 'Known' : card.lastResult === 'again' ? 'Review again' : 'New'}</small></div>
-                      <button type="button" onClick={() => { setReviewIndex(index); setRevealed(false); setTab('flashcards-review') }}>Preview</button>
+                      <button type="button" onClick={() => { setReviewQueueIds(null); setReviewIndex(index); setRevealed(false); setTab('flashcards-review') }}>Preview</button>
                     </div>
                   ))}
                 </div>
