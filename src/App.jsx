@@ -379,6 +379,10 @@ function App() {
   const [soloSubject, setSoloSubject] = useState(subject?.name || (division === 'Senior School' ? 'Biology' : 'Mathematics'))
   const [soloTopicProgress, setSoloTopicProgress] = useState({})
   const [soloSessions, setSoloSessions] = useState([])
+  const [soloPlanTasks, setSoloPlanTasks] = useState([])
+  const [planDraft, setPlanDraft] = useState('')
+  const [planDate, setPlanDate] = useState(new Date().toISOString().slice(0, 10))
+  const [planPriority, setPlanPriority] = useState('Normal')
   const [soloPreferences, setSoloPreferences] = useState({ youtubeUrl: '', audioUrl: '' })
   const [soloYoutubeDraft, setSoloYoutubeDraft] = useState('')
   const [soloAudioDraft, setSoloAudioDraft] = useState('')
@@ -418,6 +422,7 @@ function App() {
       if (active) {
         setSoloTopicProgress(localState.topicProgress || {})
         setSoloSessions(Array.isArray(localState.sessions) ? localState.sessions : [])
+        setSoloPlanTasks(Array.isArray(localState.planTasks) ? localState.planTasks : [])
         const preferences = localState.preferences || { youtubeUrl: '', audioUrl: '' }
         setSoloPreferences(preferences)
         setSoloYoutubeDraft(preferences.youtubeUrl || '')
@@ -492,12 +497,13 @@ function App() {
       localStorage.setItem(storageKey, JSON.stringify({
         topicProgress: soloTopicProgress,
         sessions: soloSessions,
+        planTasks: soloPlanTasks,
         preferences: soloPreferences,
       }))
     } catch {
       setSoloFeedback('This browser could not save more local study data. Please check available device storage.')
     }
-  }, [soloReady, soloOwnerId, authUser?.id, soloTopicProgress, soloSessions, soloPreferences])
+  }, [soloReady, soloOwnerId, authUser?.id, soloTopicProgress, soloSessions, soloPlanTasks, soloPreferences])
 
   useEffect(() => {
     if (!sessionStartedAt) return undefined
@@ -1561,6 +1567,21 @@ function App() {
     }
     const youtubeId = getYouTubeVideoId(soloPreferences.youtubeUrl)
     const subjectAccent = soloSubjectColors[soloSubject] || '#B58CFF'
+    function addPlanTask(event) {
+      event.preventDefault()
+      const title = planDraft.trim()
+      if (!title) return
+      setSoloPlanTasks(previous => [{ id: window.crypto?.randomUUID?.() || 'task-' + Date.now(), title, dueDate: planDate, priority: planPriority, subject: soloSubject, done: false, createdAt: new Date().toISOString() }, ...previous])
+      setPlanDraft('')
+    }
+
+    function togglePlanTask(id) {
+      setSoloPlanTasks(previous => previous.map(task => task.id === id ? { ...task, done: !task.done, completedAt: !task.done ? new Date().toISOString() : null } : task))
+    }
+
+    function deletePlanTask(id) {
+      setSoloPlanTasks(previous => previous.filter(task => task.id !== id))
+    }
 
     async function handleTopicToggle(topic) {
       const completed = !soloTopicProgress[topic.topic_key]
@@ -1766,6 +1787,17 @@ function App() {
               <span>Consecutive active days</span>
             </article>
           </div>
+
+          <section className="solo-panel solo-planner-panel">
+            <div className="solo-panel-heading"><div><span className="solo-section-kicker">STUDY PLANNER · DEVICE SAVED</span><h2>Turn intentions into a plan.</h2><p className="solo-muted-copy">Add specific tasks for your study sessions. Planner tasks are saved in this browser.</p></div><strong className="solo-planner-count">{soloPlanTasks.filter(task => task.done).length}/{soloPlanTasks.length} done</strong></div>
+            <form className="solo-planner-form" onSubmit={addPlanTask}>
+              <label>What will you work on?<input value={planDraft} onChange={event => setPlanDraft(event.target.value)} placeholder="e.g. Practise quadratic equations" maxLength={120} required /></label>
+              <label>Study date<input type="date" value={planDate} onChange={event => setPlanDate(event.target.value)} required /></label>
+              <label>Priority<select value={planPriority} onChange={event => setPlanPriority(event.target.value)}><option>Normal</option><option>High</option><option>Low</option></select></label>
+              <button className="primary-button" type="submit">Add to plan +</button>
+            </form>
+            {soloPlanTasks.length ? <div className="solo-planner-list">{soloPlanTasks.slice(0, 12).map(task => <article className={task.done ? 'is-done' : ''} key={task.id}><label><input type="checkbox" checked={Boolean(task.done)} onChange={() => togglePlanTask(task.id)} /><span><strong>{task.title}</strong><small>{task.subject || soloSubject} · {task.dueDate} · {task.priority} priority</small></span></label><button type="button" onClick={() => deletePlanTask(task.id)} aria-label={'Delete task ' + task.title}>×</button></article>)}</div> : <p className="solo-muted-copy">Your plan is empty. Add one clear, achievable task to get started.</p>}
+          </section>
 
           <div className="solo-main-grid">
             <section className="solo-panel solo-timer-panel">
