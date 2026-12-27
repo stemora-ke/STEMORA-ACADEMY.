@@ -217,7 +217,7 @@ export default function PracticeLab({ division, grade, subject, authUser, onBack
       {active && <div className="practice-question-editor">
         <div className="practice-heading"><div><span>ADD TO YOUR BANK</span><h3>{active.title}</h3></div><small>{questions.length} questions</small></div>
         <form onSubmit={addQuestion}>
-          <label>Question format<select value={questionType} onChange={e => setQuestionType(e.target.value)}><option value="multiple-choice">Multiple choice</option><option value="true-false">True / False</option><option value="short-answer">Short answer</option></select></label>
+          <label>Question format<select value={questionType} onChange={e => { setQuestionType(e.target.value); setCorrect("0") }}><option value="multiple-choice">Multiple choice</option><option value="true-false">True / False</option><option value="short-answer">Short answer</option></select></label>
           <label>Question prompt<textarea value={prompt} onChange={e => setPrompt(e.target.value)} rows={3} maxLength={500} placeholder="Write one clear question…" required /></label>
           <div className="practice-field-grid">
             <label>Topic tag<input value={topic} onChange={e => setTopic(e.target.value)} placeholder="e.g. Cell organelles" maxLength={70} /></label>
