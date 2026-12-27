@@ -36,33 +36,67 @@ async function request(path, { method = 'GET', body, accessToken, prefer } = {})
   if (accessToken) headers.Authorization = `Bearer ${accessToken}`
   if (prefer) headers.Prefer = prefer
 
-  const response = await fetch(`${SUPABASE_URL.replace(/\/$/, '')}${path}`, {
+  const response = await fetch(`${SUPABASE_URL.replace(/\\/$/, '')}${path}`, {
     method,
     headers,
-    body: body ? JSON.stringify(body) : undefined,
+    body: body === undefined ? undefined : JSON.stringify(body),
   })
 
   const data = response.status === 204 ? null : await response.json().catch(() => null)
 
   if (!response.ok) {
-    throw new Error(data?.msg || data?.message || data?.error_description || 'Something went wrong. Please try again.')
+    throw new Error(data?.msg || data?.message || data?.error_description || data?.details || 'Something went wrong. Please try again.')
   }
 
   return data
+}
+
+async function getValidSession() {
+  let session = readSession()
+
+  if (
+    session?.refresh_token &&
+    session.expires_at &&
+    session.expires_at * 1000 < Date.now() + 60000
+  ) {
+    session = await request('/auth/v1/token?grant_type=refresh_token', {
+      method: 'POST',
+      body: { refresh_token: session.refresh_token },
+    })
+    saveSession(session)
+  }
+
+  return session
+}
+
+async function authenticatedRequest(path, options = {}) {
+  const session = await getValidSession()
+  if (!session?.access_token) {
+    throw new Error('Please sign in again to sync your study data.')
+  }
+
+  return request(path, { ...options, accessToken: session.access_token })
+}
+
+function makeFilterQuery(filters = {}, options = {}) {
+  const query = new URLSearchParams()
+  if (options.select) query.set('select', options.select)
+  else query.set('select', '*')
+
+  Object.entries(filters).forEach(([column, value]) => {
+    query.set(column, `eq.${value}`)
+  })
+
+  if (options.order) query.set('order', options.order)
+  if (Number.isInteger(options.limit)) query.set('limit', String(options.limit))
+  return query.toString()
 }
 
 export const supabase = {
   auth: {
     async getSession() {
       try {
-        let session = readSession()
-        if (session?.refresh_token && session.expires_at && session.expires_at * 1000 < Date.now() + 60000) {
-          session = await request('/auth/v1/token?grant_type=refresh_token', {
-            method: 'POST',
-            body: { refresh_token: session.refresh_token },
-          })
-          saveSession(session)
-        }
+        const session = await getValidSession()
         return { data: { session }, error: null }
       } catch (error) {
         saveSession(null)
@@ -111,17 +145,55 @@ export const supabase = {
   },
 
   from(table) {
+    const tablePath = `/rest/v1/${encodeURIComponent(table)}`
+
     return {
+      async select(columns = '*', filters = {}, options = {}) {
+        try {
+          const query = makeFilterQuery(filters, { ...options, select: columns })
+          const data = await authenticatedRequest(`${tablePath}?${query}`)
+          return { data, error: null }
+        } catch (error) {
+          return { data: null, error }
+        }
+      },
+
+      async insert(values) {
+        try {
+          const data = await authenticatedRequest(`${tablePath}?select=*`, {
+            method: 'POST',
+            prefer: 'return=representation',
+            body: values,
+          })
+          return { data, error: null }
+        } catch (error) {
+          return { data: null, error }
+        }
+      },
+
       async upsert(values, { onConflict = 'id' } = {}) {
         try {
-          const session = readSession()
-          if (!session?.access_token) throw new Error('Please sign in again to save your profile.')
-          const query = `?on_conflict=${encodeURIComponent(onConflict)}`
-          const data = await request(`/rest/v1/${encodeURIComponent(table)}${query}`, {
+          const query = new URLSearchParams({
+            on_conflict: onConflict,
+            select: '*',
+          })
+          const data = await authenticatedRequest(`${tablePath}?${query.toString()}`, {
             method: 'POST',
-            accessToken: session.access_token,
             prefer: 'resolution=merge-duplicates,return=representation',
             body: values,
+          })
+          return { data, error: null }
+        } catch (error) {
+          return { data: null, error }
+        }
+      },
+
+      async delete(filters = {}) {
+        try {
+          const query = makeFilterQuery(filters)
+          const data = await authenticatedRequest(`${tablePath}?${query}`, {
+            method: 'DELETE',
+            prefer: 'return=representation',
           })
           return { data, error: null }
         } catch (error) {
