@@ -64,7 +64,7 @@ Curriculum content is being transcribed and checked against the Kenya Institute 
 
 ## Solo Study database setup
 
-The Solo Study workspace uses the secure tables in `supabase/solo_study.sql` for topic completion, study sessions, and personal media preferences. After deploying the updated application, run that SQL script once in the Supabase SQL Editor. It is separate from `supabase/schema.sql`, which creates learner profiles.
+The Solo Study workspace uses the secure tables in `supabase/solo_study.sql` for topic completion, study sessions, personal media preferences, and private study planner tasks. After deploying the updated application, run that SQL script once in the Supabase SQL Editor. It is separate from `supabase/schema.sql`, which creates learner profiles.
 
 Until the Solo Study tables are installed, the workspace keeps progress on the current browser/device and labels it as local-only. Authenticated learners can sync progress and statistics to their private account after the migration is applied.
 
@@ -75,7 +75,7 @@ The Revision Studio adds private flashcard decks and revision notebooks. After t
  
 ## Practice Lab database setup
 
-The Practice & Mastery Lab stores learner-created multiple-choice question sets and practice attempts. After the Revision Studio migration, run `supabase/practice_lab.sql` once in the Supabase SQL Editor. The table is protected by row-level security so each authenticated learner can access only their own practice sets. Until the migration is installed, practice sets remain saved in the current browser/device.
+The Practice & Mastery Lab stores learner-created multiple-choice and short-answer question sets and practice attempts. After the Revision Studio migration, run `supabase/practice_lab.sql` once in the Supabase SQL Editor. The table is protected by row-level security so each authenticated learner can access only their own practice sets. Until the migration is installed, practice sets remain saved in the current browser/device.
 
 
 ## Revision Studio spaced repetition
@@ -92,3 +92,8 @@ Revision Studio and Practice Lab merge local records with account records by mos
 ## Daily study thought
 
 STEMORA includes 100 original, internally written study reflections. A learner sees the day's quote after signing in on the curriculum landing screen and again in Solo Study. The quote is selected by the learner's local calendar date, so it stays the same throughout that day and changes on the next day. These are STEMORA original lines, not quotations attributed to public figures.
+
+
+## Practice question formats
+
+Practice Lab supports multiple-choice questions with four options and short-answer questions with an expected answer. Both formats require an explanation so learners can review the reasoning after submitting an answer. The current question bank is learner-created; it is not an official or preloaded KICD exam question bank.
