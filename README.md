@@ -118,3 +118,10 @@ Practice Lab supports multiple-choice questions with four options, true/false qu
 The Solo Study workspace now includes a guided Learn Space with four active-learning stages: prior knowledge, learner-written explanation, worked example/reasoning, and retrieval reflection. Drafts are saved locally per learner and topic. The learner can record a topic checkpoint after studying; a checkpoint is a coverage signal, not a guarantee of mastery. Learn Space is currently a guided note-and-retrieval workspace, not a claim that every topic already has a fully authored lesson.
 
 The Mastery Dashboard brings together the currently selected subject's curriculum checkpoint completion, recorded study time, Revision Studio flashcard/note counts, Practice Lab question/attempt counts, and open planner tasks. It reads local browser records for the current account/device. Cross-device analytics and a deeper mastery model require further verified account-level data integration.
+
+
+## Learn Space authored lesson pilot
+
+Learn Space now includes an initial guided lesson player for Senior School Grade 11 Biology, sub-strand **1.1 Taxonomy I**. The pilot includes learning outcomes, key vocabulary, structured explanations, a classification hierarchy, a worked example, and explained retrieval questions. It is mapped to the Grade 11 Biology curriculum source recorded in `curriculumData.js`.
+
+Topics without a reviewed authored lesson continue to use the active-study workbench and are clearly labelled as awaiting lesson preparation. The pilot's answers and lesson progress are currently saved in the learner's browser on that device; cross-device lesson-progress syncing is a later development step. A completed lesson checkpoint is kept separate from the quiz score.
