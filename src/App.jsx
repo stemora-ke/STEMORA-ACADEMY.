@@ -287,6 +287,44 @@ function readStudyState(storageKey) {
   }
 }
 
+function toStudyPlanTaskRow(task, learnerId) {
+  return {
+    id: task.id,
+    learner_id: learnerId,
+    title: task.title,
+    due_date: task.dueDate,
+    priority: task.priority || 'Normal',
+    subject: task.subject || 'General',
+    done: Boolean(task.done),
+    created_at: task.createdAt || new Date().toISOString(),
+    updated_at: task.updatedAt || task.createdAt || new Date().toISOString(),
+    completed_at: task.completedAt || null,
+  }
+}
+
+function fromStudyPlanTaskRow(row) {
+  return {
+    id: row.id,
+    title: row.title,
+    dueDate: row.due_date,
+    priority: row.priority || 'Normal',
+    subject: row.subject || 'General',
+    done: Boolean(row.done),
+    createdAt: row.created_at,
+    updatedAt: row.updated_at,
+    completedAt: row.completed_at,
+  }
+}
+
+function mergeStudyPlanTasks(tasks) {
+  const merged = new Map()
+  for (const task of tasks) {
+    const current = merged.get(task.id)
+    if (!current || new Date(task.updatedAt || task.createdAt || 0) >= new Date(current.updatedAt || current.createdAt || 0)) merged.set(task.id, task)
+  }
+  return [...merged.values()].sort((a, b) => String(a.dueDate).localeCompare(String(b.dueDate)))
+}
+
 function localDayKey(value) {
   const date = new Date(value)
   const year = date.getFullYear()
@@ -476,6 +514,22 @@ function App() {
         setSoloPreferences(remotePreferences)
         setSoloYoutubeDraft(remotePreferences.youtubeUrl)
         setSoloAudioDraft(remotePreferences.audioUrl)
+
+        // Planner syncing is optional until the updated Solo Study migration is installed.
+        const planResult = await supabase.from('study_plan_tasks').select('*', { learner_id: authUser.id }, { order: 'due_date.asc', limit: 500 })
+        if (!planResult.error) {
+          const remotePlanTasks = (planResult.data || []).map(fromStudyPlanTaskRow)
+          const mergedTasks = mergeStudyPlanTasks([...remotePlanTasks, ...mergedPlanTasks])
+          setSoloPlanTasks(mergedTasks)
+          const localTaskIds = new Set(mergedPlanTasks.map(task => task.id))
+          const localTasksToUpload = mergedTasks.filter(task => localTaskIds.has(task.id))
+          if (localTasksToUpload.length) {
+            const uploads = await Promise.all(localTasksToUpload.map(task => supabase.from('study_plan_tasks').upsert(toStudyPlanTaskRow(task, authUser.id), { onConflict: 'id' })))
+            if (uploads.some(result => result.error)) setSoloFeedback('Your planner is saved locally; some tasks could not sync yet.')
+          }
+        } else {
+          setSoloFeedback('Your other study data is synced. Run the updated Solo Study SQL migration to sync planner tasks across devices.')
+        }
         setSoloSyncStatus('synced')
       } catch (error) {
         if (!active) return
@@ -1575,20 +1629,37 @@ function App() {
     }
     const youtubeId = getYouTubeVideoId(soloPreferences.youtubeUrl)
     const subjectAccent = soloSubjectColors[soloSubject] || '#B58CFF'
-    function addPlanTask(event) {
+    async function savePlanTask(task) {
+      if (!authUser?.id) return
+      const { error } = await supabase.from('study_plan_tasks').upsert(toStudyPlanTaskRow(task, authUser.id), { onConflict: 'id' })
+      if (error) setSoloFeedback('Planner changes are saved on this device. Run the updated Solo Study SQL migration to enable cloud syncing.')
+    }
+
+    async function addPlanTask(event) {
       event.preventDefault()
       const title = planDraft.trim()
       if (!title) return
-      setSoloPlanTasks(previous => [{ id: window.crypto?.randomUUID?.() || 'task-' + Date.now(), title, dueDate: planDate, priority: planPriority, subject: soloSubject, done: false, createdAt: new Date().toISOString() }, ...previous])
+      const now = new Date().toISOString()
+      const task = { id: window.crypto?.randomUUID?.() || 'task-' + Date.now(), title, dueDate: planDate, priority: planPriority, subject: soloSubject, done: false, createdAt: now, updatedAt: now }
+      setSoloPlanTasks(previous => [task, ...previous])
       setPlanDraft('')
+      await savePlanTask(task)
     }
 
-    function togglePlanTask(id) {
-      setSoloPlanTasks(previous => previous.map(task => task.id === id ? { ...task, done: !task.done, completedAt: !task.done ? new Date().toISOString() : null } : task))
+    async function togglePlanTask(id) {
+      const task = soloPlanTasks.find(item => item.id === id)
+      if (!task) return
+      const updated = { ...task, done: !task.done, updatedAt: new Date().toISOString(), completedAt: !task.done ? new Date().toISOString() : null }
+      setSoloPlanTasks(previous => previous.map(item => item.id === id ? updated : item))
+      await savePlanTask(updated)
     }
 
-    function deletePlanTask(id) {
+    async function deletePlanTask(id) {
       setSoloPlanTasks(previous => previous.filter(task => task.id !== id))
+      if (authUser?.id) {
+        const { error } = await supabase.from('study_plan_tasks').delete({ id, learner_id: authUser.id })
+        if (error) setSoloFeedback('The task was removed from this device, but cloud deletion could not be confirmed.')
+      }
     }
 
     async function handleTopicToggle(topic) {
