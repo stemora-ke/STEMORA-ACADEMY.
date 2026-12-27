@@ -84,7 +84,7 @@ Flashcards now track review dates. Mark a card as needing another attempt to bri
 
 ## Solo Study planner
 
-The Solo Study planner supports dated tasks, priorities, completion tracking, and deletion. Planner tasks are currently stored in the browser on the device; they are not yet part of the Supabase cloud-sync schema. Guest planner tasks are carried into the signed-in browser session when an account is used on the same device.
+The Solo Study planner supports dated tasks, priorities, completion tracking, and deletion. Tasks save locally and sync to the signed-in learner's private Supabase account when the updated `supabase/solo_study.sql` migration has been run. Guest planner tasks are carried into the signed-in browser session on the same device and uploaded during sync.
 
 Revision Studio and Practice Lab merge local records with account records by most recent update time when syncing. Guest-created decks, notes, and practice sets are uploaded to the signed-in learner's private account after a successful database setup.
 
