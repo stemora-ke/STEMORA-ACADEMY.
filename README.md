@@ -1,16 +1,111 @@
-# React + Vite
+# STEMORA ACADEMY
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**Learn. Create. Share. Excel.**
 
-Currently, two official plugins are available:
+STEMORA ACADEMY is a digital learning space being built around Kenya's Competency-Based Education (CBE) curriculum for Junior School and Senior School learners.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Current prototype
 
-## React Compiler
+- Browse the learning areas catalogue for Grades 7–12.
+- Explore the curriculum navigator and the currently entered strand/sub-strand content.
+- Register and sign in with Supabase email/password authentication, with private learner profiles.
+- Use Solo Study for a focus timer, session history, weekly activity, topic checkpoints, study streaks, media preferences and a dated Study Planner.
+- Open Learn Space for a four-stage active-learning workflow with topic-specific draft notes and study checkpoints.
+- View a Mastery Dashboard that summarises curriculum progress, focus time, revision cards, practice accuracy and planner tasks.
+- Build flashcard decks and revision notes in Revision Studio, with spaced-repetition review.
+- Create multiple-choice, true/false and short-answer practice sets in Practice Lab, with explanations and attempt history.
+- See one of 100 original STEMORA daily study thoughts on the signed-in curriculum landing page and in Solo Study.
+- Save guest work locally and sync supported study data to a private Supabase account after the relevant SQL migrations are installed.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Some areas of the wider STEMORA vision are still previews and are not yet connected to live services.
 
-## Expanding the ESLint configuration
+## Local development
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Requirements: Node.js 22 or later and npm.
+
+```bash
+npm ci
+npm run dev
+```
+
+Create a `.env.local` file in the project root with the following public client settings:
+
+```env
+VITE_SUPABASE_URL=https://YOUR-PROJECT.supabase.co
+VITE_SUPABASE_PUBLISHABLE_KEY=YOUR_SUPABASE_PUBLISHABLE_KEY
+```
+
+Use the Supabase **publishable** key only. Never put a Supabase service-role key or other secret key in frontend code, `.env.local` committed to Git, or Vercel client environment variables.
+
+## Supabase setup
+
+1. Open the STEMORA project in the Supabase Dashboard.
+2. Open **SQL Editor** and run the contents of `supabase/schema.sql` once.
+3. In the Vercel project settings, add `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` for the environments you intend to test.
+4. Redeploy the preview after changing environment variables.
+
+The SQL creates the `public.profiles` table, applies row-level security so learners can access only their own profile, and creates a profile automatically when an authentication user is registered.
+
+If Supabase email confirmation is enabled, a new learner must confirm their email before signing in. The registration screen displays a confirmation message in that case.
+
+## Validation
+
+```bash
+npm run build
+```
+
+GitHub Actions also runs `npm ci` and `npm run build` for the configured branch and pull-request events.
+
+## Curriculum sources
+
+Curriculum content is being transcribed and checked against the Kenya Institute of Curriculum Development (KICD) curriculum designs. The source links and verification notes are kept alongside the curriculum data. Unverified content should be marked pending rather than guessed.
+
+## Project safety
+
+- Keep all proposed changes on feature branches and review the draft pull request before merging.
+- Do not commit environment files, passwords, access tokens, or service-role keys.
+- Do not collect unnecessary learner information.
+
+
+## Solo Study database setup
+
+The Solo Study workspace uses the secure tables in `supabase/solo_study.sql` for topic completion, study sessions, personal media preferences, and private study planner tasks. After deploying the updated application, run that SQL script once in the Supabase SQL Editor. It is separate from `supabase/schema.sql`, which creates learner profiles.
+
+Until the Solo Study tables are installed, the workspace keeps progress on the current browser/device and labels it as local-only. Authenticated learners can sync progress and statistics to their private account after the migration is applied.
+
+## Revision Studio database setup
+
+The Revision Studio adds private flashcard decks and revision notebooks. After the Solo Study migration, run `supabase/revision_studio.sql` once in the Supabase SQL Editor. It creates learner-owned tables protected by row-level security. Until the migration is installed, flashcards and notes remain saved in the current browser/device.
+
+ 
+## Practice Lab database setup
+
+The Practice & Mastery Lab stores learner-created multiple-choice and short-answer question sets and practice attempts. After the Revision Studio migration, run `supabase/practice_lab.sql` once in the Supabase SQL Editor. The table is protected by row-level security so each authenticated learner can access only their own practice sets. Until the migration is installed, practice sets remain saved in the current browser/device.
+
+
+## Revision Studio spaced repetition
+
+Flashcards now track review dates. Mark a card as needing another attempt to bring it back in about ten minutes; successful recall schedules progressively longer intervals (1, 3, 7, 14, then 30 days). The overview shows cards that are due, and learners can review only the due queue. Existing cards without a review date are treated as due.
+
+## Solo Study planner
+
+The Solo Study planner supports dated tasks, priorities, completion tracking, and deletion. Tasks save locally and sync to the signed-in learner's private Supabase account when the updated `supabase/solo_study.sql` migration has been run. Guest planner tasks are carried into the signed-in browser session on the same device and uploaded during sync.
+
+Revision Studio and Practice Lab merge local records with account records by most recent update time when syncing. Guest-created decks, notes, and practice sets are uploaded to the signed-in learner's private account after a successful database setup.
+
+
+## Daily study thought
+
+STEMORA includes 100 original, internally written study reflections. A learner sees the day's quote after signing in on the curriculum landing screen and again in Solo Study. The quote is selected by the learner's local calendar date, so it stays the same throughout that day and changes on the next day. These are STEMORA original lines, not quotations attributed to public figures.
+
+
+## Practice question formats
+
+Practice Lab supports multiple-choice questions with four options, true/false questions, and short-answer questions with an expected answer. Both formats require an explanation so learners can review the reasoning after submitting an answer. The current question bank is learner-created; it is not an official or preloaded KICD exam question bank.
+
+
+## Learn Space and Mastery Dashboard
+
+The Solo Study workspace now includes a guided Learn Space with four active-learning stages: prior knowledge, learner-written explanation, worked example/reasoning, and retrieval reflection. Drafts are saved locally per learner and topic. The learner can record a topic checkpoint after studying; a checkpoint is a coverage signal, not a guarantee of mastery. Learn Space is currently a guided note-and-retrieval workspace, not a claim that every topic already has a fully authored lesson.
+
+The Mastery Dashboard brings together the currently selected subject's curriculum checkpoint completion, recorded study time, Revision Studio flashcard/note counts, Practice Lab question/attempt counts, and open planner tasks. It reads local browser records for the current account/device. Cross-device analytics and a deeper mastery model require further verified account-level data integration.
