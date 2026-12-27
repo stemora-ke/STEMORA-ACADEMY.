@@ -20,9 +20,14 @@ export default function MasteryDashboard({ division, grade, subject, topicItems 
   const revision = readLocal('stemora_revision_studio_' + owner) || { decks: [], notes: [] }
   const practice = readLocal('stemora_practice_lab_' + owner) || []
   const cards = (revision.decks || []).reduce((sum, deck) => sum + (deck.cards?.length || 0), 0)
+  const dueCards = (revision.decks || []).reduce((sum, deck) => sum + (deck.cards || []).filter(card => !card.dueAt || new Date(card.dueAt).getTime() <= Date.now()).length, 0)
   const notes = (revision.notes || []).length
-  const attempts = practice.reduce((sum, set) => sum + (set.attempts?.length || 0), 0)
+  const practiceAttempts = practice.flatMap(set => set.attempts || [])
+  const attempts = practiceAttempts.length
   const questionCount = practice.reduce((sum, set) => sum + (set.questions?.length || 0), 0)
+  const attemptedQuestions = practiceAttempts.reduce((sum, attempt) => sum + Number(attempt.total || 0), 0)
+  const correctAnswers = practiceAttempts.reduce((sum, attempt) => sum + Number(attempt.score || 0), 0)
+  const accuracy = attemptedQuestions ? Math.round(correctAnswers / attemptedQuestions * 100) : null
   const pendingTasks = planTasks.filter(task => !task.done).length
   const subjectGroups = useMemo(() => {
     const groups = new Map()
@@ -45,8 +50,8 @@ export default function MasteryDashboard({ division, grade, subject, topicItems 
     <section className="mastery-overview">
       <article className="mastery-score-card"><span>CURRICULUM COMPLETION</span><div className="mastery-ring" style={{'--progress': percentage + '%'}}><strong>{percentage}%</strong></div><b>{completed.length} of {topicItems.length} checkpoints</b><small>{topicItems.length ? 'Based on the curriculum topics currently entered for this selection.' : 'Verified topic checkpoints have not yet been added for this selection.'}</small></article>
       <article className="mastery-metric mastery-purple"><span>FOCUS TIME</span><strong>{formatMinutes(totalSeconds)}</strong><small>{sessions.length} recorded study sessions</small></article>
-      <article className="mastery-metric mastery-cyan"><span>REVISION CARDS</span><strong>{cards}</strong><small>{notes} saved revision notes</small></article>
-      <article className="mastery-metric mastery-pink"><span>PRACTICE</span><strong>{attempts}</strong><small>{questionCount} questions in your personal banks</small></article>
+      <article className="mastery-metric mastery-cyan"><span>REVISION CARDS</span><strong>{cards}</strong><small>{dueCards} due for review · {notes} saved notes</small></article>
+      <article className="mastery-metric mastery-pink"><span>PRACTICE ACCURACY</span><strong>{accuracy === null ? '—' : accuracy + '%'}</strong><small>{attempts} attempts · {questionCount} questions in your banks</small></article>
     </section>
     <div className="mastery-columns">
       <section className="mastery-panel"><div className="mastery-panel-heading"><div><span>TOPIC MASTERY MAP</span><h2>Progress by strand.</h2></div><span className="mastery-live-dot">● LIVE</span></div>
