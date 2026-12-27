@@ -87,3 +87,8 @@ Flashcards now track review dates. Mark a card as needing another attempt to bri
 The Solo Study planner supports dated tasks, priorities, completion tracking, and deletion. Planner tasks are currently stored in the browser on the device; they are not yet part of the Supabase cloud-sync schema. Guest planner tasks are carried into the signed-in browser session when an account is used on the same device.
 
 Revision Studio and Practice Lab merge local records with account records by most recent update time when syncing. Guest-created decks, notes, and practice sets are uploaded to the signed-in learner's private account after a successful database setup.
+
+
+## Daily study thought
+
+STEMORA includes 100 original, internally written study reflections. A learner sees the day's quote after signing in on the curriculum landing screen and again in Solo Study. The quote is selected by the learner's local calendar date, so it stays the same throughout that day and changes on the next day. These are STEMORA original lines, not quotations attributed to public figures.
