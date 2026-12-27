@@ -104,6 +104,16 @@ drop policy if exists "Learners can leave community groups" on public.community_
 create policy "Learners can leave community groups"
   on public.community_memberships for delete to authenticated using (auth.uid() = learner_id);
 
+drop policy if exists "Moderators can view all community posts" on public.community_posts;
+create policy "Moderators can view all community posts"
+  on public.community_posts for select to authenticated
+  using (
+    exists (
+      select 1 from public.community_moderators moderator
+       where moderator.learner_id = auth.uid()
+    )
+  );
+
 drop policy if exists "Signed-in learners can read visible community posts" on public.community_posts;
 create policy "Signed-in learners can read visible community posts"
   on public.community_posts for select to authenticated using (status = 'visible');
