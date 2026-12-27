@@ -1536,6 +1536,15 @@ function App() {
     })
     const maxActivity = Math.max(30, ...activityDays.map(day => day.minutes))
     const activeDays = new Set(soloSessions.map(session => localDayKey(session.started_at)))
+    const subjectTotals = soloSessions.reduce((totals, session) => {
+      const key = session.subject || 'Other'
+      totals[key] = (totals[key] || 0) + Number(session.duration_seconds || 0)
+      return totals
+    }, {})
+    const subjectBreakdown = Object.entries(subjectTotals)
+      .sort((first, second) => second[1] - first[1])
+      .slice(0, 4)
+    const maxSubjectSeconds = Math.max(1, ...subjectBreakdown.map(([, seconds]) => seconds))
     const streakCursor = new Date()
     streakCursor.setHours(0, 0, 0, 0)
     if (!activeDays.has(localDayKey(streakCursor))) streakCursor.setDate(streakCursor.getDate() - 1)
@@ -1796,6 +1805,27 @@ function App() {
                 ))}
               </div>
               <div className="solo-activity-foot"><span>Today</span><strong>{formatStudyTime(todaySeconds)}</strong></div>
+              <div className="solo-subject-breakdown">
+                <div className="solo-breakdown-title">Focus by subject</div>
+                {subjectBreakdown.length ? subjectBreakdown.map(([name, seconds]) => (
+                  <div className="solo-breakdown-row" key={name}>
+                    <div><span>{name}</span><strong>{formatStudyTime(seconds)}</strong></div>
+                    <div className="solo-breakdown-track"><span style={{ width: `${(seconds / maxSubjectSeconds) * 100}%`, background: soloSubjectColors[name] || '#A78BFA' }}></span></div>
+                  </div>
+                )) : <p className="solo-muted-copy">Your subject totals will appear after you complete a study session.</p>}
+              </div>
+              {soloSessions.length > 0 && (
+                <div className="solo-recent-sessions">
+                  <div className="solo-breakdown-title">Recent sessions</div>
+                  {soloSessions.slice(0, 3).map((session, index) => (
+                    <div className="solo-recent-row" key={session.id || `${session.started_at}-${index}`}>
+                      <span>{session.subject}</span>
+                      <small>{new Date(session.started_at).toLocaleDateString('en', { day: 'numeric', month: 'short' })}</small>
+                      <strong>{formatStudyTime(Number(session.duration_seconds || 0))}</strong>
+                    </div>
+                  ))}
+                </div>
+              )}
             </section>
           </div>
 
