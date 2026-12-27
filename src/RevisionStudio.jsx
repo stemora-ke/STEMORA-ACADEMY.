@@ -281,7 +281,7 @@ export default function RevisionStudio({ division, grade, subject, authUser, onB
 
       <nav className="revision-tabs" aria-label="Revision areas">
         {tabs.map(item => (
-          <button key={item.id} type="button" className={tab === item.id ? 'is-active' : ''} aria-pressed={tab === item.id} onClick={() => setTab(item.id)}>
+          <button key={item.id} type="button" className={tab === item.id ? 'is-active' : ''} aria-pressed={tab === item.id} onClick={() => { setTab(item.id); if (item.id === 'quiz') { setActiveDeckId(''); setReviewIndex(0); setRevealed(false) } }}>
             <span>{item.icon}</span>{item.label}
           </button>
         ))}
@@ -377,6 +377,21 @@ export default function RevisionStudio({ division, grade, subject, authUser, onB
               </div>
             </div>
           )}
+        </section>
+      )}
+
+      {tab === 'quiz' && !activeDeck && decks.length > 0 && (
+        <section className="revision-panel">
+          <div className="revision-section-heading"><div><span>QUICK RECALL</span><h2>Choose a deck to test yourself.</h2></div><small>{decks.length} available</small></div>
+          <p className="revision-empty">Pick a set of cards. Read each prompt, try to recall the answer, then reveal it and rate your recall.</p>
+          <div className="revision-deck-grid">
+            {decks.map(deck => (
+              <article className="revision-deck-card" key={deck.id}>
+                <span>◉</span><div><strong>{deck.title}</strong><small>{deck.subject} · {deck.cards?.length || 0} cards</small></div>
+                <button type="button" disabled={!deck.cards?.length} onClick={() => startReview(deck.id, 'quiz')}>Start →</button>
+              </article>
+            ))}
+          </div>
         </section>
       )}
 
