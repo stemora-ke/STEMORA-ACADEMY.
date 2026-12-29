@@ -262,7 +262,7 @@ export const authoredLessons = {
         explanation: 'N = n × Nₐ = 0.25 × 6.02 × 10²³ = 1.505 × 10²³ molecules.'
       }
     ]
-  },,
+  },
 
   'Senior School|Grade 11|Physics|1.1 Dynamics': {
     title: 'Dynamics: forces and motion',
