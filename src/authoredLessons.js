@@ -598,6 +598,105 @@ export const authoredLessons = {
       { prompt: 'Which condition is required when applying the standard constant-acceleration equations?', options: ['The object must be stationary', 'The object must move in a circle', 'Acceleration must be constant along a straight line', 'The object must travel equal distances every second'], answer: 2, explanation: 'These equations apply to straight-line motion with constant acceleration over the interval considered.' }
     ]
   },
+
+  'Senior School|Grade 11|Core Mathematics|1.1 Quadratic Expressions and Equations': {
+    title: 'Quadratic expressions and equations',
+    subtitle: 'Expand, factorise and solve quadratic expressions using clear algebraic reasoning.',
+    estimatedMinutes: 30,
+    outcomes: [
+      'Recognise a quadratic expression and identify its coefficients.',
+      'Expand products of linear expressions.',
+      'Factorise simple quadratic expressions.',
+      'Solve quadratic equations by factorisation and check the solutions.'
+    ],
+    vocabulary: [
+      { term: 'Quadratic expression', definition: 'An expression that can be written as ax² + bx + c, where a is not zero.' },
+      { term: 'Coefficient', definition: 'A numerical factor multiplying a variable or term.' },
+      { term: 'Expand', definition: 'Multiply out brackets to write an equivalent expression without those brackets.' },
+      { term: 'Factorise', definition: 'Write an expression as a product of simpler factors.' },
+      { term: 'Quadratic equation', definition: 'An equation involving a squared variable, commonly written ax² + bx + c = 0, where a is not zero.' },
+      { term: 'Root or solution', definition: 'A value of the variable that makes an equation true.' }
+    ],
+    sections: [
+      {
+        heading: 'Recognising quadratic expressions',
+        paragraphs: [
+          'A quadratic expression has degree two. Its standard form is ax² + bx + c, where a, b and c are constants and a ≠ 0.',
+          'For example, 3x² − 5x + 2 is quadratic. The coefficient of x² is 3, the coefficient of x is −5 and the constant term is 2. The coefficient of x² cannot be zero, otherwise the expression would not be quadratic.'
+        ],
+        bullets: [
+          'The highest power of the variable is 2.',
+          'The expression may have an x² term, an x term and a constant term.',
+          'A quadratic expression is not the same as a quadratic equation: an equation includes an equals sign.'
+        ],
+        callout: 'Put the expression in descending powers before identifying a, b and c.'
+      },
+      {
+        heading: 'Expanding two brackets',
+        paragraphs: [
+          'To expand two brackets, multiply every term in the first bracket by every term in the second bracket, then collect like terms.',
+          'For (x + 3)(x + 2), multiply to obtain x² + 2x + 3x + 6. Collecting like terms gives x² + 5x + 6.'
+        ],
+        bullets: [
+          '(x + p)(x + q) = x² + (p + q)x + pq.',
+          'Keep track of negative signs when multiplying terms.',
+          'Check by substituting a simple value of x into both forms.'
+        ]
+      },
+      {
+        heading: 'Factorising simple quadratic expressions',
+        paragraphs: [
+          'Factorising reverses expansion. For x² + 5x + 6, find two numbers whose product is 6 and whose sum is 5. The numbers are 2 and 3, so x² + 5x + 6 = (x + 2)(x + 3).',
+          'For x² − x − 6, the two numbers must multiply to −6 and add to −1. They are −3 and 2, giving (x − 3)(x + 2).'
+        ],
+        bullets: [
+          'For x² + bx + c, look for numbers p and q such that p + q = b and pq = c.',
+          'If c is negative, the two numbers have opposite signs.',
+          'If c is positive, the two numbers have the same sign; their sum determines which sign is needed.'
+        ],
+        callout: 'Always expand your factors again to check that they reproduce the original expression.'
+      },
+      {
+        heading: 'Solving by factorisation',
+        paragraphs: [
+          'To solve a quadratic equation by factorisation, first write it in the form ax² + bx + c = 0. Factorise the left-hand side, then use the zero-product property: if two factors multiply to zero, at least one factor must be zero.',
+          'For x² + 5x + 6 = 0, factorise to get (x + 2)(x + 3) = 0. Therefore x + 2 = 0 or x + 3 = 0, giving x = −2 or x = −3.'
+        ],
+        bullets: [
+          'Set the equation equal to zero before applying the zero-product property.',
+          'Set each factor equal to zero separately.',
+          'A quadratic equation may have two, one or no real solutions.'
+        ],
+        callout: 'Do not divide both sides by a factor containing the variable: that can remove a valid solution.'
+      },
+      {
+        heading: 'Worked example: solve a quadratic equation',
+        paragraphs: [
+          'Solve x² − x − 6 = 0.',
+          'Step 1: Find two numbers with product −6 and sum −1. They are −3 and 2.',
+          'Step 2: Factorise: (x − 3)(x + 2) = 0.',
+          'Step 3: Set each factor to zero: x − 3 = 0 or x + 2 = 0.',
+          'Step 4: The solutions are x = 3 or x = −2.',
+          'Check: when x = 3, 9 − 3 − 6 = 0. When x = −2, 4 + 2 − 6 = 0. Both values satisfy the original equation.'
+        ],
+        table: [
+          ['Step', 'Working'],
+          ['Factorise', '(x − 3)(x + 2) = 0'],
+          ['First factor', 'x − 3 = 0, so x = 3'],
+          ['Second factor', 'x + 2 = 0, so x = −2'],
+          ['Solutions', 'x = 3 or x = −2']
+        ]
+      }
+    ],
+    questions: [
+      { prompt: 'Which expression is quadratic?', options: ['4x + 7', 'x³ − 2x', '3x² − 5x + 2', '9'], answer: 2, explanation: 'The highest power of x is 2, and the coefficient of x² is non-zero.' },
+      { prompt: 'Expand (x + 4)(x + 1).', options: ['x² + 5x + 4', 'x² + 4x + 1', 'x² + 5', 'x² + 4x + 4'], answer: 0, explanation: 'x×x + x×1 + 4×x + 4×1 = x² + 5x + 4.' },
+      { prompt: 'Which is the correct factorisation of x² + 7x + 12?', options: ['(x + 2)(x + 6)', '(x + 3)(x + 4)', '(x − 3)(x − 4)', '(x + 1)(x + 12)'], answer: 1, explanation: 'The numbers 3 and 4 multiply to 12 and add to 7.' },
+      { prompt: 'Factorise x² − 2x − 8.', options: ['(x − 4)(x + 2)', '(x + 4)(x − 2)', '(x − 4)(x − 2)', '(x + 4)(x + 2)'], answer: 0, explanation: '−4 × 2 = −8 and −4 + 2 = −2.' },
+      { prompt: 'Solve (x − 5)(x + 1) = 0.', options: ['x = 5 only', 'x = −1 only', 'x = 5 or x = −1', 'x = −5 or x = 1'], answer: 2, explanation: 'The zero-product property gives x − 5 = 0 or x + 1 = 0.' },
+      { prompt: 'Why should a quadratic equation be rearranged to equal zero before using the zero-product property?', options: ['Because the factors must multiply to zero', 'Because all quadratic coefficients must be positive', 'Because the variable must be removed', 'Because the constant term must be one'], answer: 0, explanation: 'The zero-product property applies when a product of factors equals zero.' }
+    ]
+  },
 };
 
 export function getAuthoredLesson({ division, grade, subject, topic }) {
