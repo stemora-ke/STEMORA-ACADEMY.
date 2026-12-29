@@ -1053,9 +1053,10 @@ function App() {
   function PageShell({ children }) {
     return (
       <div className={`cosmic-world cosmic-${screen}`}>
+        <a className="skip-link" href="#main-content">Skip to main content</a>
         <Header />
 
-        <main className="world-content">
+        <main id="main-content" className="world-content" tabIndex={-1}>
           {children}
         </main>
 
