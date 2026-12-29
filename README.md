@@ -63,7 +63,7 @@ This release intentionally has no direct messages, public contact details, or op
 npm run build
 ```
 
-GitHub Actions runs `npm ci`, `npm run build`, and `npm run validate:curriculum` for the configured branch and pull-request events. A broader ESLint audit has identified existing React Compiler and unused-code findings; these are being handled separately rather than making the release gate fail on unrelated legacy warnings.
+GitHub Actions runs `npm ci`, `npm audit --omit=dev`, `npm run build`, and `npm run validate:curriculum` for the configured branch and pull-request events. The production dependency audit is separated from development-tooling advisories so runtime exposure is checked directly. A broader ESLint audit has identified existing React Compiler and unused-code findings; these are being handled separately rather than making the release gate fail on unrelated legacy warnings.
 
 ## Curriculum sources
 
