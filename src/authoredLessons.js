@@ -411,6 +411,80 @@ export const authoredLessons = {
       }
     ]
   },
+
+  'Senior School|Grade 11|Biology|1.2 Ecology': {
+    title: 'Ecology: organisms and their environment',
+    subtitle: 'Explore how organisms interact with one another and with the non-living environment.',
+    estimatedMinutes: 30,
+    outcomes: ['Define key ecological terms and distinguish levels of organisation.', 'Explain how biotic and abiotic factors affect organisms.', 'Interpret food chains, food webs and energy transfer.', 'Describe how ecologists sample organisms in a habitat.'],
+    vocabulary: [
+      { term: 'Ecology', definition: 'The study of interactions among organisms and between organisms and their environment.' },
+      { term: 'Habitat', definition: 'The place where an organism lives.' },
+      { term: 'Population', definition: 'All individuals of the same species living in a particular area at a particular time.' },
+      { term: 'Community', definition: 'All the populations of different species living and interacting in an area.' },
+      { term: 'Ecosystem', definition: 'A community of organisms interacting with one another and with the non-living parts of their environment.' },
+      { term: 'Niche', definition: 'The role of a species in its ecosystem, including how it uses resources and interacts with other organisms.' }
+    ],
+    sections: [
+      {
+        heading: 'Levels of ecological organisation',
+        paragraphs: [
+          'Ecology examines relationships rather than studying an organism in isolation. An individual organism belongs to a population, populations form a community, and a community interacts with the non-living environment as an ecosystem.',
+          'A habitat is the place where an organism lives. A niche describes the role the organism plays and how it uses resources, tolerates conditions and interacts with other species.'
+        ],
+        bullets: ['Organism: one individual living thing.', 'Population: individuals of one species in an area.', 'Community: populations of different species in an area.', 'Ecosystem: the community plus its physical environment.'],
+        callout: 'Habitat is the organism’s address; niche is its role and way of life.'
+      },
+      {
+        heading: 'Biotic and abiotic factors',
+        paragraphs: [
+          'Biotic factors are the living components and biological interactions in an ecosystem. Examples include competition, predation, parasitism, disease and the availability of food.',
+          'Abiotic factors are non-living physical and chemical conditions. Examples include light intensity, temperature, water availability, soil pH, mineral ions, wind and dissolved oxygen.',
+          'These factors influence where organisms can live, how actively they grow and reproduce, and the size of their populations. A factor that restricts growth or distribution is called a limiting factor.'
+        ],
+        bullets: ['Plants depend on light, water, carbon dioxide and suitable mineral supply.', 'Aquatic organisms may be affected by water temperature and dissolved oxygen.', 'Temperature and water availability can affect the distribution of terrestrial organisms.']
+      },
+      {
+        heading: 'Feeding relationships and energy flow',
+        paragraphs: [
+          'A food chain shows one pathway through which energy and nutrients move as organisms feed. It begins with a producer, usually a photosynthetic organism, followed by consumers.',
+          'Arrows point from the organism being eaten to the organism that eats it. They show the direction of energy transfer, not the direction an animal moves.',
+          'A food web links several food chains. It gives a more realistic picture because many organisms have more than one food source and may be eaten by several predators.',
+          'Energy is transferred between trophic levels, but not all energy is passed on. Organisms use energy in respiration and movement, and some energy is lost as heat or remains in uneaten or undigested material.'
+        ],
+        bullets: ['Producer: makes organic food, commonly by photosynthesis.', 'Primary consumer: feeds on producers.', 'Secondary consumer: feeds on primary consumers.', 'Decomposer: breaks down dead organisms and waste, returning nutrients to the environment.'],
+        callout: 'Do not confuse energy flow with nutrient cycling: energy flows through an ecosystem, while nutrients are recycled.'
+      },
+      {
+        heading: 'Population size and sampling',
+        paragraphs: [
+          'Ecologists estimate the abundance and distribution of organisms using sampling methods. A quadrat is a square frame used to sample plants or slow-moving organisms in a defined area.',
+          'Quadrats should be placed using a fair sampling method, such as random coordinates, to reduce selection bias. Several samples are usually needed to make an estimate more reliable.',
+          'A transect is a line or belt across a habitat. Sampling at regular points along a transect can show how the distribution of organisms changes with an environmental gradient, such as distance from a water source.',
+          'When comparing sites, keep the sampling area and method consistent and record relevant abiotic conditions.'
+        ],
+        bullets: ['Use random placement when estimating abundance across a habitat.', 'Use a line transect to record changes along a line.', 'Use a belt transect when abundance is recorded in a series of adjacent quadrats.', 'Repeat measurements and calculate a mean where appropriate.'],
+        callout: 'A sample is an estimate of the whole habitat. Explain how the method reduces bias and improves reliability.'
+      },
+      {
+        heading: 'Worked example: interpreting a food chain',
+        paragraphs: [
+          'Consider the food chain: grass → grasshopper → frog → snake. Grass is the producer. The grasshopper is the primary consumer, the frog is the secondary consumer and the snake is the tertiary consumer.',
+          'If the number of frogs falls, grasshopper numbers may rise because fewer grasshoppers are eaten. Increased feeding by grasshoppers may then reduce grass abundance. The actual outcome also depends on other predators, food sources and environmental conditions.',
+          'This is a prediction based on the relationships shown. In a real ecosystem, use observations and repeated measurements before concluding that one change caused another.'
+        ],
+        table: [['Organism', 'Role'], ['Grass', 'Producer'], ['Grasshopper', 'Primary consumer'], ['Frog', 'Secondary consumer'], ['Snake', 'Tertiary consumer']]
+      }
+    ],
+    questions: [
+      { prompt: 'Which statement best defines an ecosystem?', options: ['Only the animals living in a habitat', 'A community interacting with its non-living environment', 'All individuals of one species in an area', 'The physical place where one organism lives'], answer: 1, explanation: 'An ecosystem includes the community of organisms and the abiotic environment with which they interact.' },
+      { prompt: 'Which of the following is an abiotic factor?', options: ['Competition', 'Predation', 'Soil pH', 'Parasitism'], answer: 2, explanation: 'Soil pH is a non-living chemical condition, so it is abiotic.' },
+      { prompt: 'In a food chain, what do the arrows show?', options: ['The direction organisms move', 'The direction of energy transfer', 'The size of each population', 'The age of each organism'], answer: 1, explanation: 'Arrows point from the food organism to the consumer and show the direction of energy transfer.' },
+      { prompt: 'Which method is commonly used to estimate the abundance of plants in a habitat?', options: ['A quadrat', 'A thermometer only', 'A stopwatch', 'A balance'], answer: 0, explanation: 'Quadrats sample a known area and can be used to estimate plant abundance or percentage cover.' },
+      { prompt: 'Why should quadrats be placed randomly when estimating abundance across a habitat?', options: ['To make every quadrat contain the same species', 'To reduce selection bias', 'To avoid recording the habitat', 'To guarantee an exact population count'], answer: 1, explanation: 'Random placement reduces the chance that the investigator chooses only areas that support a preferred result.' },
+      { prompt: 'Which statement about energy and nutrients in ecosystems is correct?', options: ['Both energy and nutrients are recycled in exactly the same way.', 'Energy flows through trophic levels while nutrients are recycled.', 'Energy is created by consumers.', 'Decomposers stop all energy losses.'], answer: 1, explanation: 'Energy is transferred and eventually dissipated as heat, whereas nutrients can be returned to the environment and reused.' }
+    ]
+  },
 };
 
 export function getAuthoredLesson({ division, grade, subject, topic }) {
