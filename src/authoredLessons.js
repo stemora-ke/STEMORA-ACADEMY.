@@ -849,6 +849,124 @@ export const authoredLessons = {
     ]
   },
 
+  'Senior School|Grade 11|Chemistry|2.2 Gas Laws': {
+    title: 'Gas laws',
+    subtitle: 'Use particle motion and measurable variables to explain how gases behave.',
+    estimatedMinutes: 30,
+    outcomes: [
+      'Describe the assumptions of the kinetic particle model for an ideal gas.',
+      'State Boyle’s law and use it to solve pressure–volume problems.',
+      'State Charles’s law and the pressure law using absolute temperature.',
+      'Apply the combined gas equation to a fixed amount of gas.',
+      'Convert temperatures from degrees Celsius to kelvin before gas-law calculations.'
+    ],
+    vocabulary: [
+      { term: 'Pressure', definition: 'Force exerted per unit area; gas pressure results from particles colliding with the walls of their container.' },
+      { term: 'Absolute temperature', definition: 'Temperature measured from absolute zero on the kelvin scale.' },
+      { term: 'Boyle’s law', definition: 'For a fixed amount of gas at constant temperature, pressure is inversely proportional to volume.' },
+      { term: 'Charles’s law', definition: 'For a fixed amount of gas at constant pressure, volume is directly proportional to absolute temperature.' },
+      { term: 'Pressure law', definition: 'For a fixed amount of gas at constant volume, pressure is directly proportional to absolute temperature.' },
+      { term: 'Ideal gas', definition: 'A simplified model of a gas whose particles have negligible volume and no intermolecular forces except during collisions.' }
+    ],
+    sections: [
+      {
+        heading: 'The kinetic particle model of a gas',
+        paragraphs: [
+          'A gas consists of particles moving continuously and randomly. The particles are far apart compared with their own size, and they collide with one another and with the walls of the container.',
+          'Gas pressure is caused by particles colliding with the container walls and changing their momentum. Increasing the frequency or strength of collisions per unit area increases the pressure.',
+          'The average kinetic energy of gas particles increases when the absolute temperature increases. This helps explain why gas pressure or volume changes when a gas is heated, depending on which conditions are held constant.'
+        ],
+        bullets: [
+          'Gas particles move randomly in all directions.',
+          'Collisions are treated as elastic in the ideal-gas model.',
+          'The particles are assumed to occupy negligible volume compared with the container.',
+          'Intermolecular attractions are neglected in the ideal-gas model.'
+        ],
+        callout: 'The ideal-gas model is an approximation. Real gases behave most ideally at relatively low pressure and high temperature.'
+      },
+      {
+        heading: 'Boyle’s law: pressure and volume',
+        paragraphs: [
+          'For a fixed amount of gas at constant temperature, reducing the volume makes particles hit the container walls more frequently. The pressure therefore increases.',
+          'Boyle’s law states that pressure is inversely proportional to volume when temperature and amount of gas are constant. The relationship can be written as P₁V₁ = P₂V₂.'
+        ],
+        bullets: [
+          'P₁ and V₁ are the initial pressure and volume.',
+          'P₂ and V₂ are the final pressure and volume.',
+          'Use the same pressure units on both sides and the same volume units on both sides.',
+          'If volume is halved at constant temperature, pressure doubles.'
+        ],
+        callout: 'Boyle’s law only applies when the amount of gas and temperature remain constant.'
+      },
+      {
+        heading: 'Charles’s law: volume and temperature',
+        paragraphs: [
+          'At constant pressure, heating a fixed amount of gas increases the average kinetic energy of its particles. The gas expands until the collision effects are consistent with the same external pressure.',
+          'Charles’s law states that volume is directly proportional to absolute temperature at constant pressure. The relationship is V₁/T₁ = V₂/T₂.'
+        ],
+        bullets: [
+          'Temperature must be measured in kelvin, not degrees Celsius.',
+          'Convert using T(K) = t(°C) + 273.15; school calculations may use 273 when instructed.',
+          'If absolute temperature doubles at constant pressure, volume doubles.'
+        ],
+        callout: 'Never substitute a Celsius temperature directly into a gas-law ratio. Convert to kelvin first.'
+      },
+      {
+        heading: 'The pressure law: pressure and temperature',
+        paragraphs: [
+          'When a gas is heated in a sealed, rigid container, its volume remains constant. The particles move faster and collide with the walls more frequently and with greater momentum change, so the pressure increases.',
+          'The pressure law states that pressure is directly proportional to absolute temperature for a fixed amount of gas at constant volume. It can be written as P₁/T₁ = P₂/T₂.'
+        ],
+        bullets: [
+          'The container must have constant volume.',
+          'The amount of gas must remain fixed.',
+          'Use kelvin for both temperatures.',
+          'At constant volume, doubling absolute temperature doubles pressure.'
+        ]
+      },
+      {
+        heading: 'The combined gas equation',
+        paragraphs: [
+          'For a fixed amount of gas when pressure, volume and temperature may all change, the combined gas equation links the initial and final states: P₁V₁/T₁ = P₂V₂/T₂.',
+          'This equation combines the relationships described by Boyle’s law, Charles’s law and the pressure law. Temperatures must be in kelvin, and units for pressure and volume must be consistent.'
+        ],
+        bullets: [
+          'Write down the known initial and final quantities.',
+          'Convert all temperatures to kelvin.',
+          'Substitute values carefully, keeping units consistent.',
+          'Rearrange the equation for the unknown and check whether the result is reasonable.'
+        ],
+        callout: 'The combined gas equation assumes the same amount of gas is present in both states.'
+      },
+      {
+        heading: 'Worked example: applying Boyle’s law',
+        paragraphs: [
+          'A gas occupies 300 cm³ at a pressure of 100 kPa. It is compressed at constant temperature until its volume is 200 cm³. Calculate the final pressure.',
+          'Step 1: Identify the known values: P₁ = 100 kPa, V₁ = 300 cm³ and V₂ = 200 cm³.',
+          'Step 2: Apply Boyle’s law: P₁V₁ = P₂V₂.',
+          'Step 3: Rearrange: P₂ = (P₁V₁) ÷ V₂.',
+          'Step 4: Substitute: P₂ = (100 × 300) ÷ 200 = 150 kPa.',
+          'The final pressure is 150 kPa. The pressure is higher because the gas occupies a smaller volume at the same temperature.'
+        ],
+        table: [
+          ['Quantity', 'Value'],
+          ['Initial pressure, P₁', '100 kPa'],
+          ['Initial volume, V₁', '300 cm³'],
+          ['Final volume, V₂', '200 cm³'],
+          ['Final pressure, P₂', '150 kPa']
+        ]
+      }
+    ],
+    questions: [
+      { prompt: 'What causes the pressure of a gas in a sealed container?', options: ['Particles dissolving in the walls', 'Gas particles colliding with the container walls', 'The gas particles becoming heavier', 'The container producing new particles'], answer: 1, explanation: 'Gas pressure is due to collisions of moving gas particles with the walls of the container.' },
+      { prompt: 'A fixed amount of gas is compressed at constant temperature. What happens to its pressure?', options: ['It decreases', 'It stays unchanged', 'It increases', 'It becomes zero'], answer: 2, explanation: 'Boyle’s law states that pressure is inversely proportional to volume at constant temperature.' },
+      { prompt: 'Which equation represents Charles’s law?', options: ['P₁V₁ = P₂V₂', 'V₁/T₁ = V₂/T₂', 'P₁/T₁ = P₂/T₂', 'P₁V₁T₁ = P₂V₂T₂'], answer: 1, explanation: 'Charles’s law relates volume and absolute temperature at constant pressure.' },
+      { prompt: 'A gas is at 27 °C. What is its approximate absolute temperature?', options: ['27 K', '246 K', '300 K', '327 K'], answer: 2, explanation: 'T(K) = 27 + 273 = 300 K using the school-level conversion.' },
+      { prompt: 'Which conditions are required for the pressure law?', options: ['Constant pressure and changing volume', 'Constant volume and a fixed amount of gas', 'Constant temperature and changing amount of gas', 'Constant volume and changing amount of gas'], answer: 1, explanation: 'The pressure law applies to a fixed amount of gas at constant volume.' },
+      { prompt: 'A gas has P₁ = 100 kPa, V₁ = 300 cm³ and V₂ = 200 cm³ at constant temperature. What is P₂?', options: ['66.7 kPa', '100 kPa', '150 kPa', '200 kPa'], answer: 2, explanation: 'P₂ = P₁V₁/V₂ = (100 × 300)/200 = 150 kPa.' }
+    ]
+  },
+
   'Senior School|Grade 11|Core Mathematics|1.1 Quadratic Expressions and Equations': {
     title: 'Quadratic expressions and equations',
     subtitle: 'Expand, factorise and solve quadratic expressions using clear algebraic reasoning.',
