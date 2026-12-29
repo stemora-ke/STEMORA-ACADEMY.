@@ -715,6 +715,140 @@ export const authoredLessons = {
     ]
   },
 
+  'Senior School|Grade 11|Chemistry|2.1 Salts': {
+    title: 'Salts',
+    subtitle: 'Understand how salts form and choose a suitable method for preparing them.',
+    estimatedMinutes: 30,
+    outcomes: [
+      'Define salts and identify the ions present in common examples.',
+      'Write word and balanced symbol equations for selected salt-forming reactions.',
+      'Choose a suitable preparation method for soluble and insoluble salts.',
+      'Describe how to obtain a pure, dry sample of a salt.',
+      'Use solubility information to predict whether a precipitate forms.'
+    ],
+    vocabulary: [
+      { term: 'Salt', definition: 'An ionic compound formed when the hydrogen ion of an acid is wholly or partly replaced by a metal ion or ammonium ion.' },
+      { term: 'Neutralisation', definition: 'A reaction in which an acid reacts with a base; in a typical acid–alkali reaction, hydrogen ions react with hydroxide ions to form water.' },
+      { term: 'Precipitate', definition: 'An insoluble solid formed when suitable solutions react.' },
+      { term: 'Filtration', definition: 'A separation method that uses a porous barrier to separate an insoluble solid from a liquid.' },
+      { term: 'Crystallisation', definition: 'The formation of solid crystals from a solution, commonly as it becomes concentrated and cools.' },
+      { term: 'Solubility', definition: 'The extent to which a substance dissolves in a specified solvent under stated conditions.' }
+    ],
+    sections: [
+      {
+        heading: 'What is a salt?',
+        paragraphs: [
+          'A salt is an ionic compound that can be formed when the replaceable hydrogen ion of an acid is replaced by a metal ion or an ammonium ion. Salts contain positive and negative ions arranged in an ionic lattice.',
+          'The name of a salt usually identifies its positive ion and the negative ion derived from the acid. For example, sodium chloride contains sodium ions and chloride ions; copper(II) sulfate contains copper(II) ions and sulfate ions.'
+        ],
+        table: [
+          ['Salt', 'Positive ion', 'Negative ion'],
+          ['Sodium chloride, NaCl', 'Na⁺', 'Cl⁻'],
+          ['Potassium nitrate, KNO₃', 'K⁺', 'NO₃⁻'],
+          ['Copper(II) sulfate, CuSO₄', 'Cu²⁺', 'SO₄²⁻'],
+          ['Ammonium chloride, NH₄Cl', 'NH₄⁺', 'Cl⁻']
+        ],
+        callout: 'Check that the total positive and negative charges balance in the formula of an ionic salt.'
+      },
+      {
+        heading: 'Common reactions that form salts',
+        paragraphs: [
+          'Acids react with different substances to form salts. The products depend on the reactants, so learn the reaction patterns and practise balancing the equations.',
+          'An acid reacting with an alkali produces a salt and water. An acid reacting with a suitable metal oxide or hydroxide also produces a salt and water. An acid reacting with a carbonate produces a salt, water and carbon dioxide.'
+        ],
+        table: [
+          ['Reactants', 'General products', 'Example equation'],
+          ['Acid + alkali', 'Salt + water', 'HCl + NaOH → NaCl + H₂O'],
+          ['Acid + metal oxide', 'Salt + water', 'H₂SO₄ + CuO → CuSO₄ + H₂O'],
+          ['Acid + carbonate', 'Salt + water + carbon dioxide', '2HCl + CaCO₃ → CaCl₂ + H₂O + CO₂']
+        ],
+        bullets: [
+          'The salt name depends on the metal or ammonium ion and the acid used.',
+          'Hydrochloric acid forms chloride salts.',
+          'Nitric acid forms nitrate salts.',
+          'Sulfuric acid forms sulfate salts.'
+        ],
+        callout: 'A carbonate reaction can be recognised by the production of carbon dioxide, which turns limewater milky.'
+      },
+      {
+        heading: 'Preparing a soluble salt using an insoluble base',
+        paragraphs: [
+          'A soluble salt can be prepared by reacting a suitable acid with an excess of an insoluble base such as copper(II) oxide. The excess base ensures that all the acid is used up.',
+          'Warm the dilute acid gently, add the insoluble base in small portions while stirring, and continue until some solid remains unreacted. Filter the mixture to remove the excess solid. Heat the filtrate gently to concentrate it, then allow it to cool so crystals form. Finally, separate and dry the crystals.'
+        ],
+        bullets: [
+          'Warm the dilute acid gently; do not boil it vigorously.',
+          'Add the insoluble base until no more reacts and a little remains.',
+          'Filter to remove excess unreacted base.',
+          'Concentrate the filtrate and allow it to cool for crystallisation.',
+          'Collect and dry the crystals using a suitable method.'
+        ],
+        callout: 'Do not use an excess of a soluble alkali when preparing a soluble salt this way: the extra alkali would remain dissolved and contaminate the product.'
+      },
+      {
+        heading: 'Preparing a soluble salt by titration',
+        paragraphs: [
+          'When both reactants are soluble, such as an acid and an alkali, an excess reactant cannot be removed by simple filtration. Titration is used to find the exact volumes that neutralise each other.',
+          'Measure a known volume of alkali into a flask, add a suitable indicator, and titrate with the acid until the end-point is reached. Record the volumes. Repeat the reaction using the same measured volumes but without indicator, so the salt solution is not contaminated by the indicator. Then concentrate the solution and crystallise the salt.'
+        ],
+        bullets: [
+          'Use an indicator to identify the end-point in the trial titration.',
+          'Record the volumes needed for neutralisation.',
+          'Repeat with the measured volumes without indicator to obtain a cleaner salt solution.',
+          'Concentrate and crystallise the solution.'
+        ],
+        callout: 'The indicator is useful for finding the end-point, but the indicator should not be left in the final pure salt sample.'
+      },
+      {
+        heading: 'Preparing an insoluble salt by precipitation',
+        paragraphs: [
+          'An insoluble salt can be prepared by mixing two suitable soluble salt solutions. The ions exchange partners; if one product is insoluble, it forms a precipitate.',
+          'For example, mixing aqueous silver nitrate and sodium chloride forms insoluble silver chloride. The precipitate can be separated by filtration, washed with distilled water to remove soluble impurities, and dried.'
+        ],
+        table: [
+          ['Step', 'What happens'],
+          ['Mix', 'Combine measured solutions containing the required ions.'],
+          ['Precipitate', 'The insoluble salt forms as a solid.'],
+          ['Filter', 'Separate the solid from the solution.'],
+          ['Wash', 'Rinse the solid with distilled water to remove soluble impurities.'],
+          ['Dry', 'Allow the washed solid to dry using a suitable method.']
+        ],
+        bullets: [
+          'AgNO₃(aq) + NaCl(aq) → AgCl(s) + NaNO₃(aq).',
+          'The state symbol (s) indicates the insoluble solid precipitate.',
+          'The filtrate contains the soluble substances that remain in solution.'
+        ],
+        callout: 'Use solubility information to decide whether precipitation is possible before choosing the reactants.'
+      },
+      {
+        heading: 'Worked example: choosing a preparation method',
+        paragraphs: [
+          'A learner needs to prepare pure copper(II) sulfate crystals from dilute sulfuric acid. Copper(II) oxide is available. Which method should be used?',
+          'Step 1: Copper(II) oxide is an insoluble base, while copper(II) sulfate is soluble.',
+          'Step 2: Warm the dilute sulfuric acid gently and add copper(II) oxide in portions until some remains unreacted.',
+          'Step 3: Filter to remove excess copper(II) oxide.',
+          'Step 4: Concentrate the blue filtrate gently and allow it to cool so copper(II) sulfate crystals form.',
+          'Step 5: Collect and dry the crystals. The insoluble excess base was removed by filtration, leaving the soluble salt in the filtrate.'
+        ],
+        table: [
+          ['Stage', 'Purpose'],
+          ['Add excess CuO', 'Ensure the acid is fully reacted.'],
+          ['Filter', 'Remove unreacted copper(II) oxide.'],
+          ['Concentrate and cool', 'Allow copper(II) sulfate crystals to form.'],
+          ['Collect and dry', 'Obtain the solid salt sample.']
+        ]
+      }
+    ],
+    questions: [
+      { prompt: 'Which pair of ions is present in sodium sulfate, Na₂SO₄?', options: ['Na⁺ and SO₄²⁻', 'Na²⁺ and SO₄⁻', 'Na⁺ and S²⁻', 'Na²⁺ and O²⁻'], answer: 0, explanation: 'Sodium forms Na⁺ ions and sulfate is SO₄²⁻. Two sodium ions balance the 2− charge of one sulfate ion.' },
+      { prompt: 'What are the products when hydrochloric acid reacts with sodium hydroxide?', options: ['Sodium chloride and water', 'Sodium oxide and hydrogen', 'Sodium chloride and carbon dioxide', 'Sodium and chlorine'], answer: 0, explanation: 'An acid reacting with an alkali forms a salt and water: HCl + NaOH → NaCl + H₂O.' },
+      { prompt: 'Why is excess copper(II) oxide added when preparing copper(II) sulfate from sulfuric acid?', options: ['To make the salt insoluble', 'To ensure all the acid reacts; excess solid can then be filtered off', 'To produce carbon dioxide', 'To act as an indicator'], answer: 1, explanation: 'Copper(II) oxide is insoluble. Any unreacted excess can be removed by filtration after the acid has reacted.' },
+      { prompt: 'Which method is most suitable for preparing an insoluble salt from two soluble salt solutions?', options: ['Distillation only', 'Precipitation followed by filtration', 'Titration followed by evaporation only', 'Chromatography'], answer: 1, explanation: 'Mixing suitable solutions forms the insoluble salt as a precipitate, which can be filtered, washed and dried.' },
+      { prompt: 'What is the purpose of washing a precipitate with distilled water?', options: ['To dissolve the precipitate completely', 'To remove soluble impurities left on the solid', 'To turn it into a gas', 'To make it react with the filter paper'], answer: 1, explanation: 'Washing removes soluble substances adhering to the precipitate without intentionally dissolving the insoluble product.' },
+      { prompt: 'Which acid forms nitrate salts?', options: ['Hydrochloric acid', 'Sulfuric acid', 'Nitric acid', 'Ethanoic acid'], answer: 2, explanation: 'Nitric acid forms nitrate salts; hydrochloric acid forms chlorides and sulfuric acid forms sulfates.' }
+    ]
+  },
+
   'Senior School|Grade 11|Core Mathematics|1.1 Quadratic Expressions and Equations': {
     title: 'Quadratic expressions and equations',
     subtitle: 'Expand, factorise and solve quadratic expressions using clear algebraic reasoning.',
