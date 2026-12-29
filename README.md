@@ -14,7 +14,7 @@ STEMORA ACADEMY is a digital learning space being built around Kenya's Competenc
 - View a Mastery Dashboard that summarises curriculum progress, focus time, revision cards, practice accuracy and planner tasks.
 - Build flashcard decks and revision notes in Revision Studio, with spaced-repetition review.
 - Create multiple-choice, true/false and short-answer practice sets in Practice Lab, with explanations and attempt history.
-- See one of 100 original STEMORA daily study thoughts on the signed-in curriculum landing page and in Solo Study.
+- See one of 150 original STEMORA daily study thoughts on the signed-in curriculum landing page and in Solo Study.
 - Join authenticated subject groups in the first Community Hub release, publish group discussions, and report posts that need moderator attention.
 - Save guest work locally and sync supported study data to a private Supabase account after the relevant SQL migrations are installed.
 
@@ -63,7 +63,7 @@ This release intentionally has no direct messages, public contact details, or op
 npm run build
 ```
 
-GitHub Actions also runs `npm ci` and `npm run build` for the configured branch and pull-request events.
+GitHub Actions runs `npm ci`, `npm run lint`, `npm run build`, and `npm run validate:curriculum` for the configured branch and pull-request events.
 
 ## Curriculum sources
 
@@ -105,7 +105,7 @@ Revision Studio and Practice Lab merge local records with account records by mos
 
 ## Daily study thought
 
-STEMORA includes 100 original, internally written study reflections. A learner sees the day's quote after signing in on the curriculum landing screen and again in Solo Study. The quote is selected by the learner's local calendar date, so it stays the same throughout that day and changes on the next day. These are STEMORA original lines, not quotations attributed to public figures.
+STEMORA includes 150 original, internally written study reflections. A learner sees the day's quote after signing in on the curriculum landing screen and again in Solo Study. The quote is selected by the learner's local calendar date, so it stays the same throughout that day and changes on the next day. These are STEMORA original lines, not quotations attributed to public figures.
 
 
 ## Practice question formats
@@ -124,4 +124,6 @@ The Mastery Dashboard brings together the currently selected subject's curriculu
 
 Learn Space now includes initial guided lesson pilots for Senior School Grade 11 Biology, sub-strand **1.1 Taxonomy I**, and Senior School Grade 11 Chemistry, sub-strand **1.1 The mole**. The pilots include learning outcomes, key vocabulary, structured explanations, worked examples, subject-specific reference tables or hierarchies, and explained retrieval questions. It is mapped to the Grade 11 Biology curriculum source recorded in `curriculumData.js`.
 
-Topics without a reviewed authored lesson continue to use the active-study workbench and are clearly labelled as awaiting lesson preparation. The pilot's answers and lesson progress are currently saved in the learner's browser on that device; cross-device lesson-progress syncing is a later development step. A completed lesson checkpoint is kept separate from the quiz score.
+Topics without a reviewed authored lesson continue to use the active-study workbench and are clearly labelled as awaiting lesson preparation. Additional authored lesson pilots now cover Grade 11 Physics Dynamics, Grade 11 Physics Linear Motion, Grade 11 Biology Ecology, and Grade 11 Core Mathematics Quadratic Expressions and Equations. The original Grade 11 Biology Taxonomy I and Chemistry The Mole pilots remain available. These are focused sub-strand pilots, not complete coverage of every Grade 11 topic or the full Grades 7–12 curriculum. A completed lesson checkpoint is kept separate from the quiz score.
+
+Signed-in guided lesson progress can now sync to the learner's private account through `supabase/lesson_progress.sql`. Run this migration once in the Supabase SQL Editor. Until it has been applied and account syncing has been tested, learners should treat the local browser copy as the fallback. Manual two-device verification remains required before claiming cross-device syncing is fully tested.
