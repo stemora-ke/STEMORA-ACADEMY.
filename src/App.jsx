@@ -71,27 +71,6 @@ const seniorSubjects = [
   }
 ]
 
-const communityIdeas = [
-  {
-    icon: '🧠',
-    title: 'Curious Minds',
-    text: 'Ask questions, share discoveries and explore new ideas.',
-    color: '#7C3AED'
-  },
-  {
-    icon: '🤝',
-    title: 'Study Together',
-    text: 'Find learners who enjoy the same subjects and topics.',
-    color: '#0891B2'
-  },
-  {
-    icon: '🚀',
-    title: 'Future Builders',
-    text: 'Share ambitions, projects and the careers you dream about.',
-    color: '#EA580C'
-  }
-]
-
 // STEMORA character profiles.
 // Character artwork and recorded voices can be added separately.
 const academyCharacters = [
@@ -704,7 +683,7 @@ function App() {
           setSoloFeedback('Your other study data is synced. Run the updated Solo Study SQL migration to sync planner tasks across devices.')
         }
         setSoloSyncStatus('synced')
-      } catch (error) {
+      } catch {
         if (!active) return
         setSoloSyncStatus('local')
         setSoloFeedback('Cloud sync is not available yet. Your work is being kept on this device; run the Solo Study database setup to enable account syncing.')
