@@ -599,6 +599,122 @@ export const authoredLessons = {
     ]
   },
 
+  'Senior School|Grade 11|Chemistry|1.2 Non-metals': {
+    title: 'Non-metals',
+    subtitle: 'Explore the characteristic properties, bonding and reactions of non-metallic elements.',
+    estimatedMinutes: 30,
+    outcomes: [
+      'Describe common physical properties of non-metals and recognise important exceptions.',
+      'Relate the position of non-metals in the periodic table to their electron arrangements.',
+      'Explain how non-metal atoms form covalent bonds.',
+      'Describe selected reactions of non-metals with oxygen and hydrogen.',
+      'Distinguish acidic, neutral and other types of non-metal oxides using evidence.'
+    ],
+    vocabulary: [
+      { term: 'Non-metal', definition: 'An element that generally does not show the typical metallic properties such as malleability, ductility and high electrical conductivity.' },
+      { term: 'Covalent bond', definition: 'A chemical bond formed when atoms share one or more pairs of electrons.' },
+      { term: 'Molecule', definition: 'A group of atoms held together by covalent bonds and acting as a discrete unit.' },
+      { term: 'Allotrope', definition: 'One of two or more different structural forms of the same element in the same physical state.' },
+      { term: 'Acidic oxide', definition: 'An oxide that reacts with water to form an acid or reacts with a base to form a salt and water.' },
+      { term: 'Amphoteric oxide', definition: 'An oxide that reacts with both acids and bases.' }
+    ],
+    sections: [
+      {
+        heading: 'Where non-metals are found',
+        paragraphs: [
+          'Most non-metallic elements are found on the right-hand side of the periodic table. Hydrogen is an important exception: it is placed at the top of Group 1 because of its electron arrangement, but it is a non-metal.',
+          'Non-metals include elements such as hydrogen, carbon, nitrogen, oxygen, phosphorus, sulfur and the halogens. The noble gases are also non-metals. Their properties vary, so a single description should be treated as a general pattern rather than a rule with no exceptions.'
+        ],
+        bullets: [
+          'Many non-metals have relatively high electronegativity and tend to gain or share electrons in chemical reactions.',
+          'Non-metals commonly form covalent compounds with other non-metals.',
+          'Some non-metals exist as small molecules, while others form giant covalent structures.'
+        ],
+        callout: 'Hydrogen is a non-metal even though it appears in Group 1. Always use both the element’s position and its properties when classifying it.'
+      },
+      {
+        heading: 'Physical properties and exceptions',
+        paragraphs: [
+          'At room temperature, many non-metals are gases, bromine is a liquid, and several are solids. Solid non-metals are often brittle rather than malleable or ductile.',
+          'Non-metals generally conduct heat and electricity poorly. Graphite is a major exception because it conducts electricity due to delocalised electrons within its layers. Diamond, another form of carbon, does not conduct electricity under ordinary conditions.'
+        ],
+        table: [
+          ['General pattern', 'Illustration or exception'],
+          ['Often dull when solid', 'Iodine crystals have a noticeable lustre.'],
+          ['Usually poor electrical conductors', 'Graphite conducts electricity.'],
+          ['Solid forms are often brittle', 'They do not normally form malleable sheets or ductile wires.'],
+          ['Many are gases at room temperature', 'Bromine is a liquid; carbon and sulfur are solids.']
+        ],
+        callout: 'Do not write that every non-metal is a gas or that no non-metal conducts electricity. Graphite and iodine are useful exceptions.'
+      },
+      {
+        heading: 'Electron arrangement and covalent bonding',
+        paragraphs: [
+          'Many non-metal atoms have outer electron shells that are close to being full. When two non-metal atoms combine, they commonly share pairs of electrons so that each atom achieves a more stable outer-shell arrangement.',
+          'A shared pair of electrons forms one covalent bond. Two shared pairs form a double bond, while three shared pairs form a triple bond. The number of bonds depends on the atoms and their electron arrangements.'
+        ],
+        bullets: [
+          'Hydrogen forms H₂ with one shared pair: a single covalent bond.',
+          'Oxygen forms O₂ with two shared pairs: a double covalent bond.',
+          'Nitrogen forms N₂ with three shared pairs: a triple covalent bond.',
+          'Water, H₂O, contains two O–H covalent bonds.'
+        ],
+        callout: 'In a covalent bond, electrons are shared. This differs from ionic bonding, in which electrons are transferred to form oppositely charged ions.'
+      },
+      {
+        heading: 'Reactions with oxygen',
+        paragraphs: [
+          'Several non-metals react with oxygen to form non-metal oxides. Many of these oxides are acidic, although some are neutral and a few show other behaviour.',
+          'Carbon burns in oxygen to form carbon dioxide when oxygen is plentiful. Sulfur burns in oxygen to form sulfur dioxide. These equations are balanced by ensuring that each element has the same number of atoms on both sides.'
+        ],
+        table: [
+          ['Reaction', 'Balanced equation', 'Typical oxide behaviour'],
+          ['Carbon in sufficient oxygen', 'C + O₂ → CO₂', 'Acidic oxide'],
+          ['Sulfur in oxygen', 'S + O₂ → SO₂', 'Acidic oxide'],
+          ['Hydrogen in oxygen', '2H₂ + O₂ → 2H₂O', 'Water is neutral under ordinary acid–base classification']
+        ],
+        bullets: [
+          'Carbon dioxide dissolves in water to form a weakly acidic solution.',
+          'Sulfur dioxide dissolves in water to form an acidic solution.',
+          'Carbon monoxide is an example of a neutral oxide; not all non-metal oxides are acidic.'
+        ],
+        callout: 'Balance chemical equations using atoms, not by changing the formula of a compound.'
+      },
+      {
+        heading: 'Reactions with hydrogen and the wider pattern',
+        paragraphs: [
+          'Some non-metals combine directly with hydrogen to form covalent compounds. For example, hydrogen combines with chlorine to form hydrogen chloride: H₂ + Cl₂ → 2HCl.',
+          'Hydrogen chloride gas forms hydrochloric acid when dissolved in water. The acid behaviour belongs to the aqueous solution; the gas itself should not be casually described as hydrochloric acid.',
+          'Non-metals also form a wide range of compounds with one another. Their bonding and properties depend on the elements involved and the structure formed.'
+        ],
+        bullets: [
+          'Hydrogen chloride: HCl, a covalent molecular compound.',
+          'Ammonia: NH₃, a covalent molecular compound of nitrogen and hydrogen.',
+          'Water: H₂O, a covalent molecular compound of hydrogen and oxygen.'
+        ]
+      },
+      {
+        heading: 'Worked example: predicting an oxide',
+        paragraphs: [
+          'A learner burns sulfur in oxygen and dissolves some of the product in water. Predict the likely type of oxide and the nature of the resulting solution.',
+          'Step 1: Write the balanced equation: S + O₂ → SO₂.',
+          'Step 2: Recognise sulfur dioxide as a common acidic oxide.',
+          'Step 3: When sulfur dioxide dissolves in water, it forms an acidic solution containing sulfurous acid in equilibrium with dissolved sulfur dioxide.',
+          'Conclusion: the product is an acidic oxide and the resulting solution is acidic. This prediction is based on the chemical behaviour of the oxide, not simply on the fact that sulfur is a non-metal.'
+        ],
+        callout: 'Use a reaction or an indicator result as evidence when identifying whether a solution is acidic.'
+      }
+    ],
+    questions: [
+      { prompt: 'Which statement about the position of non-metals in the periodic table is most accurate?', options: ['All non-metals are in Group 1.', 'Most are on the right-hand side, while hydrogen is a non-metal in Group 1.', 'All non-metals are in the transition block.', 'Non-metals are not included in the periodic table.'], answer: 1, explanation: 'Most non-metals are on the right-hand side. Hydrogen is the important non-metal placed in Group 1.' },
+      { prompt: 'Which substance is a well-known non-metal that conducts electricity?', options: ['Diamond', 'Sulfur', 'Graphite', 'Oxygen'], answer: 2, explanation: 'Graphite has delocalised electrons that can move along its layers and carry electrical charge.' },
+      { prompt: 'What happens when two non-metal atoms form a typical covalent bond?', options: ['They share one or more pairs of electrons.', 'One atom always loses all its electrons.', 'They form a sea of mobile electrons.', 'Their nuclei combine.'], answer: 0, explanation: 'Covalent bonding involves the sharing of electron pairs between atoms.' },
+      { prompt: 'Which equation correctly represents the complete combustion of carbon in oxygen?', options: ['C + O₂ → CO₂', 'C + O → CO₂', '2C + O₂ → CO₂', 'C₂ + O₂ → 2CO₂'], answer: 0, explanation: 'One carbon atom and two oxygen atoms are present on both sides of C + O₂ → CO₂.' },
+      { prompt: 'Which statement about non-metal oxides is correct?', options: ['Every non-metal oxide is acidic.', 'Many are acidic, but some such as carbon monoxide are neutral.', 'All non-metal oxides are basic.', 'Oxides cannot dissolve in water.'], answer: 1, explanation: 'Many non-metal oxides are acidic, but carbon monoxide is a neutral oxide. Avoid treating a general pattern as universal.' },
+      { prompt: 'A gas formed when hydrogen reacts with chlorine dissolves in water and produces an acidic solution. Which compound is formed?', options: ['H₂O', 'NH₃', 'HCl', 'CO₂'], answer: 2, explanation: 'Hydrogen and chlorine form hydrogen chloride, HCl. Its aqueous solution is hydrochloric acid.' }
+    ]
+  },
+
   'Senior School|Grade 11|Core Mathematics|1.1 Quadratic Expressions and Equations': {
     title: 'Quadratic expressions and equations',
     subtitle: 'Expand, factorise and solve quadratic expressions using clear algebraic reasoning.',
