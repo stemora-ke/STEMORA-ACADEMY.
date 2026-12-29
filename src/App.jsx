@@ -401,9 +401,10 @@ const soloSubjectColors = {
 
 
 function CharacterFigure({ variant = 'nova', className = '' }) {
-  const isSumeiya = variant === 'asha'
+  // Support both the original scene aliases and the character profile IDs.
+  const isSumeiya = variant === 'asha' || variant === 'sumeiya'
   const isZuri = variant === 'zuri'
-  const isOrioki = variant === 'ivy'
+  const isOrioki = variant === 'ivy' || variant === 'orioki'
   const isKito = variant === 'kito'
   const isArrival = variant === 'arrival'
   const skin = isSumeiya ? '#9B634B' : isZuri ? '#B87955' : isOrioki ? '#A96F50' : isKito ? '#754A35' : '#B87955'
@@ -494,11 +495,16 @@ function CharacterFigure({ variant = 'nova', className = '' }) {
         <path d="M80 66 Q82 29 110 29 Q138 29 141 66 Q125 50 110 52 Q94 50 80 66Z" fill={hair}/>
         <path d="M110 143 L110 222 M91 170 L129 170" stroke={trim} strokeWidth="3" opacity=".85"/>
       </>}
-      {/* Facial features are deliberately large and readable at small sizes. */}
-      <ellipse cx="98" cy="80" rx="3.4" ry="4.5" fill="#211722"/><ellipse cx="122" cy="80" rx="3.4" ry="4.5" fill="#211722"/>
-      <circle cx="99" cy="79" r="1.2" fill="#FFFFFF"/><circle cx="123" cy="79" r="1.2" fill="#FFFFFF"/>
-      <path d="M110 84 L107 94" stroke="#75463C" strokeWidth="2" strokeLinecap="round"/>
+      {/* Soft facial shading, brows and layered eyes give the portraits more expression at every size. */}
+      <ellipse cx="89" cy="96" rx="8" ry="4" fill="#D98B79" opacity=".16"/>
+      <ellipse cx="131" cy="96" rx="8" ry="4" fill="#D98B79" opacity=".16"/>
+      <path d="M91 72 Q98 67 105 72 M115 72 Q122 67 129 72" fill="none" stroke="#39252A" strokeWidth="2.4" strokeLinecap="round"/>
+      <ellipse cx="98" cy="81" rx="4.3" ry="5.1" fill="#FFF8EF"/><ellipse cx="122" cy="81" rx="4.3" ry="5.1" fill="#FFF8EF"/>
+      <ellipse cx="98.5" cy="81.5" rx="2.5" ry="3.3" fill="#38262A"/><ellipse cx="122.5" cy="81.5" rx="2.5" ry="3.3" fill="#38262A"/>
+      <circle cx="99.2" cy="80.4" r="1.05" fill="#FFFFFF"/><circle cx="123.2" cy="80.4" r="1.05" fill="#FFFFFF"/>
+      <path d="M110 85 Q108 91 107 95 Q110 97 113 95" fill="none" stroke="#75463C" strokeWidth="1.8" strokeLinecap="round"/>
       <path d="M100 104 Q110 112 121 104" fill="none" stroke="#6E3938" strokeWidth="2.7" strokeLinecap="round"/>
+      <path d="M103 108 Q110 111 118 108" fill="none" stroke="#F2B1A2" strokeWidth="1.2" strokeLinecap="round" opacity=".7"/>
       {isZuri && <path d="M91 119 Q110 129 129 119" fill="none" stroke="#F8D58B" strokeWidth="3"/>}
       {isKito && <path d="M80 133 Q110 153 140 133" fill="none" stroke="#C5E8FF" strokeWidth="3"/>}
     </svg>
