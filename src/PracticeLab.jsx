@@ -51,7 +51,7 @@ export default function PracticeLab({ division, grade, subject, authUser, onBack
       if (!authUser?.id) { if (live) { setSync('local'); setReady(true) } return }
       setSync('syncing')
       try {
-        const result = await supabase.from('practice_sets').select('*', { learner_id: authUser.id }, { order: 'updated_at.desc', limit: 200 })
+        const result = await supabase.from('practice_sets').select('*').eq('learner_id', authUser.id).order('updated_at', { ascending: false }).limit(200)
         if (result.error) throw result.error
         const remoteSets = result.data || []
         const mergedMap = new Map()
@@ -165,7 +165,7 @@ export default function PracticeLab({ division, grade, subject, authUser, onBack
     setSets(previous => previous.filter(item => item.id !== id))
     if (activeId === id) setActiveId('')
     if (authUser?.id) {
-      const { error } = await supabase.from('practice_sets').delete({ id })
+      const { error } = await supabase.from('practice_sets').delete().eq('id', id).eq('learner_id', authUser.id)
       if (error) setMessage('Removed from this device, but the cloud copy could not be deleted.')
     }
   }
@@ -241,7 +241,7 @@ export default function PracticeLab({ division, grade, subject, authUser, onBack
         <div className="practice-question-meta"><span>{current.topic}</span><span>{current.difficulty}</span></div>
         <h2>{current.prompt}</h2>
         {current.type === 'short-answer' ? <label className="practice-short-answer">Your answer<input type="text" value={answer ?? ''} disabled={checked} onChange={e => setAnswer(e.target.value)} onKeyDown={e => { if (e.key === 'Enter' && !checked && String(answer || '').trim()) checkAnswer() }} placeholder="Type your answer…" maxLength={180} /></label> : <div className="practice-answer-options">{(current.choices || []).map((choice,i) => <button type="button" key={i} disabled={checked} className={(answer === i ? 'is-selected ' : '')+(checked && i === Number(current.correctIndex) ? 'is-correct ' : '')+(checked && answer === i && i !== Number(current.correctIndex) ? 'is-incorrect' : '')} onClick={() => setAnswer(i)}><span>{String.fromCharCode(65+i)}</span>{choice}</button>)}</div>}
-        {checked && <div className={'practice-explanation '+(Number(answer) === Number(current.correctIndex) ? 'is-correct' : 'is-incorrect')}><strong>{Number(answer) === Number(current.correctIndex) ? 'Correct answer!' : 'Not quite — use this to learn.'}</strong><p>{current.explanation}</p><small>{current.type === 'short-answer' ? 'Expected answer: ' + current.correctAnswer : 'Correct option: ' + String.fromCharCode(65+Number(current.correctIndex)) + ' · ' + current.choices?.[Number(current.correctIndex)]}</small></div>}
+        {checked && <div className={'practice-explanation '+((current.type === 'short-answer' ? String(answer || '').trim().toLocaleLowerCase().replace(/[.,!?;:]+$/g, '').replace(/\\s+/g, ' ') === String(current.correctAnswer || '').trim().toLocaleLowerCase().replace(/[.,!?;:]+$/g, '').replace(/\\s+/g, ' ') : Number(answer) === Number(current.correctIndex)) ? 'is-correct' : 'is-incorrect')}><strong>{(current.type === 'short-answer' ? String(answer || '').trim().toLocaleLowerCase().replace(/[.,!?;:]+$/g, '').replace(/\\s+/g, ' ') === String(current.correctAnswer || '').trim().toLocaleLowerCase().replace(/[.,!?;:]+$/g, '').replace(/\\s+/g, ' ') : Number(answer) === Number(current.correctIndex)) ? 'Correct answer!' : 'Not quite — use this to learn.'}</strong><p>{current.explanation}</p><small>{current.type === 'short-answer' ? 'Expected answer: ' + current.correctAnswer : 'Correct option: ' + String.fromCharCode(65+Number(current.correctIndex)) + ' · ' + current.choices?.[Number(current.correctIndex)]}</small></div>}
         <div className="practice-session-actions">{!checked ? <button className="practice-primary" disabled={answer === null || (current.type === 'short-answer' && !String(answer).trim())} onClick={checkAnswer}>Check answer</button> : <button className="practice-primary" onClick={nextQuestion}>{index+1 === questions.length ? 'Finish practice →' : 'Next question →'}</button>}<button className="practice-quiet" onClick={() => setView('home')}>Exit session</button></div>
       </> : <div className="practice-result"><span>✦</span><small>PRACTICE COMPLETE</small><h2>{score} / {questions.length}</h2><strong>{questions.length ? Math.round(score/questions.length*100)+'% correct' : 'Session complete'}</strong><p>{score === questions.length ? 'Excellent recall. Revisit the material over time to strengthen retention.' : 'Review the explanations, revisit the topic and try again when you are ready.'}</p><button className="practice-primary" onClick={() => start(active.id)}>Try again</button><button className="practice-quiet" onClick={() => setView('history')}>View results</button></div>}
     </section>}
