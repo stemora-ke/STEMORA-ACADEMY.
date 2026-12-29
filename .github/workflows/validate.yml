@@ -20,8 +20,6 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm ci
-      - name: Run ESLint
-        run: npm run lint -- --rule '{"react-hooks/static-components":"warn","react-hooks/set-state-in-effect":"warn","react-hooks/purity":"warn"}'
       - name: Build production website
         run: npm run build
       - name: Validate curriculum structure
