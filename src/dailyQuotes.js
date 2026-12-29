@@ -100,7 +100,7 @@ export const dailyQuotes = [
   "Stay steady when progress is quiet. Foundations are built quietly.",
   "Let each study session end with one thing you understand better.",
   "Be thoughtful with your goals and consistent with your next action.",
-  "Keep learning with purpose. The knowledge you build can serve many people."
+  "Keep learning with purpose. The knowledge you build can serve many people.",
   "Let wonder be the beginning of your next lesson.",
   "Your ideas deserve time, space and a little experimentation.",
   "Every subject offers a different way to understand the world.",
