@@ -263,6 +263,154 @@ export const authoredLessons = {
       }
     ]
   },
+
+  'Senior School|Grade 11|Physics|1.1 Dynamics': {
+    title: 'Dynamics: forces and motion',
+    subtitle: 'Explain how forces change motion, and use Newton’s laws to solve familiar problems.',
+    estimatedMinutes: 30,
+    outcomes: [
+      'Distinguish balanced and unbalanced forces.',
+      'State and apply Newton’s three laws of motion.',
+      'Use the relationship resultant force = mass × acceleration.',
+      'Interpret simple force diagrams and explain everyday motion.'
+    ],
+    vocabulary: [
+      { term: 'Force', definition: 'A push or pull that can change an object’s motion or shape. Force is a vector quantity measured in newtons (N).' },
+      { term: 'Resultant force', definition: 'The single force that has the same effect as all the forces acting together.' },
+      { term: 'Inertia', definition: 'The tendency of an object to resist a change in its state of rest or uniform straight-line motion.' },
+      { term: 'Mass', definition: 'A measure of the amount of matter in an object and, in this context, its resistance to acceleration. Its SI unit is the kilogram (kg).' },
+      { term: 'Acceleration', definition: 'The rate of change of velocity with time. Its SI unit is metres per second squared (m s⁻²).' },
+      { term: 'Friction', definition: 'A contact force that opposes relative motion, or the tendency of relative motion, between surfaces.' }
+    ],
+    sections: [
+      {
+        heading: 'Forces and changes in motion',
+        paragraphs: [
+          'A force is a push or pull. It can change an object’s speed, direction or shape. Because force has both magnitude and direction, it is a vector quantity.',
+          'Several forces may act on an object at the same time. Their combined effect is represented by the resultant force. If forces in opposite directions are equal, they balance and the resultant force is zero.',
+          'Zero resultant force does not necessarily mean an object is stationary. An object may remain at rest or continue moving at constant velocity in a straight line.'
+        ],
+        bullets: [
+          'Balanced forces: resultant force = 0 N; acceleration = 0 m s⁻².',
+          'Unbalanced forces: resultant force is not zero; the object accelerates.',
+          'Acceleration can mean speeding up, slowing down or changing direction.'
+        ],
+        callout: 'A moving object does not need a continuous resultant force to keep moving at constant velocity. A resultant force is needed to change its velocity.'
+      },
+      {
+        heading: 'Newton’s first law: inertia',
+        paragraphs: [
+          'An object remains at rest, or continues moving with constant velocity in a straight line, unless acted on by a non-zero resultant external force.',
+          'This tendency to resist a change in motion is called inertia. Greater mass means greater inertia, so a larger resultant force is needed to produce the same acceleration in a more massive object.'
+        ],
+        bullets: [
+          'A book resting on a desk remains at rest because the upward support force balances its weight.',
+          'When a vehicle changes velocity, passengers tend to maintain their previous state of motion. Seat belts help restrain passengers safely.'
+        ]
+      },
+      {
+        heading: 'Newton’s second law: resultant force and acceleration',
+        paragraphs: [
+          'The acceleration of an object is directly proportional to the resultant force and inversely proportional to its mass, provided the mass is constant.',
+          'For constant mass, the relationship is F = ma, where F is resultant force in newtons, m is mass in kilograms and a is acceleration in metres per second squared.'
+        ],
+        bullets: [
+          'Resultant force: F = ma',
+          'Acceleration: a = F ÷ m',
+          'Mass: m = F ÷ a',
+          'Check units: kg × m s⁻² = N.'
+        ],
+        callout: 'Use the resultant force, not just one of the forces, in F = ma.'
+      },
+      {
+        heading: 'Worked example: a trolley',
+        paragraphs: [
+          'A trolley of mass 4.0 kg is pulled horizontally with a force of 18 N. A frictional force of 6 N acts in the opposite direction. Find the trolley’s acceleration.',
+          'Step 1: Choose the direction of the pull as positive.',
+          'Step 2: Calculate the resultant force: F = 18 N − 6 N = 12 N.',
+          'Step 3: Apply Newton’s second law: a = F ÷ m = 12 N ÷ 4.0 kg = 3.0 m s⁻².',
+          'The trolley accelerates at 3.0 m s⁻² in the direction of the pull.'
+        ],
+        table: [
+          ['Quantity', 'Value'],
+          ['Applied force', '18 N forwards'],
+          ['Friction', '6 N backwards'],
+          ['Resultant force', '12 N forwards'],
+          ['Mass', '4.0 kg'],
+          ['Acceleration', '3.0 m s⁻² forwards']
+        ],
+        callout: 'Show the force directions, calculate the resultant, then substitute into F = ma. Include the direction in the final statement.'
+      },
+      {
+        heading: 'Newton’s third law: interaction pairs',
+        paragraphs: [
+          'When object A exerts a force on object B, object B simultaneously exerts a force of equal magnitude and opposite direction on object A.',
+          'The two forces act on different objects, so they do not cancel each other on a single free-body diagram.',
+          'For example, when a person pushes against a wall, the wall pushes back on the person with an equal and opposite force.'
+        ],
+        bullets: [
+          'The forces are equal in magnitude.',
+          'They act in opposite directions.',
+          'They act on different objects.',
+          'They are the same type of interaction force.'
+        ],
+        callout: 'Do not draw a Newton’s third-law pair as two forces acting on the same object.'
+      },
+      {
+        heading: 'Reading a simple force diagram',
+        paragraphs: [
+          'A free-body diagram represents one chosen object and the external forces acting on it. Draw the object simply, then use labelled arrows to show the direction of each force.',
+          'For a box resting on a horizontal floor, the weight acts vertically downwards and the normal contact force from the floor acts vertically upwards. If the box is not accelerating vertically, these vertical forces balance.',
+          'On a horizontal surface, friction acts parallel to the surface and opposes relative motion or the tendency to move. The normal contact force acts perpendicular to the surface.'
+        ],
+        bullets: [
+          'Weight acts towards the centre of the Earth.',
+          'Normal contact force acts perpendicular to the contact surface.',
+          'Friction acts parallel to the surface.',
+          'Tension acts along a taut string or cable, pulling away from the object.'
+        ],
+        callout: 'Draw only forces acting on the chosen object. Do not include forces that the object exerts on its surroundings.'
+      }
+    ],
+    questions: [
+      {
+        prompt: 'A book rests on a level desk. Which statement best describes the resultant vertical force on the book?',
+        options: ['It acts downwards and equals the weight.', 'It is zero because the support force balances the weight.', 'It acts upwards because the desk pushes the book.', 'It increases while the book remains still.'],
+        answer: 1,
+        explanation: 'The upward normal contact force balances the downward weight, so the resultant vertical force is zero.'
+      },
+      {
+        prompt: 'Which statement describes Newton’s first law?',
+        options: ['Every action has an equal and opposite reaction.', 'Acceleration is always equal to velocity.', 'An object maintains its state of rest or uniform straight-line motion unless acted on by a non-zero resultant external force.', 'Force is mass divided by acceleration.'],
+        answer: 2,
+        explanation: 'Newton’s first law describes inertia and the conditions under which velocity remains unchanged.'
+      },
+      {
+        prompt: 'A resultant force of 15 N acts on a 3 kg object. What is its acceleration?',
+        options: ['5 m s⁻²', '12 m s⁻²', '18 m s⁻²', '45 m s⁻²'],
+        answer: 0,
+        explanation: 'Using a = F ÷ m gives 15 N ÷ 3 kg = 5 m s⁻².'
+      },
+      {
+        prompt: 'A student pushes a wall. According to Newton’s third law, what is the interaction partner to the student’s force on the wall?',
+        options: ['The student’s weight.', 'The floor’s support force on the student.', 'The wall’s force on the student, equal in magnitude and opposite in direction.', 'A force that acts on the wall in the same direction.'],
+        answer: 2,
+        explanation: 'The wall exerts an equal and opposite force on the student. The two forces act on different objects.'
+      },
+      {
+        prompt: 'A 10 N force acts east and a 4 N force acts west on the same object. What is the resultant force?',
+        options: ['14 N east', '6 N east', '6 N west', '40 N east'],
+        answer: 1,
+        explanation: 'Opposite forces are subtracted: 10 N − 4 N = 6 N east.'
+      },
+      {
+        prompt: 'Which statement about mass and inertia is correct?',
+        options: ['An object with greater mass generally has greater inertia.', 'Inertia is measured in newtons.', 'Inertia only acts when an object is moving.', 'Objects with different masses always have equal acceleration under the same resultant force.'],
+        answer: 0,
+        explanation: 'Mass is a measure of inertia. For the same resultant force, a greater mass has a smaller acceleration.'
+      }
+    ]
+  },
 };
 
 export function getAuthoredLesson({ division, grade, subject, topic }) {
