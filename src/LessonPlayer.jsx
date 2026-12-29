@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { supabase } from './lib/supabase'
 import './LessonPlayer.css'
 
 function readProgress(key) {
@@ -6,41 +7,105 @@ function readProgress(key) {
   catch { return {} }
 }
 
-export default function LessonPlayer({ lesson, storageKey, onMarkComplete, isComplete, topic, sourceUrl, sourceEdition }) {
+export default function LessonPlayer({ lesson, storageKey, onMarkComplete, isComplete, topic, sourceUrl, sourceEdition, authUser }) {
   const [answers, setAnswers] = useState({})
   const [checked, setChecked] = useState({})
   const [showResults, setShowResults] = useState(false)
   const [resultCompletedAt, setResultCompletedAt] = useState('')
   const [loadedKey, setLoadedKey] = useState('')
+  const [cloudReady, setCloudReady] = useState(false)
+  const [syncStatus, setSyncStatus] = useState(authUser?.id ? 'syncing' : 'local')
 
   const score = useMemo(() => lesson.questions.reduce((total, question, index) => total + (checked[index] && Number(answers[index]) === question.answer ? 1 : 0), 0), [lesson.questions, answers, checked])
 
   useEffect(() => {
-    const saved = readProgress(storageKey)
-    setAnswers(saved.answers || {})
-    setChecked(saved.checked || {})
-    setShowResults(Boolean(saved.showResults))
-    setResultCompletedAt(saved.resultCompletedAt || '')
-    setLoadedKey(storageKey)
-  }, [storageKey])
+    let active = true
+    setLoadedKey('')
+    setCloudReady(false)
+    setSyncStatus(authUser?.id ? 'syncing' : 'local')
+
+    const loadProgress = async () => {
+      const localSaved = readProgress(storageKey)
+      let selected = localSaved
+
+      if (authUser?.id) {
+        const { data, error } = await supabase.from('lesson_progress').select(
+          '*',
+          { learner_id: authUser.id, lesson_key: storageKey },
+          { limit: 1 }
+        )
+
+        if (!active) return
+        if (error) {
+          setSyncStatus('local')
+        } else {
+          const remote = data?.[0]?.progress
+          const localTime = new Date(localSaved?.updatedAt || 0).getTime()
+          const remoteTime = new Date(data?.[0]?.updated_at || remote?.updatedAt || 0).getTime()
+          if (remote && remoteTime > localTime) selected = remote
+          setSyncStatus('synced')
+        }
+      }
+
+      if (!active) return
+      setAnswers(selected?.answers || {})
+      setChecked(selected?.checked || {})
+      setShowResults(Boolean(selected?.showResults))
+      setResultCompletedAt(selected?.resultCompletedAt || '')
+      setLoadedKey(storageKey)
+      setCloudReady(true)
+    }
+
+    loadProgress().catch(() => {
+      if (!active) return
+      const saved = readProgress(storageKey)
+      setAnswers(saved.answers || {})
+      setChecked(saved.checked || {})
+      setShowResults(Boolean(saved.showResults))
+      setResultCompletedAt(saved.resultCompletedAt || '')
+      setSyncStatus('local')
+      setLoadedKey(storageKey)
+      setCloudReady(true)
+    })
+
+    return () => { active = false }
+  }, [storageKey, authUser?.id])
+
+  const progressRecord = {
+    answers,
+    checked,
+    showResults,
+    score,
+    totalQuestions: lesson.questions.length,
+    lessonKey: storageKey,
+    lessonTitle: lesson.title,
+    topicName: topic?.sub_strand_name || topic?.name || '',
+    resultCompletedAt: showResults ? (resultCompletedAt || new Date().toISOString()) : '',
+    updatedAt: new Date().toISOString()
+  }
 
   useEffect(() => {
-    if (loadedKey !== storageKey) return
+    if (loadedKey !== storageKey || !cloudReady) return
     try {
-      localStorage.setItem(storageKey, JSON.stringify({
-        answers,
-        checked,
-        showResults,
-        score,
-        totalQuestions: lesson.questions.length,
-        lessonKey: storageKey,
-        lessonTitle: lesson.title,
-        topicName: topic?.sub_strand_name || topic?.name || '',
-        resultCompletedAt: showResults ? (resultCompletedAt || new Date().toISOString()) : '',
-        updatedAt: new Date().toISOString()
-      }))
+      localStorage.setItem(storageKey, JSON.stringify(progressRecord))
     } catch { /* The lesson remains usable if browser storage is unavailable. */ }
-  }, [storageKey, loadedKey, answers, checked, showResults, score, lesson, topic, resultCompletedAt])
+  }, [storageKey, loadedKey, cloudReady, answers, checked, showResults, score, lesson, topic, resultCompletedAt])
+
+  useEffect(() => {
+    if (!authUser?.id || loadedKey !== storageKey || !cloudReady) return
+    const timeout = setTimeout(async () => {
+      setSyncStatus('syncing')
+      const { error } = await supabase.from('lesson_progress').upsert({
+        learner_id: authUser.id,
+        lesson_key: storageKey,
+        progress: progressRecord,
+        updated_at: progressRecord.updatedAt
+      }, { onConflict: 'learner_id,lesson_key' })
+      setSyncStatus(error ? 'local' : 'synced')
+    }, 700)
+    return () => clearTimeout(timeout)
+  }, [authUser?.id, storageKey, loadedKey, cloudReady, answers, checked, showResults, score, lesson, topic, resultCompletedAt])
+
   const answeredCount = Object.keys(answers).filter(index => answers[index] !== undefined && answers[index] !== '').length
   const allChecked = lesson.questions.every((_, index) => checked[index])
 
@@ -110,6 +175,10 @@ export default function LessonPlayer({ lesson, storageKey, onMarkComplete, isCom
       <button disabled={isComplete || !allChecked} onClick={() => onMarkComplete(topic)}>{isComplete ? 'Checkpoint recorded ✓' : 'Mark topic studied ✓'}</button>
     </section>
     {sourceUrl && <p className="lesson-source-note">Curriculum reference: <a href={sourceUrl} target="_blank" rel="noopener noreferrer">{sourceEdition || 'Official curriculum design'} ↗</a>. Lesson explanations and questions are original STEMORA learning materials.</p>}
-    <p className="lesson-storage-note">Lesson responses are currently saved in this browser on this device. Cross-device lesson progress will be connected in a later account-sync milestone.</p>
+    <p className="lesson-storage-note">{authUser?.id
+      ? syncStatus === 'synced' ? 'Lesson answers and assessment results are synced to your learner account.'
+        : syncStatus === 'syncing' ? 'Syncing lesson progress to your learner account… Your local copy is saved too.'
+        : 'Your lesson progress is saved on this device. Account syncing is unavailable until the lesson-progress database setup is complete.'
+      : 'Lesson responses are saved in this browser on this device. Sign in to sync lesson progress across devices.'}</p>
   </main>
 }
