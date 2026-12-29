@@ -485,6 +485,119 @@ export const authoredLessons = {
       { prompt: 'Which statement about energy and nutrients in ecosystems is correct?', options: ['Both energy and nutrients are recycled in exactly the same way.', 'Energy flows through trophic levels while nutrients are recycled.', 'Energy is created by consumers.', 'Decomposers stop all energy losses.'], answer: 1, explanation: 'Energy is transferred and eventually dissipated as heat, whereas nutrients can be returned to the environment and reused.' }
     ]
   },
+
+  'Senior School|Grade 11|Physics|1.2 Linear Motion': {
+    title: 'Linear motion: describing movement',
+    subtitle: 'Use displacement, velocity, acceleration and motion graphs to describe movement in a straight line.',
+    estimatedMinutes: 30,
+    outcomes: [
+      'Distinguish distance from displacement and speed from velocity.',
+      'Calculate average velocity and acceleration using appropriate units.',
+      'Interpret displacement-time and velocity-time graphs.',
+      'Apply equations of uniformly accelerated motion when acceleration is constant.'
+    ],
+    vocabulary: [
+      { term: 'Distance', definition: 'The total length of the path travelled. It is a scalar quantity.' },
+      { term: 'Displacement', definition: 'The change in position in a specified direction. It is a vector quantity.' },
+      { term: 'Speed', definition: 'The rate of change of distance with time.' },
+      { term: 'Velocity', definition: 'The rate of change of displacement with time; it includes direction.' },
+      { term: 'Acceleration', definition: 'The rate of change of velocity with time.' },
+      { term: 'Uniform acceleration', definition: 'Acceleration that remains constant in magnitude and direction.' }
+    ],
+    sections: [
+      {
+        heading: 'Distance and displacement',
+        paragraphs: [
+          'Motion describes a change in position with time. Distance measures the entire path travelled, while displacement compares the final position with the initial position and includes direction.',
+          'A learner who walks 5 m east and then 2 m west travels a distance of 7 m. The final position is 3 m east of the starting point, so the displacement is 3 m east.'
+        ],
+        bullets: [
+          'Distance is a scalar: it has magnitude only and is never negative.',
+          'Displacement is a vector: it has magnitude and direction.',
+          'The magnitude of displacement is never greater than the distance travelled.'
+        ],
+        callout: 'A round trip can have a non-zero distance but zero displacement if the final position is the starting position.'
+      },
+      {
+        heading: 'Speed and velocity',
+        paragraphs: [
+          'Average speed is the total distance travelled divided by the total time taken. Average velocity is the displacement divided by the time taken.',
+          'For example, if a cyclist travels 120 m east in 20 s, the average speed is 6 m s⁻¹ and the average velocity is 6 m s⁻¹ east. If the cyclist returns to the starting point, the total distance increases but the overall displacement becomes zero.'
+        ],
+        bullets: [
+          'Average speed = total distance ÷ total time.',
+          'Average velocity = displacement ÷ time taken.',
+          'The SI unit for both speed and velocity is metre per second (m s⁻¹).'
+        ]
+      },
+      {
+        heading: 'Acceleration',
+        paragraphs: [
+          'Acceleration describes how quickly velocity changes. An object accelerates if its speed changes, its direction changes, or both change.',
+          'Average acceleration is the change in velocity divided by the time interval. A negative value may indicate acceleration in the negative direction; it does not automatically mean that an object is slowing down.'
+        ],
+        bullets: [
+          'a = (v − u) ÷ t',
+          'a is acceleration in m s⁻², u is initial velocity in m s⁻¹, v is final velocity in m s⁻¹ and t is time in seconds.',
+          'Always choose a positive direction and use signs consistently.'
+        ],
+        callout: 'Deceleration means acceleration opposite to the direction of velocity. Check the chosen direction before interpreting a negative sign.'
+      },
+      {
+        heading: 'Motion graphs',
+        paragraphs: [
+          'A displacement-time graph shows how displacement changes with time. Its gradient gives velocity. A horizontal line means the displacement is constant, so the object is at rest.',
+          'A velocity-time graph shows how velocity changes with time. Its gradient gives acceleration, while the signed area between the graph and the time axis gives displacement.'
+        ],
+        bullets: [
+          'Straight sloping line on a displacement-time graph: constant velocity.',
+          'Curved displacement-time graph: changing velocity.',
+          'Horizontal velocity-time graph: constant velocity.',
+          'Straight sloping velocity-time graph: constant acceleration.',
+          'Area below the time axis on a velocity-time graph represents negative displacement.'
+        ]
+      },
+      {
+        heading: 'Equations for constant acceleration',
+        paragraphs: [
+          'When acceleration is constant in a straight line, the following equations can connect displacement, initial velocity, final velocity, acceleration and time.',
+          'The equations are not universal shortcuts for every motion problem. Use them only when the motion is along a straight line and acceleration is constant over the interval.'
+        ],
+        bullets: [
+          'v = u + at',
+          's = ut + ½at²',
+          'v² = u² + 2as',
+          's = ½(u + v)t'
+        ],
+        callout: 'Write down the known quantities, identify the unknown, select an equation containing those quantities, substitute with units, and check whether the answer is reasonable.'
+      },
+      {
+        heading: 'Worked example: a vehicle accelerating uniformly',
+        paragraphs: [
+          'A vehicle increases its velocity from 4 m s⁻¹ to 16 m s⁻¹ in 6 s. Find its acceleration and the displacement during this interval, assuming constant acceleration.',
+          'Acceleration: a = (v − u) ÷ t = (16 − 4) ÷ 6 = 2 m s⁻².',
+          'Displacement: s = ½(u + v)t = ½(4 + 16) × 6 = 60 m.',
+          'The acceleration is 2 m s⁻² and the displacement is 60 m in the direction of motion.'
+        ],
+        table: [
+          ['Quantity', 'Value'],
+          ['Initial velocity, u', '4 m s⁻¹'],
+          ['Final velocity, v', '16 m s⁻¹'],
+          ['Time, t', '6 s'],
+          ['Acceleration, a', '2 m s⁻²'],
+          ['Displacement, s', '60 m']
+        ]
+      }
+    ],
+    questions: [
+      { prompt: 'A learner walks 8 m east and then 3 m west. What is the total distance travelled?', options: ['5 m', '8 m', '11 m', '24 m'], answer: 2, explanation: 'Distance is the total path length: 8 m + 3 m = 11 m.' },
+      { prompt: 'For the same journey, what is the displacement from the starting point?', options: ['11 m east', '5 m east', '5 m west', '24 m east'], answer: 1, explanation: 'The learner finishes 8 − 3 = 5 m east of the starting point.' },
+      { prompt: 'Which quantity is the gradient of a displacement-time graph?', options: ['Acceleration', 'Force', 'Velocity', 'Distance'], answer: 2, explanation: 'The gradient is change in displacement divided by change in time, which is velocity.' },
+      { prompt: 'A velocity-time graph has a constant horizontal line above the time axis. What does this show?', options: ['The object is at rest', 'The object has constant positive velocity', 'The object has increasing acceleration', 'The object is moving with decreasing velocity'], answer: 1, explanation: 'A horizontal line means velocity is constant. Above the axis indicates positive velocity in the chosen direction.' },
+      { prompt: 'A body changes velocity from 5 m s⁻¹ to 17 m s⁻¹ in 4 s. What is its average acceleration?', options: ['2 m s⁻²', '3 m s⁻²', '4 m s⁻²', '5.5 m s⁻²'], answer: 1, explanation: 'a = (v − u) ÷ t = (17 − 5) ÷ 4 = 3 m s⁻².' },
+      { prompt: 'Which condition is required when applying the standard constant-acceleration equations?', options: ['The object must be stationary', 'The object must move in a circle', 'Acceleration must be constant along a straight line', 'The object must travel equal distances every second'], answer: 2, explanation: 'These equations apply to straight-line motion with constant acceleration over the interval considered.' }
+    ]
+  },
 };
 
 export function getAuthoredLesson({ division, grade, subject, topic }) {
