@@ -2764,3 +2764,146 @@ a {
 .world-content:focus {
   outline: none;
 }
+
+/* STEMORA 2027 visual refinement: playful energy with a calm, readable foundation. */
+:root {
+  --stemora-lilac: #b99aff;
+  --stemora-cyan: #72e6ff;
+  --stemora-pink: #ff83cf;
+  --stemora-gold: #ffd27a;
+  --stemora-mint: #83e7b0;
+}
+
+.character-profile {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-color: color-mix(in srgb, var(--character-accent) 32%, rgba(190,170,255,.16));
+  background:
+    radial-gradient(circle at 90% 8%, color-mix(in srgb, var(--character-accent) 17%, transparent), transparent 38%),
+    linear-gradient(145deg, rgba(35,27,65,.96), rgba(14,18,39,.97));
+  box-shadow: 0 18px 42px rgba(3,5,20,.24), inset 0 1px rgba(255,255,255,.045);
+  transition: transform .24s ease, border-color .24s ease, box-shadow .24s ease;
+}
+.character-profile::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 170px;
+  height: 170px;
+  right: -78px;
+  bottom: -92px;
+  border: 1px solid color-mix(in srgb, var(--character-accent) 34%, transparent);
+  border-radius: 50%;
+  box-shadow: 0 0 0 18px color-mix(in srgb, var(--character-accent) 5%, transparent),
+    0 0 0 38px color-mix(in srgb, var(--character-accent) 3%, transparent);
+}
+.character-profile:hover {
+  transform: translateY(-5px);
+  border-color: color-mix(in srgb, var(--character-accent) 68%, white);
+  box-shadow: 0 24px 54px rgba(3,5,20,.34), 0 0 28px color-mix(in srgb, var(--character-accent) 12%, transparent);
+}
+.character-portrait {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--character-accent) 28%, transparent);
+  border-radius: 22px;
+  background:
+    radial-gradient(ellipse at 50% 34%, color-mix(in srgb, var(--character-accent) 26%, transparent), transparent 58%),
+    linear-gradient(155deg, rgba(40,32,76,.94), rgba(15,21,43,.98));
+}
+.character-portrait::after {
+  content: "✦  ✧  ·";
+  position: absolute;
+  top: 12px;
+  right: 15px;
+  color: color-mix(in srgb, var(--character-accent) 62%, white);
+  font-size: 12px;
+  letter-spacing: 8px;
+  opacity: .78;
+  pointer-events: none;
+}
+.character-portrait .stemora-figure {
+  filter: drop-shadow(0 12px 15px rgba(0,0,0,.28));
+  transform-origin: 50% 88%;
+  transition: transform .28s ease, filter .28s ease;
+}
+.character-profile:hover .character-portrait .stemora-figure {
+  transform: translateY(-3px) scale(1.025);
+  filter: drop-shadow(0 16px 18px rgba(0,0,0,.32));
+}
+.character-profile-info h3 {
+  letter-spacing: -.025em;
+  text-shadow: 0 2px 18px color-mix(in srgb, var(--character-accent) 18%, transparent);
+}
+.daily-quote-card {
+  border-color: rgba(185,154,255,.34);
+  background:
+    radial-gradient(circle at 92% 8%, rgba(255,131,207,.13), transparent 27%),
+    radial-gradient(circle at 4% 100%, rgba(114,230,255,.11), transparent 34%),
+    linear-gradient(118deg, rgba(43,30,82,.97), rgba(15,25,51,.97));
+}
+.daily-quote-card blockquote {
+  text-wrap: pretty;
+}
+.daily-quote-card::before {
+  content: "";
+  position: absolute;
+  width: 110px;
+  height: 110px;
+  right: 62px;
+  bottom: -76px;
+  border: 1px solid rgba(114,230,255,.24);
+  border-radius: 50%;
+  box-shadow: 0 0 0 14px rgba(114,230,255,.035), 0 0 0 30px rgba(185,154,255,.025);
+  pointer-events: none;
+}
+.intro-portal {
+  filter: drop-shadow(0 0 18px rgba(185,154,255,.12));
+}
+.intro-floating-symbol {
+  text-shadow: 0 0 16px currentColor;
+}
+.intro-hero-character .stemora-figure {
+  filter: drop-shadow(0 18px 22px rgba(0,0,0,.32));
+}
+.gateway-intro .intro-nebula {
+  opacity: .82;
+}
+button, .primary-button, .secondary-button, .quiet-button {
+  transition: transform .18s ease, filter .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+button:hover:not(:disabled), .primary-button:hover:not(:disabled), .secondary-button:hover:not(:disabled) {
+  filter: brightness(1.08) saturate(1.08);
+}
+button:active:not(:disabled), .primary-button:active:not(:disabled), .secondary-button:active:not(:disabled) {
+  transform: translateY(1px) scale(.985);
+}
+:where(button, a, input, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid #72e6ff;
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .character-profile:nth-child(5n + 1) .character-portrait::after { animation: stemora-sparkle 5s ease-in-out infinite; }
+  .character-profile:nth-child(5n + 2) .character-portrait::after { animation: stemora-sparkle 6s ease-in-out infinite .8s; }
+  .daily-quote-card { animation: quote-glow 9s ease-in-out infinite alternate; }
+  @keyframes stemora-sparkle {
+    0%, 100% { transform: translateY(0); opacity: .58; }
+    50% { transform: translateY(-4px); opacity: 1; }
+  }
+  @keyframes quote-glow {
+    from { box-shadow: 0 16px 42px rgba(5,4,18,.22); }
+    to { box-shadow: 0 18px 48px rgba(5,4,18,.3), 0 0 22px rgba(185,154,255,.07); }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .character-profile, .character-portrait .stemora-figure, button, .primary-button, .secondary-button, .quiet-button {
+    transition: none !important;
+    animation: none !important;
+  }
+  .character-profile:hover { transform: none; }
+}
+@media (max-width: 640px) {
+  .character-profile { border-radius: 18px; }
+  .character-portrait { border-radius: 16px; }
+}
