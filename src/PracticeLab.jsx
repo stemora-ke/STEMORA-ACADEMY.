@@ -12,6 +12,7 @@ const mergeByLatest = items => {
   }
   return [...merged.values()]
 }
+const normaliseAnswer = value => String(value || '').trim().toLocaleLowerCase().replace(/[.,!?;:]+$/g, '').replace(/\s+/g, ' ')
 const readLocal = id => {
   try { const data = JSON.parse(localStorage.getItem(PREFIX + id) || 'null'); return Array.isArray(data) ? data : [] }
   catch { return [] }
@@ -88,6 +89,7 @@ export default function PracticeLab({ division, grade, subject, authUser, onBack
   const active = sets.find(item => item.id === activeId) || null
   const questions = Array.isArray(active?.questions) ? active.questions : []
   const current = questions[index] || null
+  const answerIsCorrect = current ? (current.type === 'short-answer' ? normaliseAnswer(answer) === normaliseAnswer(current.correctAnswer) : Number(answer) === Number(current.correctIndex)) : false
   const totalQuestions = sets.reduce((sum, item) => sum + (item.questions?.length || 0), 0)
   const attempts = sets.reduce((sum, item) => sum + (item.attempts?.length || 0), 0)
   const history = useMemo(() => sets.flatMap(item => (item.attempts || []).map(a => ({ ...a, setTitle: item.title, subject: item.subject }))).sort((a,b) => new Date(b.completedAt)-new Date(a.completedAt)).slice(0,8), [sets])
@@ -144,9 +146,8 @@ export default function PracticeLab({ division, grade, subject, authUser, onBack
 
   function checkAnswer() {
     if (answer === null || !current || checked) return
-    const normalise = value => String(value || '').trim().toLocaleLowerCase().replace(/[.,!?;:]+$/g, '').replace(/\s+/g, ' ')
     const isCorrect = current.type === 'short-answer'
-      ? normalise(answer) === normalise(current.correctAnswer)
+      ? normaliseAnswer(answer) === normaliseAnswer(current.correctAnswer)
       : Number(answer) === Number(current.correctIndex)
     if (isCorrect) setScore(value => value + 1)
     setAnswers(previous => [...previous, { questionId: current.id, correct: isCorrect }])
@@ -241,7 +242,7 @@ export default function PracticeLab({ division, grade, subject, authUser, onBack
         <div className="practice-question-meta"><span>{current.topic}</span><span>{current.difficulty}</span></div>
         <h2>{current.prompt}</h2>
         {current.type === 'short-answer' ? <label className="practice-short-answer">Your answer<input type="text" value={answer ?? ''} disabled={checked} onChange={e => setAnswer(e.target.value)} onKeyDown={e => { if (e.key === 'Enter' && !checked && String(answer || '').trim()) checkAnswer() }} placeholder="Type your answer…" maxLength={180} /></label> : <div className="practice-answer-options">{(current.choices || []).map((choice,i) => <button type="button" key={i} disabled={checked} className={(answer === i ? 'is-selected ' : '')+(checked && i === Number(current.correctIndex) ? 'is-correct ' : '')+(checked && answer === i && i !== Number(current.correctIndex) ? 'is-incorrect' : '')} onClick={() => setAnswer(i)}><span>{String.fromCharCode(65+i)}</span>{choice}</button>)}</div>}
-        {checked && <div className={'practice-explanation '+((current.type === 'short-answer' ? String(answer || '').trim().toLocaleLowerCase().replace(/[.,!?;:]+$/g, '').replace(/\\s+/g, ' ') === String(current.correctAnswer || '').trim().toLocaleLowerCase().replace(/[.,!?;:]+$/g, '').replace(/\\s+/g, ' ') : Number(answer) === Number(current.correctIndex)) ? 'is-correct' : 'is-incorrect')}><strong>{(current.type === 'short-answer' ? String(answer || '').trim().toLocaleLowerCase().replace(/[.,!?;:]+$/g, '').replace(/\\s+/g, ' ') === String(current.correctAnswer || '').trim().toLocaleLowerCase().replace(/[.,!?;:]+$/g, '').replace(/\\s+/g, ' ') : Number(answer) === Number(current.correctIndex)) ? 'Correct answer!' : 'Not quite — use this to learn.'}</strong><p>{current.explanation}</p><small>{current.type === 'short-answer' ? 'Expected answer: ' + current.correctAnswer : 'Correct option: ' + String.fromCharCode(65+Number(current.correctIndex)) + ' · ' + current.choices?.[Number(current.correctIndex)]}</small></div>}
+        {checked && <div className={'practice-explanation '+(answerIsCorrect ? 'is-correct' : 'is-incorrect')}><strong>{answerIsCorrect ? 'Correct answer!' : 'Not quite — use this to learn.'}</strong><p>{current.explanation}</p><small>{current.type === 'short-answer' ? 'Expected answer: ' + current.correctAnswer : 'Correct option: ' + String.fromCharCode(65+Number(current.correctIndex)) + ' · ' + current.choices?.[Number(current.correctIndex)]}</small></div>}
         <div className="practice-session-actions">{!checked ? <button className="practice-primary" disabled={answer === null || (current.type === 'short-answer' && !String(answer).trim())} onClick={checkAnswer}>Check answer</button> : <button className="practice-primary" onClick={nextQuestion}>{index+1 === questions.length ? 'Finish practice →' : 'Next question →'}</button>}<button className="practice-quiet" onClick={() => setView('home')}>Exit session</button></div>
       </> : <div className="practice-result"><span>✦</span><small>PRACTICE COMPLETE</small><h2>{score} / {questions.length}</h2><strong>{questions.length ? Math.round(score/questions.length*100)+'% correct' : 'Session complete'}</strong><p>{score === questions.length ? 'Excellent recall. Revisit the material over time to strengthen retention.' : 'Review the explanations, revisit the topic and try again when you are ready.'}</p><button className="practice-primary" onClick={() => start(active.id)}>Try again</button><button className="practice-quiet" onClick={() => setView('history')}>View results</button></div>}
     </section>}
