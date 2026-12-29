@@ -63,7 +63,7 @@ This release intentionally has no direct messages, public contact details, or op
 npm run build
 ```
 
-GitHub Actions runs `npm ci`, `npm run lint`, `npm run build`, and `npm run validate:curriculum` for the configured branch and pull-request events.
+GitHub Actions runs `npm ci`, ESLint, `npm run build`, and `npm run validate:curriculum` for the configured branch and pull-request events. Existing React Compiler lint findings remain visible as warnings while the unused-variable errors are fixed; the remaining findings are tracked for focused remediation rather than silently ignored.
 
 ## Curriculum sources
 
