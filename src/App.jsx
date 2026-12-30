@@ -2604,7 +2604,7 @@ function App() {
           <span>🛡️</span>
           <div>
             <strong>Community safety comes first.</strong>
-            <p>Posts can be reported. Keep personal contact details, exact locations and private information out of public posts. Direct messaging and open calls are not part of this first release.</p>
+            <p>Posts can be reported, but this community is still in a supervised pilot and reports may not receive an immediate response until moderator coverage is established. Keep personal contact details, exact locations and private information out of public posts. Direct messaging and open calls are not part of this first release.</p>
           </div>
         </div>
         <BackButton destination="welcome">← Back to homepage</BackButton>
