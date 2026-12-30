@@ -145,3 +145,28 @@ grant select,insert,update,delete on public.study_blocks to authenticated;
 grant select,insert on public.study_safety_reports to authenticated;
 grant select,insert,update on public.talk_time_events to authenticated;
 grant select,insert on public.talk_time_rsvps to authenticated;
+
+-- Moderators are assigned by a trusted project administrator in community_moderators.
+drop policy if exists "Designated moderators can review study safety reports" on public.study_safety_reports;
+create policy "Designated moderators can review study safety reports" on public.study_safety_reports for select to authenticated
+using(exists(select 1 from public.community_moderators m where m.learner_id=auth.uid()));
+drop policy if exists "Designated moderators can update study safety reports" on public.study_safety_reports;
+create policy "Designated moderators can update study safety reports" on public.study_safety_reports for update to authenticated
+using(exists(select 1 from public.community_moderators m where m.learner_id=auth.uid()))
+with check(status in ('open','reviewed','actioned') and exists(select 1 from public.community_moderators m where m.learner_id=auth.uid()));
+
+create or replace function public.study_connection_partner(connection uuid)
+returns table(display_name text, grade text, division text)
+language sql stable security definer set search_path=''
+as $$
+ select p.display_name,p.grade,p.division
+ from public.study_connections c
+ join public.profiles p on p.id=case when c.requester_id=auth.uid() then c.recipient_id else c.requester_id end
+ where c.id=connection and c.status='accepted'
+ and (c.requester_id=auth.uid() or c.recipient_id=auth.uid())
+ and not exists(select 1 from public.study_blocks b where
+  (b.blocker_id=c.requester_id and b.blocked_id=c.recipient_id) or
+  (b.blocker_id=c.recipient_id and b.blocked_id=c.requester_id));
+$$;
+revoke all on function public.study_connection_partner(uuid) from public;
+grant execute on function public.study_connection_partner(uuid) to authenticated;
