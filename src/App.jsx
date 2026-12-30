@@ -489,6 +489,23 @@ function CharacterFigure({ variant = 'nova', className = '' }) {
     </svg>
   )
 }
+function PageShell({ children, screen, header }) {
+  return (
+    <div className={`cosmic-world cosmic-${screen}`}>
+      <a className="skip-link" href="#main-content">Skip to main content</a>
+      {header}
+      <main id="main-content" className="world-content" tabIndex={-1}>
+        {children}
+      </main>
+      <footer className="world-footer">
+        <span>✦ STEMORA ACADEMY</span>
+        <span>LEARN. CREATE. SHARE. EXCEL.</span>
+        <span>MADE FOR CURIOUS MINDS</span>
+      </footer>
+    </div>
+  )
+}
+
 function App() {
   const [screen, setScreen] = useState('intro')
   const [division, setDivision] = useState('')
@@ -1039,25 +1056,6 @@ function App() {
     )
   }
 
-  function PageShell({ children }) {
-    return (
-      <div className={`cosmic-world cosmic-${screen}`}>
-        <a className="skip-link" href="#main-content">Skip to main content</a>
-        {Header()}
-
-        <main id="main-content" className="world-content" tabIndex={-1}>
-          {children}
-        </main>
-
-        <footer className="world-footer">
-          <span>✦ STEMORA ACADEMY</span>
-          <span>LEARN. CREATE. SHARE. EXCEL.</span>
-          <span>MADE FOR CURIOUS MINDS</span>
-        </footer>
-      </div>
-    )
-  }
-
   function BackButton({ destination, children = '← Go back' }) {
     return (
       <button className="world-back" onClick={() => navigate(destination)}>
@@ -1320,7 +1318,7 @@ function App() {
     ]
 
     return (
-      <PageShell>
+      <PageShell screen={screen} header={Header()}>
         <div className="page-intro">
           <span className="eyebrow">THE STEMORA UNIVERSE</span>
           <h1>There is so much <span>to discover.</span></h1>
@@ -1404,7 +1402,7 @@ function App() {
 
   function CurriculumScreen() {
     return (
-      <PageShell>
+      <PageShell screen={screen} header={Header()}>
         {authUser?.id && <section className="daily-quote-card daily-quote-welcome">
           <span className="daily-quote-kicker">✦ YOUR DAILY STUDY THOUGHT</span>
           <blockquote>“{getDailyQuote()}”</blockquote>
@@ -1460,7 +1458,7 @@ function App() {
 
   function TertiaryScreen() {
     return (
-      <PageShell>
+      <PageShell screen={screen} header={Header()}>
         <div className="page-intro">
           <span className="eyebrow">STEMORA · BEYOND SECONDARY SCHOOL</span>
           <h1>Welcome to the <span>academic world.</span></h1>
@@ -1517,7 +1515,7 @@ function App() {
 
   function GradesScreen() {
     return (
-      <PageShell>
+      <PageShell screen={screen} header={Header()}>
         <BackButton destination="curriculum" />
 
         <div className="page-intro">
@@ -1548,7 +1546,7 @@ function App() {
 
   function SubjectsScreen() {
     return (
-      <PageShell>
+      <PageShell screen={screen} header={Header()}>
         <BackButton destination="grades" />
 
         <div className="page-intro">
@@ -1583,7 +1581,7 @@ function App() {
 
 
   function SubjectScreen() {
-    if (!subject) return <CurriculumScreen />
+    if (!subject) return CurriculumScreen()
 
     const divisionKey =
       division === 'Junior School' ? 'junior' : 'senior'
@@ -1614,7 +1612,7 @@ function App() {
       )
 
     return (
-      <PageShell>
+      <PageShell screen={screen} header={Header()}>
         <BackButton destination="subjects" />
 
         <section
@@ -1968,7 +1966,7 @@ function App() {
     />
 
     return (
-      <PageShell>
+      <PageShell screen={screen} header={Header()}>
         <div className="solo-study-page" style={{ '--solo-accent': subjectAccent }}>
           <div className="solo-study-heading">
             <div>
@@ -2267,7 +2265,7 @@ function App() {
     ]
 
     return (
-      <PageShell>
+      <PageShell screen={screen} header={Header()}>
         <div className="page-intro">
           <span className="eyebrow">CREATOR STUDIO</span>
           <h1>Imagine it. <span>Make it.</span></h1>
@@ -2388,7 +2386,7 @@ function App() {
     const selectedGroup = communityGroups.find(group => group.id === selectedCommunityGroup)
     const groupPosts = communityPosts.filter(post => post.group_id === selectedCommunityGroup)
     return (
-      <PageShell>
+      <PageShell screen={screen} header={Header()}>
         <div className="page-intro">
           <span className="eyebrow">THE STEMORA COMMUNITY</span>
           <h1>Curiosity brings us <span>together.</span></h1>
@@ -2543,7 +2541,7 @@ function App() {
 
   function GatewayScreen() {
     return (
-      <PageShell>
+      <PageShell screen={screen} header={Header()}>
         <div className="gateway-panel">
           <div className="gateway-mascot"><CharacterFigure variant="nova" /></div>
           <span className="eyebrow">YOUR NEXT ADVENTURE</span>
@@ -2668,20 +2666,20 @@ function App() {
   }
 
   // Application screen routing
-  if (screen === 'intro') return <IntroScreen />
-  if (screen === 'welcome') return <WelcomeScreen />
-  if (screen === 'discover') return <DiscoverScreen />
-  if (screen === 'curriculum') return <CurriculumScreen />
-  if (screen === 'solo') return <SoloStudyScreen />
-  if (screen === 'mastery') return <SoloStudyScreen />
-  if (screen === 'learn') return <SoloStudyScreen />
+  if (screen === 'intro') return IntroScreen()
+  if (screen === 'welcome') return WelcomeScreen()
+  if (screen === 'discover') return DiscoverScreen()
+  if (screen === 'curriculum') return CurriculumScreen()
+  if (screen === 'solo') return SoloStudyScreen()
+  if (screen === 'mastery') return SoloStudyScreen()
+  if (screen === 'learn') return SoloStudyScreen()
   if (screen === 'practice') return (
-    <PageShell>
+    <PageShell screen={screen} header={Header()}>
       <PracticeLab division={soloDivision} grade={soloGrade} subject={soloSubject} authUser={authUser} onBack={() => navigate('solo')} />
     </PageShell>
   )
   if (screen === 'revision') return (
-    <PageShell>
+    <PageShell screen={screen} header={Header()}>
       <RevisionStudio
         division={soloDivision}
         grade={soloGrade}
@@ -2691,21 +2689,19 @@ function App() {
       />
     </PageShell>
   )
-  if (screen === 'tertiary') return <TertiaryScreen />
-  if (screen === 'grades') return <GradesScreen />
-  if (screen === 'subjects') return <SubjectsScreen />
-  if (screen === 'subject') return <SubjectScreen />
-  if (screen === 'create') return <CreateScreen />
-  if (screen === 'community') return <CommunityScreen />
-  if (screen === 'gateway') return <GatewayScreen />
+  if (screen === 'tertiary') return TertiaryScreen()
+  if (screen === 'grades') return GradesScreen()
+  if (screen === 'subjects') return SubjectsScreen()
+  if (screen === 'subject') return SubjectScreen()
+  if (screen === 'create') return CreateScreen()
+  if (screen === 'community') return CommunityScreen()
+  if (screen === 'gateway') return GatewayScreen()
 
   if (screen === 'signup' || screen === 'signin') {
-    // Call this render helper directly: it is declared inside App, so using it as
-    // a JSX component would give it a new component identity on every keystroke.
     return AccountScreen()
   }
 
-  return <WelcomeScreen />
+  return WelcomeScreen()
 }
 
 export default App
