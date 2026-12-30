@@ -737,7 +737,7 @@ function App() {
     const { data, error } = await supabase.auth.signUp({
       email: authEmail.trim(),
       password: authPassword,
-      options: { data: { display_name: displayName.trim() } }
+      options: { data: { display_name: displayName.trim() }, emailRedirectTo: window.location.origin }
     })
     setAuthBusy(false)
     if (error) {
