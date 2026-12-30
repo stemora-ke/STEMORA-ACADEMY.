@@ -107,7 +107,10 @@ export const supabase = {
 
     async signUp({ email, password, options = {} }) {
       try {
-        const data = await request('/auth/v1/signup', {
+        const redirectQuery = options.emailRedirectTo
+          ? `?redirect_to=${encodeURIComponent(options.emailRedirectTo)}`
+          : ''
+        const data = await request(`/auth/v1/signup${redirectQuery}`, {
           method: 'POST',
           body: { email, password, data: options.data || {} },
         })
