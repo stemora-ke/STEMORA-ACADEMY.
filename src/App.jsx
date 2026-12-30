@@ -566,7 +566,7 @@ function App() {
     async function loadCommunity() {
       setCommunityLoading(true)
       setCommunityError('')
-      const [groupsResult, membershipsResult, postsResult, moderatorResult] = await Promise.all([
+      const [groupsResult, membershipsResult, postsResult, moderatorResult, repliesResult] = await Promise.all([
         supabase.from('community_groups').select('*').order('name'),
         supabase.from('community_memberships').select('group_id').eq('learner_id', authUser.id),
         supabase.from('community_posts').select('*').eq('status', 'visible').order('created_at', { ascending: false }).limit(80),
