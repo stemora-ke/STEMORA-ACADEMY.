@@ -1043,7 +1043,7 @@ function App() {
     return (
       <div className={`cosmic-world cosmic-${screen}`}>
         <a className="skip-link" href="#main-content">Skip to main content</a>
-        <Header />
+        {Header()}
 
         <main id="main-content" className="world-content" tabIndex={-1}>
           {children}
@@ -2585,8 +2585,7 @@ function App() {
   function AccountScreen() {
     const signup = screen === 'signup'
 
-    return (
-      <PageShell>
+    return PageShell({ children: (
         <div className="gateway-panel account-panel">
           <div className="gateway-mascot"><CharacterFigure variant="ivy" /></div>
           <span className="eyebrow">STEMORA LEARNER ACCOUNTS</span>
@@ -2663,10 +2662,9 @@ function App() {
               }}>{signup ? 'Sign in' : 'Create an account'}</button>
             </p>
           )}
-          <BackButton destination="gateway">← Back to options</BackButton>
+          {BackButton({ destination: 'gateway', children: '← Back to options' })}
         </div>
-      </PageShell>
-    )
+      ) })
   }
 
   // Application screen routing
@@ -2702,7 +2700,9 @@ function App() {
   if (screen === 'gateway') return <GatewayScreen />
 
   if (screen === 'signup' || screen === 'signin') {
-    return <AccountScreen />
+    // Call this render helper directly: it is declared inside App, so using it as
+    // a JSX component would give it a new component identity on every keystroke.
+    return AccountScreen()
   }
 
   return <WelcomeScreen />
