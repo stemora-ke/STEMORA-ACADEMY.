@@ -173,3 +173,105 @@ as $$
 $$;
 revoke all on function public.study_connection_partner(uuid) from public;
 grant execute on function public.study_connection_partner(uuid) to authenticated;
+
+
+-- Additional hardening for the test prototype.
+-- Prevent the same two learners from creating duplicate connections in opposite directions.
+create unique index if not exists study_connections_unordered_pair_idx
+on public.study_connections (
+ least(requester_id, recipient_id),
+ greatest(requester_id, recipient_id)
+);
+
+-- Only accept connection requests for profiles that explicitly opted into discovery.
+drop policy if exists "Learners can request connections" on public.study_connections;
+create policy "Learners can request connections" on public.study_connections for insert to authenticated
+with check (
+ requester_id = auth.uid()
+ and status = 'pending'
+ and exists (
+   select 1 from public.profiles p
+   where p.id = recipient_id and p.study_discoverable = true
+ )
+ and not exists (
+   select 1 from public.study_blocks b
+   where (b.blocker_id = requester_id and b.blocked_id = recipient_id)
+      or (b.blocker_id = recipient_id and b.blocked_id = requester_id)
+ )
+);
+
+-- Hide learners who have blocked the current learner, or whom the current learner blocked.
+create or replace function public.search_stemora_learners(search_text text)
+returns table(id uuid, display_name text, division text, grade text)
+language sql stable security definer set search_path = ''
+as $$
+ select p.id, p.display_name, p.division, p.grade
+ from public.profiles p
+ where auth.uid() is not null
+   and char_length(trim(coalesce(search_text, ''))) >= 2
+   and p.display_name ilike '%' || trim(search_text) || '%'
+   and p.id <> auth.uid()
+   and p.study_discoverable = true
+   and not exists (
+     select 1 from public.study_blocks b
+     where (b.blocker_id = auth.uid() and b.blocked_id = p.id)
+        or (b.blocker_id = p.id and b.blocked_id = auth.uid())
+   )
+ order by p.display_name
+ limit 20;
+$$;
+
+-- Bind the accepted-connection check to the authenticated caller rather than
+-- accepting a caller-supplied learner ID.
+create or replace function public.study_connection_allowed_current(connection uuid)
+returns boolean
+language sql stable security definer set search_path = ''
+as $$
+ select exists (
+   select 1
+   from public.study_connections c
+   where c.id = connection
+     and c.status = 'accepted'
+     and (c.requester_id = auth.uid() or c.recipient_id = auth.uid())
+     and not exists (
+       select 1 from public.study_blocks b
+       where (b.blocker_id = c.requester_id and b.blocked_id = c.recipient_id)
+          or (b.blocker_id = c.recipient_id and b.blocked_id = c.requester_id)
+     )
+ );
+$$;
+revoke all on function public.study_connection_allowed_current(uuid) from public;
+grant execute on function public.study_connection_allowed_current(uuid) to authenticated;
+
+drop policy if exists "Accepted connection members can read messages" on public.study_messages;
+create policy "Accepted connection members can read messages" on public.study_messages for select to authenticated
+using (public.study_connection_allowed_current(connection_id));
+drop policy if exists "Accepted connection members can send messages" on public.study_messages;
+create policy "Accepted connection members can send messages" on public.study_messages for insert to authenticated
+with check (sender_id = auth.uid() and public.study_connection_allowed_current(connection_id));
+
+drop policy if exists "Learners can report own connection concerns" on public.study_safety_reports;
+create policy "Learners can report own connection concerns" on public.study_safety_reports for insert to authenticated
+with check (reporter_id = auth.uid() and public.study_connection_allowed_current(connection_id));
+
+-- Keep learner and moderator updates limited to the status field.
+revoke update on public.study_connections from authenticated;
+grant update(status) on public.study_connections to authenticated;
+revoke update on public.study_safety_reports from authenticated;
+grant update(status) on public.study_safety_reports to authenticated;
+
+-- RSVP upsert needs an update policy for the same learner and event.
+drop policy if exists "Learners can update own RSVP" on public.talk_time_rsvps;
+create policy "Learners can update own RSVP" on public.talk_time_rsvps for update to authenticated
+using (learner_id = auth.uid())
+with check (
+ learner_id = auth.uid()
+ and exists (
+   select 1 from public.talk_time_events e
+   where e.id = event_id and e.status = 'scheduled'
+ )
+);
+grant update on public.talk_time_rsvps to authenticated;
+
+-- Remove the older helper that accepted an arbitrary learner argument.
+drop function if exists public.study_connection_allowed(uuid, uuid);
