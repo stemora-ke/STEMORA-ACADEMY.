@@ -3158,3 +3158,20 @@ button:active:not(:disabled), .primary-button:active:not(:disabled), .secondary-
     transition: none;
   }
 }
+
+
+/* Lightweight loading state for on-demand learning tools. */
+.feature-loading {
+  display: grid;
+  place-items: center;
+  min-height: 220px;
+  padding: 28px;
+  border: 1px solid rgba(166, 144, 255, .22);
+  border-radius: 18px;
+  color: #d9d0f4;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(122, 91, 225, .16), transparent 65%),
+    rgba(14, 14, 34, .82);
+  text-align: center;
+  font-weight: 700;
+}
