@@ -551,6 +551,7 @@ function App() {
   const [isCommunityModerator, setIsCommunityModerator] = useState(false)
   const [communityReports, setCommunityReports] = useState([])
   const [communityDraft, setCommunityDraft] = useState('')
+  const [communitySearch, setCommunitySearch] = useState('')
   const [selectedCommunityGroup, setSelectedCommunityGroup] = useState('biology-circle')
   const [reportingPost, setReportingPost] = useState('')
   const [reportReason, setReportReason] = useState('Unkind or bullying')
@@ -2384,7 +2385,8 @@ function App() {
 
   function CommunityScreen() {
     const selectedGroup = communityGroups.find(group => group.id === selectedCommunityGroup)
-    const groupPosts = communityPosts.filter(post => post.group_id === selectedCommunityGroup)
+    const searchTerm = communitySearch.trim().toLocaleLowerCase()
+    const groupPosts = communityPosts.filter(post => post.group_id === selectedCommunityGroup).filter(post => !searchTerm || `${post.author_display_name || ''} ${post.content || ''}`.toLocaleLowerCase().includes(searchTerm))
     return (
       <PageShell screen={screen} header={Header()}>
         <div className="page-intro">
@@ -2423,8 +2425,8 @@ function App() {
                 <section className="community-groups-section">
                   <div className="section-heading">
                     <span className="eyebrow">FIND YOUR CIRCLE</span>
-                    <h2>Subject <span>groups.</span></h2>
-                    <p>Join a group to read and share posts in that learning space.</p>
+                    <h2>Subject <span>forums.</span></h2>
+                    <p>Choose a subject forum, join the discussion and exchange questions, explanations and discoveries.</p>
                   </div>
                   <div className="community-live-grid">
                     {communityGroups.map(group => {
@@ -2476,10 +2478,16 @@ function App() {
                   <section className="community-discussion-section">
                     <div className="community-discussion-heading">
                       <div>
-                        <span className="eyebrow">GROUP DISCUSSION</span>
+                        <span className="eyebrow">SUBJECT FORUM</span>
                         <h2>{selectedGroup.name}</h2>
                       </div>
                       <span className="community-member-state">{communityMemberships.includes(selectedGroup.id) ? 'Member' : 'Previewing group'}</span>
+                    </div>
+
+                    <div className="community-forum-search">
+                      <label htmlFor="community-forum-search">Search this forum</label>
+                      <input id="community-forum-search" type="search" value={communitySearch} onChange={event => setCommunitySearch(event.target.value)} placeholder="Search questions, discoveries or learner names…" />
+                      <span>{groupPosts.length} {groupPosts.length === 1 ? 'discussion' : 'discussions'} found</span>
                     </div>
 
                     {communityMemberships.includes(selectedGroup.id) ? (
