@@ -2960,3 +2960,35 @@ button:active:not(:disabled), .primary-button:active:not(:disabled), .secondary-
   outline: 2px solid #72e6ff;
   outline-offset: 2px;
 }
+
+
+/* Searchable subject-forum discussions. */
+.community-forum-search {
+  display: grid;
+  gap: 8px;
+  margin: 18px 0 8px;
+}
+.community-forum-search label {
+  color: #eee8ff;
+  font-weight: 700;
+}
+.community-forum-search input {
+  width: 100%;
+  min-width: 0;
+  padding: 13px 15px;
+  border: 1px solid rgba(190, 170, 255, .3);
+  border-radius: 12px;
+  outline: none;
+  color: #f7f3ff;
+  background: #100d22;
+  font: inherit;
+}
+.community-forum-search input:focus-visible {
+  border-color: #72e6ff;
+  outline: 2px solid rgba(114, 230, 255, .25);
+  outline-offset: 2px;
+}
+.community-forum-search span {
+  color: #9d94b9;
+  font-size: .82rem;
+}
