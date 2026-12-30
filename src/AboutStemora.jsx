@@ -8,7 +8,7 @@ export default function AboutStemora({ onBack }) {
         <span className="eyebrow">THE STORY BEHIND THE UNIVERSE</span>
         <h1>Every learning universe begins with a question.</h1>
         <p className="about-lead">What if learners in Kenya had a study space built around their curriculum, their curiosity and their ambitions?</p>
-        <div className="about-founder"><span>FOUNDED BY</span><strong>Orioki IV</strong><small>Founder &amp; Creator · STEMORA ACADEMY</small></div>
+        <div className="about-founder"><span>FOUNDED BY</span><strong>Orioki Ivy</strong><small>Founder &amp; Creator · STEMORA ACADEMY</small></div>
       </header>
       <section className="about-story-grid">
         <article><span className="about-number">01</span><h2>The question</h2><p>STEMORA began with a simple observation: learners need more than a list of topics. They need a place to organise their learning, practise ideas, track progress and learn alongside others. The goal was to create a learning platform shaped around Kenya’s Competency-Based Education journey.</p></article>
@@ -17,7 +17,7 @@ export default function AboutStemora({ onBack }) {
         <article><span className="about-number">04</span><h2>The launch</h2><p>On 29 December 2026, STEMORA ACADEMY reached its official launch milestone. It was not the end of the journey. It was the beginning of a bigger commitment to keep learning, listening, testing and improving.</p></article>
       </section>
       <section className="about-values"><span className="eyebrow">OUR PROMISE</span><h2>Learn. Create. Share. Excel.</h2><p>We want every learner to feel that curiosity has a place here. STEMORA is being built to support independent learning, thoughtful collaboration and confidence through practice—not to promise instant results or replace teachers.</p></section>
-      <footer className="about-footer"><strong>STEMORA ACADEMY</strong><span>Created with curiosity and a belief in what learners can build.</span><span>Orioki IV · Founder &amp; Creator</span></footer>
+      <footer className="about-footer"><strong>STEMORA ACADEMY</strong><span>Created with curiosity and a belief in what learners can build.</span><span>Orioki Ivy · Founder &amp; Creator</span></footer>
     </main>
   )
 }
