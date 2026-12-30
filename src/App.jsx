@@ -8,6 +8,7 @@ import RevisionStudio from './RevisionStudio'
 import PracticeLab from './PracticeLab'
 import MasteryDashboard from './MasteryDashboard'
 import LearnSpace from './LearnSpace'
+import FounderPage from './FounderPage'
 import './App.css'
 
 
@@ -1041,6 +1042,7 @@ function App() {
           <button onClick={() => navigate('create')}>Create</button>
           <button onClick={() => navigate('community')}>Community</button>
           <button onClick={() => navigate('tertiary')}>University</button>
+          <button onClick={() => navigate('founder')}>Founder story</button>
         </nav>
 
         {authUser ? (
@@ -1087,6 +1089,7 @@ function App() {
             <button onClick={() => navigate('community')}>Community</button>
             <button onClick={() => navigate('create')}>Create</button>
             <button onClick={() => navigate('tertiary')}>University</button>
+            <button onClick={() => navigate('founder')}>Our story</button>
           </div>
 
           <button
@@ -2703,6 +2706,11 @@ function App() {
   if (screen === 'subject') return SubjectScreen()
   if (screen === 'create') return CreateScreen()
   if (screen === 'community') return CommunityScreen()
+  if (screen === 'founder') return (
+    <PageShell screen={screen} header={Header()}>
+      <FounderPage onBack={() => navigate('welcome')} />
+    </PageShell>
+  )
   if (screen === 'gateway') return GatewayScreen()
 
   if (screen === 'signup' || screen === 'signin') {
