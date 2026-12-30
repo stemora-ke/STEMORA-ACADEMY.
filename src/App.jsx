@@ -2437,7 +2437,7 @@ function App() {
                           <h3>{group.name}</h3>
                           <p>{group.description}</p>
                           <div className="community-live-actions">
-                            <button className="secondary-button" onClick={() => setSelectedCommunityGroup(group.id)}>Open group</button>
+                            <button className="secondary-button" onClick={() => { setSelectedCommunityGroup(group.id); setCommunitySearch('') }}>Open group</button>
                             {joined
                               ? <button className="quiet-button" onClick={() => leaveCommunityGroup(group.id)}>Leave</button>
                               : <button className="primary-button" onClick={() => joinCommunityGroup(group.id)}>Join group</button>}
@@ -2526,7 +2526,7 @@ function App() {
                             ) : <button className="community-report-link" onClick={() => setReportingPost(post.id)}>Report post</button>
                           )}
                         </article>
-                      )) : <div className="community-empty-state">No posts here yet. A thoughtful first question can get the conversation started.</div>}
+                      )) : <div className="community-empty-state">{communitySearch.trim() ? 'No discussions match that search. Try another word or clear the search field.' : 'No posts here yet. A thoughtful first question can get the conversation started.'}</div>}
                     </div>
                   </section>
                 )}
