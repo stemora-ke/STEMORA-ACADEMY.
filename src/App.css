@@ -2907,3 +2907,40 @@ button:active:not(:disabled), .primary-button:active:not(:disabled), .secondary-
   .character-profile { border-radius: 18px; }
   .character-portrait { border-radius: 16px; }
 }
+
+
+/* Accessible password visibility control for sign-up and sign-in. */
+.password-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+.password-input-wrap input { padding-right: 76px; }
+.password-visibility-toggle {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 38px;
+  min-width: 38px;
+  min-height: 34px;
+  padding: 6px 9px;
+  border: 1px solid rgba(185, 154, 255, .28);
+  border-radius: 9px;
+  background: rgba(155, 123, 255, .12);
+  color: #d8c5ff;
+  cursor: pointer;
+}
+.password-visibility-toggle svg {
+  display: block;
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.password-visibility-toggle:hover { background: rgba(155, 123, 255, .22); }
+.password-visibility-toggle:focus-visible { outline: 2px solid #72e6ff; outline-offset: 2px; }
