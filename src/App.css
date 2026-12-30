@@ -2916,3 +2916,38 @@ button:active:not(:disabled), .primary-button:active:not(:disabled), .secondary-
   overflow-x: clip;
   overflow-y: visible;
 }
+
+
+/* Accessible password visibility control for sign-up and sign-in. */
+.password-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+.password-input-wrap input {
+  padding-right: 76px;
+}
+.password-visibility-toggle {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  min-width: 54px;
+  min-height: 34px;
+  padding: 6px 9px;
+  border: 1px solid rgba(185, 154, 255, .28);
+  border-radius: 9px;
+  background: rgba(155, 123, 255, .12);
+  color: #d8c5ff;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.password-visibility-toggle:hover {
+  background: rgba(155, 123, 255, .22);
+}
+.password-visibility-toggle:focus-visible {
+  outline: 2px solid #72e6ff;
+  outline-offset: 2px;
+}
