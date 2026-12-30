@@ -2,7 +2,7 @@ import './FounderPage.css'
 
 export default function FounderPage({ onBack }) {
   return (
-    <main className="founder-page">
+    <section className="founder-page">
       <button className="secondary-button founder-back" onClick={onBack}>← Back to STEMORA</button>
 
       <section className="founder-hero">
@@ -71,6 +71,6 @@ export default function FounderPage({ onBack }) {
         <span>Founded by Orioki Ivy · Founder &amp; Creator</span>
         <span>Learn. Create. Share. Excel.</span>
       </footer>
-    </main>
+    </section>
   )
 }
