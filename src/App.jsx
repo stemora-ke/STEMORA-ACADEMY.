@@ -1,13 +1,14 @@
 
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { supabase } from './lib/supabase'
 import { curriculumData } from './curriculumData'
 import { curriculumCatalog } from './curriculumCatalog'
 import { getDailyQuote } from './dailyQuotes'
-import RevisionStudio from './RevisionStudio'
-import PracticeLab from './PracticeLab'
-import MasteryDashboard from './MasteryDashboard'
-import LearnSpace from './LearnSpace'
+const RevisionStudio = lazy(() => import('./RevisionStudio'))
+const PracticeLab = lazy(() => import('./PracticeLab'))
+const MasteryDashboard = lazy(() => import('./MasteryDashboard'))
+const LearnSpace = lazy(() => import('./LearnSpace'))
+import FounderPage from './FounderPage'
 import './App.css'
 
 
@@ -489,6 +490,23 @@ function CharacterFigure({ variant = 'nova', className = '' }) {
     </svg>
   )
 }
+function PageShell({ children, screen, header }) {
+  return (
+    <div className={`cosmic-world cosmic-${screen}`}>
+      <a className="skip-link" href="#main-content">Skip to main content</a>
+      {header}
+      <main id="main-content" className="world-content" tabIndex={-1}>
+        {children}
+      </main>
+      <footer className="world-footer">
+        <span>✦ STEMORA ACADEMY</span>
+        <span>LEARN. CREATE. SHARE. EXCEL.</span>
+        <span>MADE FOR CURIOUS MINDS</span>
+      </footer>
+    </div>
+  )
+}
+
 function App() {
   const [screen, setScreen] = useState('intro')
   const [division, setDivision] = useState('')
@@ -505,6 +523,7 @@ function App() {
   const [displayName, setDisplayName] = useState('')
   const [authEmail, setAuthEmail] = useState('')
   const [authPassword, setAuthPassword] = useState('')
+  const [passwordVisible, setPasswordVisible] = useState(false)
   const [soloDivision, setSoloDivision] = useState(division || 'Junior School')
   const [soloGrade, setSoloGrade] = useState(grade || (division === 'Senior School' ? 'Grade 10' : 'Grade 7'))
   const [soloSubject, setSoloSubject] = useState(subject?.name || (division === 'Senior School' ? 'Biology' : 'Mathematics'))
@@ -527,12 +546,16 @@ function App() {
   const [communityGroups, setCommunityGroups] = useState([])
   const [communityMemberships, setCommunityMemberships] = useState([])
   const [communityPosts, setCommunityPosts] = useState([])
+  const [communityReplies, setCommunityReplies] = useState([])
+  const [communityRepliesAvailable, setCommunityRepliesAvailable] = useState(false)
+  const [communityReplyDrafts, setCommunityReplyDrafts] = useState({})
   const [communityLoading, setCommunityLoading] = useState(false)
   const [communityError, setCommunityError] = useState('')
   const [communityFeedback, setCommunityFeedback] = useState('')
   const [isCommunityModerator, setIsCommunityModerator] = useState(false)
   const [communityReports, setCommunityReports] = useState([])
   const [communityDraft, setCommunityDraft] = useState('')
+  const [communitySearch, setCommunitySearch] = useState('')
   const [selectedCommunityGroup, setSelectedCommunityGroup] = useState('biology-circle')
   const [reportingPost, setReportingPost] = useState('')
   const [reportReason, setReportReason] = useState('Unkind or bullying')
@@ -543,11 +566,12 @@ function App() {
     async function loadCommunity() {
       setCommunityLoading(true)
       setCommunityError('')
-      const [groupsResult, membershipsResult, postsResult, moderatorResult] = await Promise.all([
+      const [groupsResult, membershipsResult, postsResult, moderatorResult, repliesResult] = await Promise.all([
         supabase.from('community_groups').select('*').order('name'),
         supabase.from('community_memberships').select('group_id').eq('learner_id', authUser.id),
         supabase.from('community_posts').select('*').eq('status', 'visible').order('created_at', { ascending: false }).limit(80),
         supabase.from('community_moderators').select('learner_id').eq('learner_id', authUser.id).maybeSingle(),
+        supabase.from('community_replies').select('*').order('created_at', { ascending: true }).limit(300),
       ])
       if (!active) return
       const error = groupsResult.error || membershipsResult.error || postsResult.error
@@ -557,6 +581,8 @@ function App() {
         setCommunityGroups(groupsResult.data || [])
         setCommunityMemberships((membershipsResult.data || []).map(row => row.group_id))
         setCommunityPosts(postsResult.data || [])
+        setCommunityRepliesAvailable(!repliesResult.error)
+        setCommunityReplies(repliesResult.data || [])
         const moderator = Boolean(moderatorResult.data?.learner_id)
         setIsCommunityModerator(moderator)
         if (moderator) {
@@ -737,7 +763,10 @@ function App() {
     const { data, error } = await supabase.auth.signUp({
       email: authEmail.trim(),
       password: authPassword,
-      options: { data: { display_name: displayName.trim() } }
+      options: {
+        data: { display_name: displayName.trim() },
+        emailRedirectTo: window.location.origin,
+      }
     })
     setAuthBusy(false)
     if (error) {
@@ -1019,6 +1048,7 @@ function App() {
           <button onClick={() => navigate('create')}>Create</button>
           <button onClick={() => navigate('community')}>Community</button>
           <button onClick={() => navigate('tertiary')}>University</button>
+          <button onClick={() => navigate('founder')}>Founder story</button>
         </nav>
 
         {authUser ? (
@@ -1032,25 +1062,6 @@ function App() {
           </button>
         )}
       </header>
-    )
-  }
-
-  function PageShell({ children }) {
-    return (
-      <div className={`cosmic-world cosmic-${screen}`}>
-        <a className="skip-link" href="#main-content">Skip to main content</a>
-        <Header />
-
-        <main id="main-content" className="world-content" tabIndex={-1}>
-          {children}
-        </main>
-
-        <footer className="world-footer">
-          <span>✦ STEMORA ACADEMY</span>
-          <span>LEARN. CREATE. SHARE. EXCEL.</span>
-          <span>MADE FOR CURIOUS MINDS</span>
-        </footer>
-      </div>
     )
   }
 
@@ -1084,6 +1095,7 @@ function App() {
             <button onClick={() => navigate('community')}>Community</button>
             <button onClick={() => navigate('create')}>Create</button>
             <button onClick={() => navigate('tertiary')}>University</button>
+            <button onClick={() => navigate('founder')}>Our story</button>
           </div>
 
           <button
@@ -1316,7 +1328,7 @@ function App() {
     ]
 
     return (
-      <PageShell>
+      <PageShell screen={screen} header={Header()}>
         <div className="page-intro">
           <span className="eyebrow">THE STEMORA UNIVERSE</span>
           <h1>There is so much <span>to discover.</span></h1>
@@ -1400,7 +1412,7 @@ function App() {
 
   function CurriculumScreen() {
     return (
-      <PageShell>
+      <PageShell screen={screen} header={Header()}>
         {authUser?.id && <section className="daily-quote-card daily-quote-welcome">
           <span className="daily-quote-kicker">✦ YOUR DAILY STUDY THOUGHT</span>
           <blockquote>“{getDailyQuote()}”</blockquote>
@@ -1456,7 +1468,7 @@ function App() {
 
   function TertiaryScreen() {
     return (
-      <PageShell>
+      <PageShell screen={screen} header={Header()}>
         <div className="page-intro">
           <span className="eyebrow">STEMORA · BEYOND SECONDARY SCHOOL</span>
           <h1>Welcome to the <span>academic world.</span></h1>
@@ -1513,7 +1525,7 @@ function App() {
 
   function GradesScreen() {
     return (
-      <PageShell>
+      <PageShell screen={screen} header={Header()}>
         <BackButton destination="curriculum" />
 
         <div className="page-intro">
@@ -1544,7 +1556,7 @@ function App() {
 
   function SubjectsScreen() {
     return (
-      <PageShell>
+      <PageShell screen={screen} header={Header()}>
         <BackButton destination="grades" />
 
         <div className="page-intro">
@@ -1579,7 +1591,7 @@ function App() {
 
 
   function SubjectScreen() {
-    if (!subject) return <CurriculumScreen />
+    if (!subject) return CurriculumScreen()
 
     const divisionKey =
       division === 'Junior School' ? 'junior' : 'senior'
@@ -1610,7 +1622,7 @@ function App() {
       )
 
     return (
-      <PageShell>
+      <PageShell screen={screen} header={Header()}>
         <BackButton destination="subjects" />
 
         <section
@@ -1938,33 +1950,41 @@ function App() {
       }
     }
 
-    if (screen === 'mastery') return <MasteryDashboard
-      division={soloDivision}
-      grade={soloGrade}
-      subject={soloSubject}
-      topicItems={topicItems}
-      topicProgress={soloTopicProgress}
-      sessions={soloSessions}
-      planTasks={soloPlanTasks}
-      authUser={authUser}
-      onBack={() => navigate('solo')}
-      onOpenRevision={() => navigate('revision')}
-      onOpenPractice={() => navigate('practice')}
-    />
+    if (screen === 'mastery') return (
+      <Suspense fallback={<div className="feature-loading" role="status">Loading your mastery dashboard…</div>}>
+        <MasteryDashboard
+          division={soloDivision}
+          grade={soloGrade}
+          subject={soloSubject}
+          topicItems={topicItems}
+          topicProgress={soloTopicProgress}
+          sessions={soloSessions}
+          planTasks={soloPlanTasks}
+          authUser={authUser}
+          onBack={() => navigate('solo')}
+          onOpenRevision={() => navigate('revision')}
+          onOpenPractice={() => navigate('practice')}
+        />
+      </Suspense>
+    )
 
-    if (screen === 'learn') return <LearnSpace
-      division={soloDivision}
-      grade={soloGrade}
-      subject={soloSubject}
-      topicItems={topicItems}
-      topicProgress={soloTopicProgress}
-      authUser={authUser}
-      onBack={() => navigate('solo')}
-      onMarkComplete={handleTopicToggle}
-    />
+    if (screen === 'learn') return (
+      <Suspense fallback={<div className="feature-loading" role="status">Opening Learn Space…</div>}>
+        <LearnSpace
+          division={soloDivision}
+          grade={soloGrade}
+          subject={soloSubject}
+          topicItems={topicItems}
+          topicProgress={soloTopicProgress}
+          authUser={authUser}
+          onBack={() => navigate('solo')}
+          onMarkComplete={handleTopicToggle}
+        />
+      </Suspense>
+    )
 
     return (
-      <PageShell>
+      <PageShell screen={screen} header={Header()}>
         <div className="solo-study-page" style={{ '--solo-accent': subjectAccent }}>
           <div className="solo-study-heading">
             <div>
@@ -2263,7 +2283,7 @@ function App() {
     ]
 
     return (
-      <PageShell>
+      <PageShell screen={screen} header={Header()}>
         <div className="page-intro">
           <span className="eyebrow">CREATOR STUDIO</span>
           <h1>Imagine it. <span>Make it.</span></h1>
@@ -2313,6 +2333,17 @@ function App() {
     else setCommunityPosts(data || [])
   }
 
+  async function refreshCommunityReplies() {
+    const { data, error } = await supabase.from('community_replies').select('*').order('created_at', { ascending: true }).limit(300)
+    if (error) {
+      setCommunityRepliesAvailable(false)
+      setCommunityReplies([])
+    } else {
+      setCommunityRepliesAvailable(true)
+      setCommunityReplies(data || [])
+    }
+  }
+
   async function joinCommunityGroup(groupId) {
     if (!authUser?.id) return navigate('signin')
     setCommunityFeedback('')
@@ -2355,12 +2386,37 @@ function App() {
     }
   }
 
-  async function submitCommunityReport(postId) {
+  async function publishCommunityReply(event, postId) {
+    event.preventDefault()
+    const content = (communityReplyDrafts[postId] || '').trim()
+    if (!content || !authUser?.id || !communityMemberships.includes(selectedCommunityGroup)) return
+    const { error } = await supabase.from('community_replies').insert({ post_id: postId, author_id: authUser.id, content })
+    if (error) {
+      setCommunityFeedback('Replies are not available yet. The forum database migration must be installed first.')
+      return
+    }
+    setCommunityReplyDrafts(current => ({ ...current, [postId]: '' }))
+    setCommunityFeedback('Your reply has been added to the discussion.')
+    await refreshCommunityReplies()
+  }
+
+  async function hideCommunityReply(replyId) {
+    const { error } = await supabase.from('community_replies').update({ status: 'hidden' }).eq('id', replyId)
+    if (error) {
+      setCommunityError('This reply could not be hidden. Check moderator permissions or try again.')
+      return
+    }
+    setCommunityReplies(current => current.map(reply => reply.id === replyId ? { ...reply, status: 'hidden' } : reply))
+    setCommunityFeedback('Reply hidden from the discussion.')
+  }
+
+  async function submitCommunityReport(postId, details = null) {
     if (!authUser?.id) return
     const { error } = await supabase.from('community_reports').insert({
       reporter_id: authUser.id,
       post_id: postId,
       reason: reportReason,
+      details,
     })
     if (error && error.code !== '23505') setCommunityError(error.message)
     else {
@@ -2382,9 +2438,10 @@ function App() {
 
   function CommunityScreen() {
     const selectedGroup = communityGroups.find(group => group.id === selectedCommunityGroup)
-    const groupPosts = communityPosts.filter(post => post.group_id === selectedCommunityGroup)
+    const searchTerm = communitySearch.trim().toLocaleLowerCase()
+    const groupPosts = communityPosts.filter(post => post.group_id === selectedCommunityGroup).filter(post => !searchTerm || `${post.author_display_name || ''} ${post.content || ''} ${communityReplies.filter(reply => reply.post_id === post.id).map(reply => reply.content).join(' ')}`.toLocaleLowerCase().includes(searchTerm))
     return (
-      <PageShell>
+      <PageShell screen={screen} header={Header()}>
         <div className="page-intro">
           <span className="eyebrow">THE STEMORA COMMUNITY</span>
           <h1>Curiosity brings us <span>together.</span></h1>
@@ -2421,8 +2478,8 @@ function App() {
                 <section className="community-groups-section">
                   <div className="section-heading">
                     <span className="eyebrow">FIND YOUR CIRCLE</span>
-                    <h2>Subject <span>groups.</span></h2>
-                    <p>Join a group to read and share posts in that learning space.</p>
+                    <h2>Subject <span>forums.</span></h2>
+                    <p>Choose a subject forum, join the discussion and exchange questions, explanations and discoveries.</p>
                   </div>
                   <div className="community-live-grid">
                     {communityGroups.map(group => {
@@ -2433,7 +2490,7 @@ function App() {
                           <h3>{group.name}</h3>
                           <p>{group.description}</p>
                           <div className="community-live-actions">
-                            <button className="secondary-button" onClick={() => setSelectedCommunityGroup(group.id)}>Open group</button>
+                            <button className="secondary-button" onClick={() => { setSelectedCommunityGroup(group.id); setCommunitySearch('') }}>Open group</button>
                             {joined
                               ? <button className="quiet-button" onClick={() => leaveCommunityGroup(group.id)}>Leave</button>
                               : <button className="primary-button" onClick={() => joinCommunityGroup(group.id)}>Join group</button>}
@@ -2474,10 +2531,16 @@ function App() {
                   <section className="community-discussion-section">
                     <div className="community-discussion-heading">
                       <div>
-                        <span className="eyebrow">GROUP DISCUSSION</span>
+                        <span className="eyebrow">SUBJECT FORUM</span>
                         <h2>{selectedGroup.name}</h2>
                       </div>
                       <span className="community-member-state">{communityMemberships.includes(selectedGroup.id) ? 'Member' : 'Previewing group'}</span>
+                    </div>
+
+                    <div className="community-forum-search">
+                      <label htmlFor="community-forum-search">Search this forum</label>
+                      <input id="community-forum-search" type="search" value={communitySearch} onChange={event => setCommunitySearch(event.target.value)} placeholder="Search questions, discoveries or learner names…" />
+                      <span>{groupPosts.length} {groupPosts.length === 1 ? 'discussion' : 'discussions'} found</span>
                     </div>
 
                     {communityMemberships.includes(selectedGroup.id) ? (
@@ -2494,13 +2557,32 @@ function App() {
                     )}
 
                     <div className="community-post-list">
-                      {groupPosts.length ? groupPosts.map(post => (
+                      {groupPosts.length ? groupPosts.map(post => {
+                        const replies = communityReplies.filter(reply => reply.post_id === post.id && reply.status === 'visible')
+                        return (
                         <article className="community-post-card" key={post.id}>
                           <div className="community-post-meta">
                             <strong>{post.author_display_name || 'Learner'}</strong>
                             <span>{new Date(post.created_at).toLocaleString()}</span>
                           </div>
                           <p>{post.content}</p>
+                          <section className="community-replies" aria-label={`Replies to ${post.author_display_name || 'learner'}’s discussion`}>
+                            <div className="community-replies-heading"><strong>{replies.length} {replies.length === 1 ? 'reply' : 'replies'}</strong><span>Keep it helpful and respectful.</span></div>
+                            {replies.map(reply => (
+                              <article className="community-reply-card" key={reply.id}>
+                                <div className="community-post-meta"><strong>{reply.author_display_name || 'Learner'}</strong><span>{new Date(reply.created_at).toLocaleString()}</span></div>
+                                <p>{reply.content}</p>
+                                {(reply.author_id === authUser.id || isCommunityModerator) && <button className="community-report-link" onClick={() => hideCommunityReply(reply.id)}>Hide reply</button>}
+                              </article>
+                            ))}
+                            {communityMemberships.includes(selectedGroup.id) && communityRepliesAvailable ? (
+                              <form className="community-reply-form" onSubmit={event => publishCommunityReply(event, post.id)}>
+                                <label htmlFor={`community-reply-${post.id}`}>Add a reply</label>
+                                <textarea id={`community-reply-${post.id}`} value={communityReplyDrafts[post.id] || ''} onChange={event => setCommunityReplyDrafts(current => ({ ...current, [post.id]: event.target.value }))} rows={2} maxLength={1000} placeholder="Share an explanation or ask a follow-up question…" />
+                                <button className="secondary-button" type="submit" disabled={!(communityReplyDrafts[post.id] || '').trim()}>Reply</button>
+                              </form>
+                            ) : !communityRepliesAvailable ? <p className="community-replies-pending">Threaded replies are being prepared and will appear after the forum database update.</p> : null}
+                          </section>
                           {post.author_id !== authUser.id && (
                             reportingPost === post.id ? (
                               <div className="community-report-form">
@@ -2516,7 +2598,8 @@ function App() {
                             ) : <button className="community-report-link" onClick={() => setReportingPost(post.id)}>Report post</button>
                           )}
                         </article>
-                      )) : <div className="community-empty-state">No posts here yet. A thoughtful first question can get the conversation started.</div>}
+                        )
+                      }) : <div className="community-empty-state">{communitySearch.trim() ? 'No discussions match that search. Try another word or clear the search field.' : 'No posts here yet. A thoughtful first question can get the conversation started.'}</div>}
                     </div>
                   </section>
                 )}
@@ -2529,7 +2612,7 @@ function App() {
           <span>🛡️</span>
           <div>
             <strong>Community safety comes first.</strong>
-            <p>Posts can be reported. Keep personal contact details, exact locations and private information out of public posts. Direct messaging and open calls are not part of this first release.</p>
+            <p>Posts can be reported, but this community is still in a supervised pilot and reports may not receive an immediate response until moderator coverage is established. Keep personal contact details, exact locations and private information out of public posts. Direct messaging and open calls are not part of this first release.</p>
           </div>
         </div>
         <BackButton destination="welcome">← Back to homepage</BackButton>
@@ -2539,7 +2622,7 @@ function App() {
 
   function GatewayScreen() {
     return (
-      <PageShell>
+      <PageShell screen={screen} header={Header()}>
         <div className="gateway-panel">
           <div className="gateway-mascot"><CharacterFigure variant="nova" /></div>
           <span className="eyebrow">YOUR NEXT ADVENTURE</span>
@@ -2581,8 +2664,7 @@ function App() {
   function AccountScreen() {
     const signup = screen === 'signup'
 
-    return (
-      <PageShell>
+    return PageShell({ children: (
         <div className="gateway-panel account-panel">
           <div className="gateway-mascot"><CharacterFigure variant="ivy" /></div>
           <span className="eyebrow">STEMORA LEARNER ACCOUNTS</span>
@@ -2619,11 +2701,26 @@ function App() {
               </label>
               <label>
                 Password
-                <input type="password" value={authPassword}
-                  onChange={event => setAuthPassword(event.target.value)}
-                  placeholder={signup ? 'At least 8 characters' : 'Enter your password'}
-                  autoComplete={signup ? 'new-password' : 'current-password'}
-                  minLength={signup ? 8 : undefined} required />
+                <span className="password-input-wrap">
+                  <input type={passwordVisible ? 'text' : 'password'} value={authPassword}
+                    onChange={event => setAuthPassword(event.target.value)}
+                    placeholder={signup ? 'At least 8 characters' : 'Enter your password'}
+                    autoComplete={signup ? 'new-password' : 'current-password'}
+                    minLength={signup ? 8 : undefined} required />
+                  <button
+                    className="password-visibility-toggle"
+                    type="button"
+                    onClick={() => setPasswordVisible(visible => !visible)}
+                    aria-label={passwordVisible ? 'Hide password' : 'Show password'}
+                    aria-pressed={passwordVisible}
+                  >
+                    <svg aria-hidden="true" viewBox="0 0 24 24" focusable="false">
+                      <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z" />
+                      <circle cx="12" cy="12" r="3" />
+                      {passwordVisible && <path d="M4 20 20 4" />}
+                    </svg>
+                  </button>
+                </span>
               </label>
               {authError && <p className="account-feedback account-error" role="alert">{authError}</p>}
               {authMessage && <p className="account-feedback account-success" role="status">{authMessage}</p>}
@@ -2644,49 +2741,57 @@ function App() {
               }}>{signup ? 'Sign in' : 'Create an account'}</button>
             </p>
           )}
-          <BackButton destination="gateway">← Back to options</BackButton>
+          {BackButton({ destination: 'gateway', children: '← Back to options' })}
         </div>
-      </PageShell>
-    )
+      ) })
   }
 
   // Application screen routing
-  if (screen === 'intro') return <IntroScreen />
-  if (screen === 'welcome') return <WelcomeScreen />
-  if (screen === 'discover') return <DiscoverScreen />
-  if (screen === 'curriculum') return <CurriculumScreen />
-  if (screen === 'solo') return <SoloStudyScreen />
-  if (screen === 'mastery') return <SoloStudyScreen />
-  if (screen === 'learn') return <SoloStudyScreen />
+  if (screen === 'intro') return IntroScreen()
+  if (screen === 'welcome') return WelcomeScreen()
+  if (screen === 'discover') return DiscoverScreen()
+  if (screen === 'curriculum') return CurriculumScreen()
+  if (screen === 'solo') return SoloStudyScreen()
+  if (screen === 'mastery') return SoloStudyScreen()
+  if (screen === 'learn') return SoloStudyScreen()
   if (screen === 'practice') return (
-    <PageShell>
-      <PracticeLab division={soloDivision} grade={soloGrade} subject={soloSubject} authUser={authUser} onBack={() => navigate('solo')} />
+    <PageShell screen={screen} header={Header()}>
+      <Suspense fallback={<div className="feature-loading" role="status">Loading Practice Lab…</div>}>
+        <PracticeLab division={soloDivision} grade={soloGrade} subject={soloSubject} authUser={authUser} onBack={() => navigate('solo')} />
+      </Suspense>
     </PageShell>
   )
   if (screen === 'revision') return (
-    <PageShell>
-      <RevisionStudio
-        division={soloDivision}
-        grade={soloGrade}
-        subject={soloSubject}
-        authUser={authUser}
-        onBack={() => navigate('solo')}
-      />
+    <PageShell screen={screen} header={Header()}>
+      <Suspense fallback={<div className="feature-loading" role="status">Loading Revision Studio…</div>}>
+        <RevisionStudio
+          division={soloDivision}
+          grade={soloGrade}
+          subject={soloSubject}
+          authUser={authUser}
+          onBack={() => navigate('solo')}
+        />
+      </Suspense>
     </PageShell>
   )
-  if (screen === 'tertiary') return <TertiaryScreen />
-  if (screen === 'grades') return <GradesScreen />
-  if (screen === 'subjects') return <SubjectsScreen />
-  if (screen === 'subject') return <SubjectScreen />
-  if (screen === 'create') return <CreateScreen />
-  if (screen === 'community') return <CommunityScreen />
-  if (screen === 'gateway') return <GatewayScreen />
+  if (screen === 'tertiary') return TertiaryScreen()
+  if (screen === 'grades') return GradesScreen()
+  if (screen === 'subjects') return SubjectsScreen()
+  if (screen === 'subject') return SubjectScreen()
+  if (screen === 'create') return CreateScreen()
+  if (screen === 'community') return CommunityScreen()
+  if (screen === 'founder') return (
+    <PageShell screen={screen} header={Header()}>
+      <FounderPage onBack={() => navigate('welcome')} />
+    </PageShell>
+  )
+  if (screen === 'gateway') return GatewayScreen()
 
   if (screen === 'signup' || screen === 'signin') {
-    return <AccountScreen />
+    return AccountScreen()
   }
 
-  return <WelcomeScreen />
+  return WelcomeScreen()
 }
 
 export default App
