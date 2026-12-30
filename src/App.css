@@ -1788,6 +1788,8 @@ a {
   background: rgba(8, 10, 28, .8);
   color: #f7f2ff;
   font: inherit;
+  font-size: 16px;
+  scroll-margin-block: 24px;
 }
 .account-form input:focus {
   border-color: #b58cff;
@@ -2906,4 +2908,11 @@ button:active:not(:disabled), .primary-button:active:not(:disabled), .secondary-
 @media (max-width: 640px) {
   .character-profile { border-radius: 18px; }
   .character-portrait { border-radius: 16px; }
+}
+
+
+/* Keep account pages scrollable when mobile keyboards open. */
+.cosmic-world {
+  overflow-x: clip;
+  overflow-y: visible;
 }
