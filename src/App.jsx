@@ -522,6 +522,7 @@ function App() {
   const [displayName, setDisplayName] = useState('')
   const [authEmail, setAuthEmail] = useState('')
   const [authPassword, setAuthPassword] = useState('')
+  const [passwordVisible, setPasswordVisible] = useState(false)
   const [soloDivision, setSoloDivision] = useState(division || 'Junior School')
   const [soloGrade, setSoloGrade] = useState(grade || (division === 'Senior School' ? 'Grade 10' : 'Grade 7'))
   const [soloSubject, setSoloSubject] = useState(subject?.name || (division === 'Senior School' ? 'Biology' : 'Mathematics'))
@@ -2617,11 +2618,26 @@ function App() {
               </label>
               <label>
                 Password
-                <input type="password" value={authPassword}
-                  onChange={event => setAuthPassword(event.target.value)}
-                  placeholder={signup ? 'At least 8 characters' : 'Enter your password'}
-                  autoComplete={signup ? 'new-password' : 'current-password'}
-                  minLength={signup ? 8 : undefined} required />
+                <span className="password-input-wrap">
+                  <input type={passwordVisible ? 'text' : 'password'} value={authPassword}
+                    onChange={event => setAuthPassword(event.target.value)}
+                    placeholder={signup ? 'At least 8 characters' : 'Enter your password'}
+                    autoComplete={signup ? 'new-password' : 'current-password'}
+                    minLength={signup ? 8 : undefined} required />
+                  <button
+                    className="password-visibility-toggle"
+                    type="button"
+                    onClick={() => setPasswordVisible(visible => !visible)}
+                    aria-label={passwordVisible ? 'Hide password' : 'Show password'}
+                    aria-pressed={passwordVisible}
+                  >
+                    <svg aria-hidden="true" viewBox="0 0 24 24" focusable="false">
+                      <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z" />
+                      <circle cx="12" cy="12" r="3" />
+                      {passwordVisible && <path d="M4 20 20 4" />}
+                    </svg>
+                  </button>
+                </span>
               </label>
               {authError && <p className="account-feedback account-error" role="alert">{authError}</p>}
               {authMessage && <p className="account-feedback account-success" role="status">{authMessage}</p>}
