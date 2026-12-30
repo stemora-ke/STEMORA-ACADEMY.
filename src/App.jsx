@@ -546,6 +546,9 @@ function App() {
   const [communityGroups, setCommunityGroups] = useState([])
   const [communityMemberships, setCommunityMemberships] = useState([])
   const [communityPosts, setCommunityPosts] = useState([])
+  const [communityReplies, setCommunityReplies] = useState([])
+  const [communityRepliesAvailable, setCommunityRepliesAvailable] = useState(false)
+  const [communityReplyDrafts, setCommunityReplyDrafts] = useState({})
   const [communityLoading, setCommunityLoading] = useState(false)
   const [communityError, setCommunityError] = useState('')
   const [communityFeedback, setCommunityFeedback] = useState('')
@@ -568,6 +571,7 @@ function App() {
         supabase.from('community_memberships').select('group_id').eq('learner_id', authUser.id),
         supabase.from('community_posts').select('*').eq('status', 'visible').order('created_at', { ascending: false }).limit(80),
         supabase.from('community_moderators').select('learner_id').eq('learner_id', authUser.id).maybeSingle(),
+        supabase.from('community_replies').select('*').order('created_at', { ascending: true }).limit(300),
       ])
       if (!active) return
       const error = groupsResult.error || membershipsResult.error || postsResult.error
@@ -577,6 +581,8 @@ function App() {
         setCommunityGroups(groupsResult.data || [])
         setCommunityMemberships((membershipsResult.data || []).map(row => row.group_id))
         setCommunityPosts(postsResult.data || [])
+        setCommunityRepliesAvailable(!repliesResult.error)
+        setCommunityReplies(repliesResult.data || [])
         const moderator = Boolean(moderatorResult.data?.learner_id)
         setIsCommunityModerator(moderator)
         if (moderator) {
@@ -2319,6 +2325,17 @@ function App() {
     else setCommunityPosts(data || [])
   }
 
+  async function refreshCommunityReplies() {
+    const { data, error } = await supabase.from('community_replies').select('*').order('created_at', { ascending: true }).limit(300)
+    if (error) {
+      setCommunityRepliesAvailable(false)
+      setCommunityReplies([])
+    } else {
+      setCommunityRepliesAvailable(true)
+      setCommunityReplies(data || [])
+    }
+  }
+
   async function joinCommunityGroup(groupId) {
     if (!authUser?.id) return navigate('signin')
     setCommunityFeedback('')
@@ -2361,12 +2378,37 @@ function App() {
     }
   }
 
-  async function submitCommunityReport(postId) {
+  async function publishCommunityReply(event, postId) {
+    event.preventDefault()
+    const content = (communityReplyDrafts[postId] || '').trim()
+    if (!content || !authUser?.id || !communityMemberships.includes(selectedCommunityGroup)) return
+    const { error } = await supabase.from('community_replies').insert({ post_id: postId, author_id: authUser.id, content })
+    if (error) {
+      setCommunityFeedback('Replies are not available yet. The forum database migration must be installed first.')
+      return
+    }
+    setCommunityReplyDrafts(current => ({ ...current, [postId]: '' }))
+    setCommunityFeedback('Your reply has been added to the discussion.')
+    await refreshCommunityReplies()
+  }
+
+  async function hideCommunityReply(replyId) {
+    const { error } = await supabase.from('community_replies').update({ status: 'hidden' }).eq('id', replyId)
+    if (error) {
+      setCommunityError('This reply could not be hidden. Check moderator permissions or try again.')
+      return
+    }
+    setCommunityReplies(current => current.map(reply => reply.id === replyId ? { ...reply, status: 'hidden' } : reply))
+    setCommunityFeedback('Reply hidden from the discussion.')
+  }
+
+  async function submitCommunityReport(postId, details = null) {
     if (!authUser?.id) return
     const { error } = await supabase.from('community_reports').insert({
       reporter_id: authUser.id,
       post_id: postId,
       reason: reportReason,
+      details,
     })
     if (error && error.code !== '23505') setCommunityError(error.message)
     else {
@@ -2389,7 +2431,7 @@ function App() {
   function CommunityScreen() {
     const selectedGroup = communityGroups.find(group => group.id === selectedCommunityGroup)
     const searchTerm = communitySearch.trim().toLocaleLowerCase()
-    const groupPosts = communityPosts.filter(post => post.group_id === selectedCommunityGroup).filter(post => !searchTerm || `${post.author_display_name || ''} ${post.content || ''}`.toLocaleLowerCase().includes(searchTerm))
+    const groupPosts = communityPosts.filter(post => post.group_id === selectedCommunityGroup).filter(post => !searchTerm || `${post.author_display_name || ''} ${post.content || ''} ${communityReplies.filter(reply => reply.post_id === post.id).map(reply => reply.content).join(' ')}`.toLocaleLowerCase().includes(searchTerm))
     return (
       <PageShell screen={screen} header={Header()}>
         <div className="page-intro">
@@ -2507,13 +2549,32 @@ function App() {
                     )}
 
                     <div className="community-post-list">
-                      {groupPosts.length ? groupPosts.map(post => (
+                      {groupPosts.length ? groupPosts.map(post => {
+                        const replies = communityReplies.filter(reply => reply.post_id === post.id && reply.status === 'visible')
+                        return (
                         <article className="community-post-card" key={post.id}>
                           <div className="community-post-meta">
                             <strong>{post.author_display_name || 'Learner'}</strong>
                             <span>{new Date(post.created_at).toLocaleString()}</span>
                           </div>
                           <p>{post.content}</p>
+                          <section className="community-replies" aria-label={`Replies to ${post.author_display_name || 'learner'}’s discussion`}>
+                            <div className="community-replies-heading"><strong>{replies.length} {replies.length === 1 ? 'reply' : 'replies'}</strong><span>Keep it helpful and respectful.</span></div>
+                            {replies.map(reply => (
+                              <article className="community-reply-card" key={reply.id}>
+                                <div className="community-post-meta"><strong>{reply.author_display_name || 'Learner'}</strong><span>{new Date(reply.created_at).toLocaleString()}</span></div>
+                                <p>{reply.content}</p>
+                                {(reply.author_id === authUser.id || isCommunityModerator) && <button className="community-report-link" onClick={() => hideCommunityReply(reply.id)}>Hide reply</button>}
+                              </article>
+                            ))}
+                            {communityMemberships.includes(selectedGroup.id) && communityRepliesAvailable ? (
+                              <form className="community-reply-form" onSubmit={event => publishCommunityReply(event, post.id)}>
+                                <label htmlFor={`community-reply-${post.id}`}>Add a reply</label>
+                                <textarea id={`community-reply-${post.id}`} value={communityReplyDrafts[post.id] || ''} onChange={event => setCommunityReplyDrafts(current => ({ ...current, [post.id]: event.target.value }))} rows={2} maxLength={1000} placeholder="Share an explanation or ask a follow-up question…" />
+                                <button className="secondary-button" type="submit" disabled={!(communityReplyDrafts[post.id] || '').trim()}>Reply</button>
+                              </form>
+                            ) : !communityRepliesAvailable ? <p className="community-replies-pending">Threaded replies are being prepared and will appear after the forum database update.</p> : null}
+                          </section>
                           {post.author_id !== authUser.id && (
                             reportingPost === post.id ? (
                               <div className="community-report-form">
@@ -2529,7 +2590,8 @@ function App() {
                             ) : <button className="community-report-link" onClick={() => setReportingPost(post.id)}>Report post</button>
                           )}
                         </article>
-                      )) : <div className="community-empty-state">{communitySearch.trim() ? 'No discussions match that search. Try another word or clear the search field.' : 'No posts here yet. A thoughtful first question can get the conversation started.'}</div>}
+                        )
+                      }) : <div className="community-empty-state">{communitySearch.trim() ? 'No discussions match that search. Try another word or clear the search field.' : 'No posts here yet. A thoughtful first question can get the conversation started.'}</div>}
                     </div>
                   </section>
                 )}
