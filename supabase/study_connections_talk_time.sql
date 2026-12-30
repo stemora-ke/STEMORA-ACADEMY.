@@ -142,7 +142,7 @@ using(learner_id=auth.uid());
 grant select,insert,update on public.study_connections to authenticated;
 grant select,insert on public.study_messages to authenticated;
 grant select,insert,update,delete on public.study_blocks to authenticated;
-grant select,insert on public.study_safety_reports to authenticated;
+grant select,insert,update on public.study_safety_reports to authenticated;
 grant select,insert,update on public.talk_time_events to authenticated;
 grant select,insert on public.talk_time_rsvps to authenticated;
 
