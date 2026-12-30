@@ -2,6 +2,8 @@
 -- Apply only to the TEST Supabase project. Do not run in production until reviewed.
 create extension if not exists pgcrypto;
 
+alter table public.profiles add column if not exists study_discoverable boolean not null default false;
+
 create table if not exists public.study_connections (
  id uuid primary key default gen_random_uuid(),
  requester_id uuid not null references auth.users(id) on delete cascade,
@@ -66,6 +68,7 @@ as $$
    and char_length(trim(coalesce(search_text,''))) >= 2
    and p.display_name ilike '%' || trim(search_text) || '%'
    and p.id <> auth.uid()
+   and p.study_discoverable = true
  order by p.display_name
  limit 20;
 $$;
