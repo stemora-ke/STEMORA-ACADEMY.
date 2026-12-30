@@ -97,7 +97,36 @@ export const supabase = {
   auth: {
     async getSession() {
       try {
-        const session = await getValidSession()
+        let session = readSession()
+        const callbackParams = new URLSearchParams(window.location.hash.replace(/^#/, ''))
+        const accessToken = callbackParams.get('access_token')
+        const refreshToken = callbackParams.get('refresh_token')
+        const callbackError = callbackParams.get('error_description') || callbackParams.get('error')
+
+        if (accessToken && refreshToken) {
+          const expiresIn = Number(callbackParams.get('expires_in')) || 3600
+          const user = await request('/auth/v1/user', { accessToken })
+          session = {
+            access_token: accessToken,
+            refresh_token: refreshToken,
+            token_type: callbackParams.get('token_type') || 'bearer',
+            expires_in: expiresIn,
+            expires_at: Math.floor(Date.now() / 1000) + expiresIn,
+            user,
+          }
+          saveSession(session)
+          window.history.replaceState({}, document.title, window.location.pathname + window.location.search)
+        } else if (callbackError) {
+          window.history.replaceState({}, document.title, window.location.pathname + window.location.search)
+          throw new Error(callbackError.replace(/\\+/g, ' '))
+        }
+
+        session = await getValidSession()
+        if (session?.access_token && !session.user) {
+          const user = await request('/auth/v1/user', { accessToken: session.access_token })
+          session = { ...session, user }
+          saveSession(session)
+        }
         return { data: { session }, error: null }
       } catch (error) {
         saveSession(null)
