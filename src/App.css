@@ -1780,6 +1780,8 @@ a {
 }
 .account-form input {
   width: 100%;
+  font-size: 16px;
+  scroll-margin-block: 24px;
   min-height: 47px;
   padding: 12px 14px;
   border: 1px solid rgba(190, 164, 255, .28);
@@ -2944,3 +2946,269 @@ button:active:not(:disabled), .primary-button:active:not(:disabled), .secondary-
 }
 .password-visibility-toggle:hover { background: rgba(155, 123, 255, .22); }
 .password-visibility-toggle:focus-visible { outline: 2px solid #72e6ff; outline-offset: 2px; }
+
+
+/* Keep account pages scrollable when mobile keyboards open. */
+.cosmic-world {
+  overflow-x: clip;
+  overflow-y: visible;
+}
+
+
+/* Accessible password visibility control for sign-up and sign-in. */
+.password-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+.password-input-wrap input {
+  padding-right: 76px;
+}
+.password-visibility-toggle {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 38px;
+  min-width: 38px;
+  min-height: 34px;
+  padding: 6px 9px;
+  border: 1px solid rgba(185, 154, 255, .28);
+  border-radius: 9px;
+  background: rgba(155, 123, 255, .12);
+  color: #d8c5ff;
+  cursor: pointer;
+}
+.password-visibility-toggle svg {
+  display: block;
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.password-visibility-toggle:hover {
+  background: rgba(155, 123, 255, .22);
+}
+.password-visibility-toggle:focus-visible {
+  outline: 2px solid #72e6ff;
+  outline-offset: 2px;
+}
+
+
+/* Searchable subject-forum discussions. */
+.community-forum-search {
+  display: grid;
+  gap: 8px;
+  margin: 18px 0 8px;
+}
+.community-forum-search label {
+  color: #eee8ff;
+  font-weight: 700;
+}
+.community-forum-search input {
+  width: 100%;
+  min-width: 0;
+  padding: 13px 15px;
+  border: 1px solid rgba(190, 170, 255, .3);
+  border-radius: 12px;
+  outline: none;
+  color: #f7f3ff;
+  background: #100d22;
+  font: inherit;
+}
+.community-forum-search input:focus-visible {
+  border-color: #72e6ff;
+  outline: 2px solid rgba(114, 230, 255, .25);
+  outline-offset: 2px;
+}
+.community-forum-search span {
+  color: #9d94b9;
+  font-size: .82rem;
+}
+
+
+/* Threaded subject-forum replies. */
+.community-replies {
+  display: grid;
+  gap: 12px;
+  margin-top: 20px;
+  padding: 16px;
+  border: 1px solid rgba(190, 170, 255, .16);
+  border-radius: 15px;
+  background: rgba(10, 12, 31, .48);
+}
+.community-replies-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: #e8ddff;
+}
+.community-replies-heading span,
+.community-replies-pending {
+  color: #aaa5c7;
+  font-size: .84rem;
+}
+.community-reply-card {
+  padding: 13px 15px;
+  border-left: 2px solid rgba(114, 230, 255, .55);
+  border-radius: 0 12px 12px 0;
+  background: rgba(167, 139, 250, .07);
+}
+.community-reply-card p {
+  margin: 8px 0;
+  color: #d7d1e9;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.community-reply-form {
+  display: grid;
+  gap: 9px;
+  padding-top: 10px;
+}
+.community-reply-form label {
+  color: #e7defa;
+  font-weight: 700;
+}
+.community-reply-form textarea {
+  width: 100%;
+  min-height: 68px;
+  resize: vertical;
+  padding: 12px 14px;
+  border: 1px solid rgba(190, 170, 255, .26);
+  border-radius: 12px;
+  color: #f7f3ff;
+  background: rgba(8, 10, 28, .8);
+  font: inherit;
+}
+.community-reply-form textarea:focus-visible {
+  outline: 2px solid #72e6ff;
+  outline-offset: 2px;
+}
+.community-reply-form .secondary-button {
+  justify-self: end;
+  padding: 9px 16px;
+}
+
+
+/* DISTINGUISHED ZONE IDENTITIES — each learning space has its own atmosphere. */
+.cosmic-world {
+  --zone-accent: #b99aff;
+  --zone-secondary: #56d9ee;
+}
+.cosmic-world::before {
+  background:
+    radial-gradient(ellipse at 12% 12%, var(--world-glow), transparent 42%),
+    radial-gradient(ellipse at 88% 78%, color-mix(in srgb, var(--zone-secondary) 13%, transparent), transparent 40%);
+}
+.cosmic-welcome {
+  --zone-accent: #c69bff;
+  --zone-secondary: #f47acb;
+  --world-glow: rgba(147, 91, 255, .22);
+}
+.cosmic-curriculum {
+  --zone-accent: #63dcf3;
+  --zone-secondary: #7b8cff;
+  --world-glow: rgba(36, 177, 218, .19);
+}
+.cosmic-grades {
+  --zone-accent: #ffc46b;
+  --zone-secondary: #ff7f9f;
+  --world-glow: rgba(237, 139, 59, .18);
+}
+.cosmic-subjects {
+  --zone-accent: #ed8bff;
+  --zone-secondary: #63d5f0;
+  --world-glow: rgba(197, 82, 220, .18);
+}
+.cosmic-subject {
+  --zone-accent: var(--subject-color, #a78bfa);
+  --zone-secondary: #63d5f0;
+}
+.cosmic-solo {
+  --zone-accent: #63e0c0;
+  --zone-secondary: #67baff;
+  --world-glow: rgba(37, 193, 151, .18);
+}
+.cosmic-revision {
+  --zone-accent: #f4a2d2;
+  --zone-secondary: #a99aff;
+  --world-glow: rgba(219, 101, 174, .18);
+}
+.cosmic-practice {
+  --zone-accent: #76c9ff;
+  --zone-secondary: #b79bff;
+  --world-glow: rgba(67, 146, 224, .19);
+}
+.cosmic-create {
+  --zone-accent: #ffb36e;
+  --zone-secondary: #f17acb;
+  --world-glow: rgba(238, 124, 62, .18);
+}
+.cosmic-community {
+  --zone-accent: #62e4d0;
+  --zone-secondary: #7aa8ff;
+  --world-glow: rgba(47, 197, 178, .18);
+}
+.cosmic-tertiary {
+  --zone-accent: #9bb5ff;
+  --zone-secondary: #c49aff;
+  --world-glow: rgba(93, 125, 228, .19);
+}
+.cosmic-founder {
+  --zone-accent: #ffd18a;
+  --zone-secondary: #f08bc4;
+  --world-glow: rgba(222, 155, 75, .17);
+}
+.cosmic-world .page-intro .eyebrow,
+.cosmic-world .section-heading .eyebrow {
+  color: var(--zone-accent);
+}
+.cosmic-world .world-footer {
+  border-top-color: color-mix(in srgb, var(--zone-accent) 24%, transparent);
+}
+.cosmic-world .page-intro h1 span,
+.cosmic-world .section-heading h2 span {
+  text-shadow: 0 0 28px color-mix(in srgb, var(--zone-accent) 20%, transparent);
+}
+.cosmic-community .community-topic-card,
+.cosmic-community .community-replies {
+  border-color: color-mix(in srgb, var(--zone-accent) 25%, transparent);
+}
+.cosmic-community .community-reply-card {
+  border-left-color: var(--zone-accent);
+}
+.cosmic-solo .solo-study-heading .eyebrow,
+.cosmic-revision .eyebrow,
+.cosmic-practice .eyebrow,
+.cosmic-create .eyebrow {
+  color: var(--zone-accent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .cosmic-world,
+  .cosmic-world::before {
+    transition: none;
+  }
+}
+
+
+/* Lightweight loading state for on-demand learning tools. */
+.feature-loading {
+  display: grid;
+  place-items: center;
+  min-height: 220px;
+  padding: 28px;
+  border: 1px solid rgba(166, 144, 255, .22);
+  border-radius: 18px;
+  color: #d9d0f4;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(122, 91, 225, .16), transparent 65%),
+    rgba(14, 14, 34, .82);
+  text-align: center;
+  font-weight: 700;
+}
