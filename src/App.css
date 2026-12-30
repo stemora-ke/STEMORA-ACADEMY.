@@ -2992,3 +2992,68 @@ button:active:not(:disabled), .primary-button:active:not(:disabled), .secondary-
   color: #9d94b9;
   font-size: .82rem;
 }
+
+
+/* Threaded subject-forum replies. */
+.community-replies {
+  display: grid;
+  gap: 12px;
+  margin-top: 20px;
+  padding: 16px;
+  border: 1px solid rgba(190, 170, 255, .16);
+  border-radius: 15px;
+  background: rgba(10, 12, 31, .48);
+}
+.community-replies-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: #e8ddff;
+}
+.community-replies-heading span,
+.community-replies-pending {
+  color: #aaa5c7;
+  font-size: .84rem;
+}
+.community-reply-card {
+  padding: 13px 15px;
+  border-left: 2px solid rgba(114, 230, 255, .55);
+  border-radius: 0 12px 12px 0;
+  background: rgba(167, 139, 250, .07);
+}
+.community-reply-card p {
+  margin: 8px 0;
+  color: #d7d1e9;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.community-reply-form {
+  display: grid;
+  gap: 9px;
+  padding-top: 10px;
+}
+.community-reply-form label {
+  color: #e7defa;
+  font-weight: 700;
+}
+.community-reply-form textarea {
+  width: 100%;
+  min-height: 68px;
+  resize: vertical;
+  padding: 12px 14px;
+  border: 1px solid rgba(190, 170, 255, .26);
+  border-radius: 12px;
+  color: #f7f3ff;
+  background: rgba(8, 10, 28, .8);
+  font: inherit;
+}
+.community-reply-form textarea:focus-visible {
+  outline: 2px solid #72e6ff;
+  outline-offset: 2px;
+}
+.community-reply-form .secondary-button {
+  justify-self: end;
+  padding: 9px 16px;
+}
