@@ -79,25 +79,40 @@ async function authenticatedRequest(path, options = {}) {
   return request(path, { ...options, accessToken: session.access_token })
 }
 
-function makeFilterQuery(filters = {}, options = {}) {
-  const query = new URLSearchParams()
-  if (options.select) query.set('select', options.select)
-  else query.set('select', '*')
-
-  Object.entries(filters).forEach(([column, value]) => {
-    query.set(column, `eq.${value}`)
-  })
-
-  if (options.order) query.set('order', options.order)
-  if (Number.isInteger(options.limit)) query.set('limit', String(options.limit))
-  return query.toString()
-}
-
 export const supabase = {
   auth: {
     async getSession() {
       try {
-        const session = await getValidSession()
+        let session = readSession()
+        const callbackParams = new URLSearchParams(window.location.hash.replace(/^#/, ''))
+        const accessToken = callbackParams.get('access_token')
+        const refreshToken = callbackParams.get('refresh_token')
+        const callbackError = callbackParams.get('error_description') || callbackParams.get('error')
+
+        if (accessToken && refreshToken) {
+          const expiresIn = Number(callbackParams.get('expires_in')) || 3600
+          const user = await request('/auth/v1/user', { accessToken })
+          session = {
+            access_token: accessToken,
+            refresh_token: refreshToken,
+            token_type: callbackParams.get('token_type') || 'bearer',
+            expires_in: expiresIn,
+            expires_at: Math.floor(Date.now() / 1000) + expiresIn,
+            user,
+          }
+          saveSession(session)
+          window.history.replaceState({}, document.title, window.location.pathname + window.location.search)
+        } else if (callbackError) {
+          window.history.replaceState({}, document.title, window.location.pathname + window.location.search)
+          throw new Error(callbackError.replace(/\\+/g, ' '))
+        }
+
+        session = await getValidSession()
+        if (session?.access_token && !session.user) {
+          const user = await request('/auth/v1/user', { accessToken: session.access_token })
+          session = { ...session, user }
+          saveSession(session)
+        }
         return { data: { session }, error: null }
       } catch (error) {
         saveSession(null)
@@ -107,7 +122,10 @@ export const supabase = {
 
     async signUp({ email, password, options = {} }) {
       try {
-        const data = await request('/auth/v1/signup', {
+        const redirectQuery = options.emailRedirectTo
+          ? `?redirect_to=${encodeURIComponent(options.emailRedirectTo)}`
+          : ''
+        const data = await request(`/auth/v1/signup${redirectQuery}`, {
           method: 'POST',
           body: { email, password, data: options.data || {} },
         })
@@ -145,62 +163,140 @@ export const supabase = {
     },
   },
 
+  async rpc(functionName, args = {}) {
+    try {
+      const data = await authenticatedRequest(`/rest/v1/rpc/${encodeURIComponent(functionName)}`, {
+        method: 'POST',
+        body: args,
+      })
+      return { data, error: null }
+    } catch (error) {
+      return { data: null, error }
+    }
+  },
+
   from(table) {
     const tablePath = `/rest/v1/${encodeURIComponent(table)}`
+    let method = 'GET'
+    let body
+    let prefer
+    let maybeSingle = false
+    let query = new URLSearchParams({ select: '*' })
 
-    return {
-      async select(columns = '*', filters = {}, options = {}) {
-        try {
-          const query = makeFilterQuery(filters, { ...options, select: columns })
-          const data = await authenticatedRequest(`${tablePath}?${query}`)
-          return { data, error: null }
-        } catch (error) {
-          return { data: null, error }
-        }
+    const applyFilters = filters => {
+      Object.entries(filters || {}).forEach(([column, value]) => {
+        query.set(column, `eq.${value}`)
+      })
+    }
+
+    const execute = async () => {
+      try {
+        const data = await authenticatedRequest(`${tablePath}?${query.toString()}`, {
+          method,
+          body,
+          prefer,
+        })
+        const result = maybeSingle && Array.isArray(data) ? (data[0] || null) : data
+        return { data: result, error: null }
+      } catch (error) {
+        return { data: null, error }
+      }
+    }
+
+    const builder = {
+      select(columns = '*', filters = {}, options = {}) {
+        method = 'GET'
+        body = undefined
+        prefer = undefined
+        maybeSingle = false
+        query = new URLSearchParams({ select: columns })
+        applyFilters(filters)
+        if (options.order) query.set('order', options.order)
+        if (Number.isInteger(options.limit)) query.set('limit', String(options.limit))
+        return builder
       },
 
-      async insert(values) {
-        try {
-          const data = await authenticatedRequest(`${tablePath}?select=*`, {
-            method: 'POST',
-            prefer: 'return=representation',
-            body: values,
-          })
-          return { data, error: null }
-        } catch (error) {
-          return { data: null, error }
-        }
+      eq(column, value) {
+        query.set(column, `eq.${value}`)
+        return builder
       },
 
-      async upsert(values, { onConflict = 'id' } = {}) {
-        try {
-          const query = new URLSearchParams({
-            on_conflict: onConflict,
-            select: '*',
-          })
-          const data = await authenticatedRequest(`${tablePath}?${query.toString()}`, {
-            method: 'POST',
-            prefer: 'resolution=merge-duplicates,return=representation',
-            body: values,
-          })
-          return { data, error: null }
-        } catch (error) {
-          return { data: null, error }
+      or(filters) {
+        if (typeof filters === 'string' && filters.trim()) {
+          query.set('or', `(${filters})`)
         }
+        return builder
       },
 
-      async delete(filters = {}) {
-        try {
-          const query = makeFilterQuery(filters)
-          const data = await authenticatedRequest(`${tablePath}?${query}`, {
-            method: 'DELETE',
-            prefer: 'return=representation',
-          })
-          return { data, error: null }
-        } catch (error) {
-          return { data: null, error }
-        }
+      in(column, values) {
+        const safeValues = (values || []).map(value => {
+          const text = String(value)
+          return /^[a-zA-Z0-9_-]+$/.test(text) ? text : `"${text.replace(/\\/g, '\\\\').replace(/"/g, '\\"')}"`
+        })
+        query.set(column, `in.(${safeValues.join(',')})`)
+        return builder
+      },
+
+      order(column, options = {}) {
+        const direction = options.ascending === false ? 'desc' : 'asc'
+        const existing = query.get('order')
+        query.set('order', existing ? `${existing},${column}.${direction}` : `${column}.${direction}`)
+        return builder
+      },
+
+      limit(count) {
+        if (Number.isInteger(count) && count >= 0) query.set('limit', String(count))
+        return builder
+      },
+
+      maybeSingle() {
+        maybeSingle = true
+        return builder
+      },
+
+      insert(values) {
+        method = 'POST'
+        body = values
+        prefer = 'return=representation'
+        query.set('select', '*')
+        return builder
+      },
+
+      upsert(values, options = {}) {
+        method = 'POST'
+        body = values
+        prefer = 'resolution=merge-duplicates,return=representation'
+        query.set('on_conflict', options.onConflict || 'id')
+        query.set('select', '*')
+        return builder
+      },
+
+      update(values) {
+        method = 'PATCH'
+        body = values
+        prefer = 'return=representation'
+        query.set('select', '*')
+        return builder
+      },
+
+      delete(filters = {}) {
+        method = 'DELETE'
+        body = undefined
+        prefer = 'return=representation'
+        query.set('select', '*')
+        applyFilters(filters)
+        return builder
+      },
+
+      then(resolve, reject) {
+        return execute().then(resolve, reject)
+      },
+
+      catch(reject) {
+        return execute().catch(reject)
       },
     }
+
+    return builder
   },
 }
