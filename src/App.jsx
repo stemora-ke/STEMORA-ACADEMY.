@@ -8,6 +8,8 @@ import RevisionStudio from './RevisionStudio'
 import PracticeLab from './PracticeLab'
 import MasteryDashboard from './MasteryDashboard'
 import LearnSpace from './LearnSpace'
+import AboutStemora from './AboutStemora'
+import StudyConnections from './StudyConnections'
 import './App.css'
 
 
@@ -1018,6 +1020,7 @@ function App() {
           <button onClick={() => navigate('practice')}>Practice Lab</button>
           <button onClick={() => navigate('create')}>Create</button>
           <button onClick={() => navigate('community')}>Community</button>
+            <button onClick={() => navigate('about')}>Our Story</button>
           <button onClick={() => navigate('tertiary')}>University</button>
         </nav>
 
@@ -2525,6 +2528,8 @@ function App() {
           </>
         )}
 
+        {authUser && <StudyConnections authUser={authUser} />}
+
         <div className="community-note">
           <span>🛡️</span>
           <div>
@@ -2680,6 +2685,7 @@ function App() {
   if (screen === 'subject') return <SubjectScreen />
   if (screen === 'create') return <CreateScreen />
   if (screen === 'community') return <CommunityScreen />
+  if (screen === 'about') return <PageShell><AboutStemora onBack={() => navigate('welcome')} /></PageShell>
   if (screen === 'gateway') return <GatewayScreen />
 
   if (screen === 'signup' || screen === 'signin') {
