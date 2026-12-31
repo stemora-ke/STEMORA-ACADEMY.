@@ -3246,3 +3246,14 @@ button:active:not(:disabled), .primary-button:active:not(:disabled), .secondary-
 .subject-empty-state{padding:30px;border:1px dashed rgba(185,154,255,.3);border-radius:18px;text-align:center;background:rgba(16,17,40,.55)}
 .subject-empty-state p{color:#aaa7c5}
 .subject-empty-state button{margin-top:8px}
+
+/* Senior School core learning-area orientation */
+.senior-core-guide{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(260px,.9fr);gap:20px;margin:20px 0 24px;padding:22px;border:1px solid rgba(114,223,245,.24);border-radius:20px;background:linear-gradient(125deg,rgba(28,47,81,.68),rgba(23,20,51,.86))}
+.senior-core-guide h2{margin:10px 0;color:#f4f0ff;font-size:1.25rem}
+.senior-core-guide p{margin:0;color:#c8c1df;line-height:1.65;font-size:.92rem}
+.senior-core-guide ul{display:grid;gap:9px;margin:0;padding-left:20px;color:#eee9ff;line-height:1.5}
+.senior-core-guide li::marker{color:#72dff5}
+.senior-core-guide li span{color:#83e8ff;font-weight:800}
+.senior-core-guide a{grid-column:1/-1;color:#83e8ff;font-size:.88rem;font-weight:700;text-decoration:none}
+.senior-core-guide a:hover{text-decoration:underline}
+@media(max-width:760px){.senior-core-guide{grid-template-columns:1fr;gap:14px}}
