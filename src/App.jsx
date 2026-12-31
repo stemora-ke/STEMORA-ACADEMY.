@@ -512,6 +512,8 @@ function App() {
   const [division, setDivision] = useState('')
   const [grade, setGrade] = useState('')
   const [subject, setSubject] = useState(null)
+  const [subjectSearch, setSubjectSearch] = useState('')
+  const [subjectCategory, setSubjectCategory] = useState('All categories')
   const [selectedIdea, setSelectedIdea] = useState('')
   const [notice, setNotice] = useState('')
   const [introIndex, setIntroIndex] = useState(0)
@@ -811,11 +813,14 @@ function App() {
   const catalogueSubjects = curriculumCatalog?.[divisionKey]?.[grade]
   const subjects = catalogueSubjects?.map((entry) => {
     const existing = fallbackSubjects.find((item) => item.name === entry.name)
-    return existing || {
-      name: entry.name,
-      icon: '📚',
-      color: '#A78BFA',
-      description: entry.category || 'KICD learning area'
+    return {
+      ...(existing || {
+        name: entry.name,
+        icon: '📚',
+        color: '#A78BFA',
+        description: entry.category || 'KICD learning area'
+      }),
+      category: entry.category || 'Learning Areas'
     }
   }) || fallbackSubjects
 
@@ -1574,6 +1579,13 @@ function App() {
   }
 
   function SubjectsScreen() {
+    const subjectCategories = [...new Set(subjects.map(item => item.category).filter(Boolean))]
+    const visibleSubjects = subjects.filter(item => {
+      const matchesSearch = `${item.name} ${item.category || ''}`.toLowerCase().includes(subjectSearch.trim().toLowerCase())
+      const matchesCategory = subjectCategory === 'All categories' || item.category === subjectCategory
+      return matchesSearch && matchesCategory
+    })
+
     return (
       <PageShell screen={screen} header={Header()}>
         <BackButton destination="grades" />
@@ -1584,26 +1596,81 @@ function App() {
           </span>
           <h1>Pick a subject. <span>Enter its world.</span></h1>
           <p>
-            Every subject opens a different universe of questions
-            and discoveries.
+            Explore the subject catalogue, search by name or narrow the list
+            by learning area. Open a subject to see the curriculum detail currently available.
           </p>
         </div>
 
-        <div className="subject-world-grid">
-          {subjects.map(item => (
+        <section className="subject-discovery-tools" aria-label="Find a subject">
+          <label className="subject-search-label" htmlFor="subject-search">Search subjects</label>
+          <input
+            id="subject-search"
+            className="subject-search-input"
+            type="search"
+            value={subjectSearch}
+            onChange={event => setSubjectSearch(event.target.value)}
+            placeholder="Try Biology, Kiswahili, Computer Studies..."
+          />
+          <div className="subject-category-filters" aria-label="Filter by subject category">
             <button
-              className="subject-world-card"
-              key={item.name}
-              style={{ '--subject-color': item.color }}
-              onClick={() => selectSubject(item)}
-            >
-              <span className="subject-world-icon">{item.icon}</span>
-              <h2>{item.name}</h2>
-              <p>{item.description}</p>
-              <strong>Enter subject world →</strong>
+              type="button"
+              className={subjectCategory === 'All categories' ? 'active' : ''}
+              aria-pressed={subjectCategory === 'All categories'}
+              onClick={() => setSubjectCategory('All categories')}
+            >All categories</button>
+            {subjectCategories.map(category => (
+              <button
+                type="button"
+                key={category}
+                className={subjectCategory === category ? 'active' : ''}
+                aria-pressed={subjectCategory === category}
+                onClick={() => setSubjectCategory(category)}
+              >{category}</button>
+            ))}
+          </div>
+          <p className="subject-result-count" aria-live="polite">
+            Showing {visibleSubjects.length} of {subjects.length} listed subjects
+          </p>
+        </section>
+
+        {visibleSubjects.length ? (
+          <div className="subject-world-grid">
+            {visibleSubjects.map(item => {
+              const subjectData = curriculumData?.[divisionKey]?.[grade]?.[item.name]
+              const strandCount = subjectData?.strands?.length || 0
+              const subStrandCount = (subjectData?.strands || []).reduce(
+                (total, strand) => total + (strand.subStrands?.length || 0), 0
+              )
+              return (
+                <button
+                  className="subject-world-card"
+                  key={item.name}
+                  style={{ '--subject-color': item.color }}
+                  onClick={() => selectSubject(item)}
+                >
+                  <span className="subject-world-icon">{item.icon}</span>
+                  <span className="subject-category-label">{item.category}</span>
+                  <h2>{item.name}</h2>
+                  <p>{item.description}</p>
+                  <span className={strandCount ? 'subject-coverage-status available' : 'subject-coverage-status pending'}>
+                    {strandCount
+                      ? `${strandCount} curriculum strands · ${subStrandCount} sub-strands`
+                      : 'Curriculum outline being prepared'}
+                  </span>
+                  <strong>Enter subject world →</strong>
+                </button>
+              )
+            })}
+          </div>
+        ) : (
+          <div className="subject-empty-state">
+            <h2>No matching subjects</h2>
+            <p>Try another search term or choose a different category.</p>
+            <button type="button" onClick={() => { setSubjectSearch(''); setSubjectCategory('All categories') }}>
+              Clear filters
             </button>
-          ))}
-        </div>
+          </div>
+        )}
       </PageShell>
     )
   }
