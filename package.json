@@ -5,10 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "npm run check:screen-stability && npm run validate:curriculum && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "validate:curriculum": "node scripts/validate-curriculum.mjs"
+    "validate:curriculum": "node scripts/validate-curriculum.mjs",
+    "check:screen-stability": "node scripts/check-screen-stability.mjs"
   },
   "dependencies": {
     "react": "^19.3.1",
