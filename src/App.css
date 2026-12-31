@@ -3212,3 +3212,19 @@ button:active:not(:disabled), .primary-button:active:not(:disabled), .secondary-
   text-align: center;
   font-weight: 700;
 }
+
+/* Senior School pathway orientation in Curriculum Navigator */
+.senior-pathway-guide{margin:34px 0 24px;padding:clamp(22px,4vw,34px);border:1px solid rgba(185,154,255,.22);border-radius:26px;background:radial-gradient(circle at 92% 0%,rgba(255,117,200,.1),transparent 34%),linear-gradient(135deg,rgba(24,22,48,.9),rgba(12,18,39,.94))}
+.pathway-guide-heading{max-width:760px;margin-bottom:22px}
+.pathway-guide-heading h2{margin:12px 0;font-size:clamp(1.5rem,3vw,2.2rem);color:#f4f0ff}
+.pathway-guide-heading p,.pathway-guide-note{color:#c8c1df;line-height:1.7}
+.pathway-guide-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.pathway-guide-card{min-width:0;padding:22px;border:1px solid rgba(190,170,255,.2);border-radius:19px;background:rgba(8,10,27,.64)}
+.pathway-guide-icon{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:13px;background:rgba(185,154,255,.12);font-size:1.35rem}
+.pathway-guide-card h3{margin:15px 0 8px;color:#f4f0ff;font-size:1.2rem}
+.pathway-guide-card p{margin:0 0 12px;color:#e3dcf8;font-weight:650;line-height:1.5}
+.pathway-guide-card span:last-child{color:#aaa7c5;font-size:.92rem;line-height:1.65}
+.pathway-stem{border-top:3px solid #68b9ff}.pathway-social{border-top:3px solid #ff75c8}.pathway-arts{border-top:3px solid #fbbf24}
+.pathway-guide-note{margin:18px 0 10px;font-size:.9rem}
+.pathway-guide-source{display:inline-flex;gap:8px;color:#83e8ff;font-weight:700;text-decoration:none}.pathway-guide-source:hover{text-decoration:underline}
+@media(max-width:800px){.pathway-guide-grid{grid-template-columns:1fr}.pathway-guide-card{padding:18px}}
