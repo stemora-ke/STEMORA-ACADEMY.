@@ -1601,6 +1601,23 @@ function App() {
           </p>
         </div>
 
+        {division === 'Senior School' && (
+          <aside className="senior-core-guide" aria-labelledby="senior-core-guide-title">
+            <div>
+              <span className="eyebrow">SENIOR SCHOOL · CORE LEARNING AREAS</span>
+              <h2 id="senior-core-guide-title">Know the four core learning areas</h2>
+              <p>KICD identifies four core learning areas for Senior School. The mathematics requirement is met through the appropriate Core Mathematics or Essential Mathematics option—not by taking both.</p>
+            </div>
+            <ul>
+              <li>English</li>
+              <li>Kiswahili / Kenya Sign Language (where applicable)</li>
+              <li>Core Mathematics <span>or</span> Essential Mathematics</li>
+              <li>Community Service Learning (CSL)</li>
+            </ul>
+            <a href="https://kicd.ac.ke/cbc-materials/approved-cbc-course-materials/" target="_blank" rel="noreferrer">Check the official KICD course-materials guidance ↗</a>
+          </aside>
+        )}
+
         <section className="subject-discovery-tools" aria-label="Find a subject">
           <label className="subject-search-label" htmlFor="subject-search">Search subjects</label>
           <input
