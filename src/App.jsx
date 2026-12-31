@@ -1,13 +1,13 @@
 
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { supabase } from './lib/supabase'
 import { curriculumData } from './curriculumData'
 import { curriculumCatalog } from './curriculumCatalog'
 import { getDailyQuote } from './dailyQuotes'
-import RevisionStudio from './RevisionStudio'
-import PracticeLab from './PracticeLab'
-import MasteryDashboard from './MasteryDashboard'
-import LearnSpace from './LearnSpace'
+const RevisionStudio = lazy(() => import('./RevisionStudio'))
+const PracticeLab = lazy(() => import('./PracticeLab'))
+const MasteryDashboard = lazy(() => import('./MasteryDashboard'))
+const LearnSpace = lazy(() => import('./LearnSpace'))
 import './App.css'
 
 
@@ -1937,30 +1937,38 @@ function App() {
       }
     }
 
-    if (screen === 'mastery') return <MasteryDashboard
-      division={soloDivision}
-      grade={soloGrade}
-      subject={soloSubject}
-      topicItems={topicItems}
-      topicProgress={soloTopicProgress}
-      sessions={soloSessions}
-      planTasks={soloPlanTasks}
-      authUser={authUser}
-      onBack={() => navigate('solo')}
-      onOpenRevision={() => navigate('revision')}
-      onOpenPractice={() => navigate('practice')}
-    />
+    if (screen === 'mastery') return (
+      <Suspense fallback={<div className="feature-loading" role="status">Loading your mastery dashboard…</div>}>
+        <MasteryDashboard
+          division={soloDivision}
+          grade={soloGrade}
+          subject={soloSubject}
+          topicItems={topicItems}
+          topicProgress={soloTopicProgress}
+          sessions={soloSessions}
+          planTasks={soloPlanTasks}
+          authUser={authUser}
+          onBack={() => navigate('solo')}
+          onOpenRevision={() => navigate('revision')}
+          onOpenPractice={() => navigate('practice')}
+        />
+      </Suspense>
+    )
 
-    if (screen === 'learn') return <LearnSpace
-      division={soloDivision}
-      grade={soloGrade}
-      subject={soloSubject}
-      topicItems={topicItems}
-      topicProgress={soloTopicProgress}
-      authUser={authUser}
-      onBack={() => navigate('solo')}
-      onMarkComplete={handleTopicToggle}
-    />
+    if (screen === 'learn') return (
+      <Suspense fallback={<div className="feature-loading" role="status">Opening Learn Space…</div>}>
+        <LearnSpace
+          division={soloDivision}
+          grade={soloGrade}
+          subject={soloSubject}
+          topicItems={topicItems}
+          topicProgress={soloTopicProgress}
+          authUser={authUser}
+          onBack={() => navigate('solo')}
+          onMarkComplete={handleTopicToggle}
+        />
+      </Suspense>
+    )
 
     return (
       <PageShell screen={screen} header={Header()}>
