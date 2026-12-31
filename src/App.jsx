@@ -1393,6 +1393,35 @@ function App() {
           </p>
         </section>
 
+        <section className="senior-pathway-guide" aria-labelledby="senior-pathway-title">
+          <div className="pathway-guide-heading">
+            <span className="eyebrow">SENIOR SCHOOL PATHWAYS</span>
+            <h2 id="senior-pathway-title">Three pathways. Many possibilities.</h2>
+            <p>KICD describes three broad pathways. Explore what each one focuses on, then use the official curriculum designs and your school’s guidance when considering subject choices.</p>
+          </div>
+          <div className="pathway-guide-grid">
+            <article className="pathway-guide-card pathway-stem">
+              <span className="pathway-guide-icon" aria-hidden="true">🧪</span>
+              <h3>STEM</h3>
+              <p>Science, Technology, Engineering and Mathematics.</p>
+              <span>For learners curious about scientific investigation, technology, design and mathematical problem-solving.</span>
+            </article>
+            <article className="pathway-guide-card pathway-social">
+              <span className="pathway-guide-icon" aria-hidden="true">🌍</span>
+              <h3>Social Sciences</h3>
+              <p>Languages, literature, humanities and related disciplines.</p>
+              <span>For learners interested in people, society, communication, history, culture and ideas.</span>
+            </article>
+            <article className="pathway-guide-card pathway-arts">
+              <span className="pathway-guide-icon" aria-hidden="true">🎭</span>
+              <h3>Arts &amp; Sports Science</h3>
+              <p>Creative expression, performing arts, visual arts and sports.</p>
+              <span>For learners drawn to creative practice, performance, visual expression and sport.</span>
+            </article>
+          </div>
+          <p className="pathway-guide-note">This is an introductory guide, not a subject-placement decision. Senior School subject options vary by grade and school offering.</p>
+          <a className="pathway-guide-source" href="https://kicd.ac.ke/cbc-materials/curriculum-designs/senior-school-designs/" target="_blank" rel="noreferrer">Browse official KICD Senior School curriculum designs ↗</a>
+        </section>
         <BackButton destination="welcome">
           ← Back to homepage
         </BackButton>
