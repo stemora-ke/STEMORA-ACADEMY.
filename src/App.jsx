@@ -4,6 +4,7 @@ import { supabase } from './lib/supabase'
 import { curriculumData } from './curriculumData'
 import { curriculumCatalog } from './curriculumCatalog'
 import { getDailyQuote } from './dailyQuotes'
+import AboutStemora from './AboutStemora'
 const RevisionStudio = lazy(() => import('./RevisionStudio'))
 const PracticeLab = lazy(() => import('./PracticeLab'))
 const MasteryDashboard = lazy(() => import('./MasteryDashboard'))
@@ -1037,6 +1038,7 @@ function App() {
           <button onClick={() => navigate('create')}>Create</button>
           <button onClick={() => navigate('community')}>Community</button>
           <button onClick={() => navigate('tertiary')}>University</button>
+          <button onClick={() => navigate('about')}>About</button>
         </nav>
 
         {authUser ? (
@@ -1083,6 +1085,7 @@ function App() {
             <button onClick={() => navigate('community')}>Community</button>
             <button onClick={() => navigate('create')}>Create</button>
             <button onClick={() => navigate('tertiary')}>University</button>
+            <button onClick={() => navigate('about')}>About</button>
           </div>
 
           <button
@@ -2702,6 +2705,7 @@ function App() {
   if (screen === 'subject') return SubjectScreen()
   if (screen === 'create') return CreateScreen()
   if (screen === 'community') return CommunityScreen()
+  if (screen === 'about') return <AboutStemora onBack={() => navigate('welcome')} />
   if (screen === 'gateway') return GatewayScreen()
 
   if (screen === 'signup' || screen === 'signin') {
