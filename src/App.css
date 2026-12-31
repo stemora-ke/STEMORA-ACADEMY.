@@ -3228,3 +3228,21 @@ button:active:not(:disabled), .primary-button:active:not(:disabled), .secondary-
 .pathway-guide-note{margin:18px 0 10px;font-size:.9rem}
 .pathway-guide-source{display:inline-flex;gap:8px;color:#83e8ff;font-weight:700;text-decoration:none}.pathway-guide-source:hover{text-decoration:underline}
 @media(max-width:800px){.pathway-guide-grid{grid-template-columns:1fr}.pathway-guide-card{padding:18px}}
+
+/* Curriculum subject discovery: search, categories and transparent coverage labels */
+.subject-discovery-tools{margin:22px 0 26px;padding:20px;border:1px solid rgba(185,154,255,.22);border-radius:20px;background:rgba(16,17,40,.72)}
+.subject-search-label{display:block;margin-bottom:8px;color:#e9ddff;font-size:.9rem;font-weight:750}
+.subject-search-input{width:100%;max-width:620px;min-height:48px;padding:12px 15px;border:1px solid rgba(185,154,255,.35);border-radius:12px;background:#0c1028;color:#f4f0ff;font:inherit}
+.subject-search-input::placeholder{color:#8f8ba9}
+.subject-search-input:focus-visible,.subject-category-filters button:focus-visible,.subject-empty-state button:focus-visible{outline:3px solid #72dff5;outline-offset:3px}
+.subject-category-filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.subject-category-filters button,.subject-empty-state button{padding:8px 12px;border:1px solid rgba(185,154,255,.28);border-radius:999px;background:rgba(38,31,70,.65);color:#d8d0f2;font:inherit;font-size:.84rem;cursor:pointer}
+.subject-category-filters button.active{border-color:#a98aff;background:rgba(130,91,214,.28);color:#fff}
+.subject-result-count{margin:13px 0 0;color:#aaa7c5;font-size:.84rem}
+.subject-category-label{display:inline-block;margin:5px 0 2px;color:#b9a9ec;font-size:.72rem;font-weight:750;letter-spacing:.08em;text-transform:uppercase}
+.subject-coverage-status{display:block;margin:10px 0 14px;font-size:.8rem;line-height:1.45}
+.subject-coverage-status.available{color:#8ee6c0}
+.subject-coverage-status.pending{color:#f4c879}
+.subject-empty-state{padding:30px;border:1px dashed rgba(185,154,255,.3);border-radius:18px;text-align:center;background:rgba(16,17,40,.55)}
+.subject-empty-state p{color:#aaa7c5}
+.subject-empty-state button{margin-top:8px}
