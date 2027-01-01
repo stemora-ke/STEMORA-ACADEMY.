@@ -526,11 +526,12 @@ function App() {
   const [profileDivision, setProfileDivision] = useState('Junior School')
   const [profileGrade, setProfileGrade] = useState('Grade 7')
   const [profileSubjects, setProfileSubjects] = useState('')
+  const [profileCurrentSubject, setProfileCurrentSubject] = useState('')
   const [profileFavouriteSubject, setProfileFavouriteSubject] = useState('')
   const [profileFutureCareer, setProfileFutureCareer] = useState('')
   const [profileSchool, setProfileSchool] = useState('')
   const [profileAvatar, setProfileAvatar] = useState('nova')
-  const [profileDraft, setProfileDraft] = useState({ display_name: '', division: 'Junior School', grade: 'Grade 7', subjects: [], favourite_subject: '', future_career: '', school_name: '', avatar: 'nova' })
+  const [profileDraft, setProfileDraft] = useState({ display_name: '', division: 'Junior School', grade: 'Grade 7', subjects: [], current_subject: '', favourite_subject: '', future_career: '', school_name: '', avatar: 'nova' })
   const [profileEditing, setProfileEditing] = useState(false)
   const [profileSaving, setProfileSaving] = useState(false)
   const [profileFeedback, setProfileFeedback] = useState('')
@@ -636,6 +637,7 @@ function App() {
       division: metadata.division || 'Junior School',
       grade: metadata.grade || 'Grade 7',
       subjects: Array.isArray(metadata.subjects) ? metadata.subjects : [],
+      current_subject: metadata.current_subject || '',
       favourite_subject: metadata.favourite_subject || '',
       future_career: metadata.future_career || '',
       school_name: metadata.school_name || '',
@@ -784,7 +786,7 @@ function App() {
     const { data, error } = await supabase.auth.signUp({
       email: authEmail.trim(),
       password: authPassword,
-      options: { data: { display_name: displayName.trim(), division: profileDivision, grade: profileGrade, subjects: profileSubjects.split(',').map(value => value.trim()).filter(Boolean).slice(0, 12), favourite_subject: profileFavouriteSubject.trim(), future_career: profileFutureCareer.trim(), school_name: profileSchool.trim(), school_visibility: false, avatar: profileAvatar }, emailRedirectTo: window.location.origin }
+      options: { data: { display_name: displayName.trim(), division: profileDivision, grade: profileGrade, subjects: profileSubjects.split(',').map(value => value.trim()).filter(Boolean).slice(0, 12), current_subject: profileCurrentSubject.trim(), favourite_subject: profileFavouriteSubject.trim(), future_career: profileFutureCareer.trim(), school_name: profileSchool.trim(), school_visibility: false, avatar: profileAvatar }, emailRedirectTo: window.location.origin }
     })
     setAuthBusy(false)
     if (error) {
@@ -830,6 +832,7 @@ function App() {
       division: profileDraft.division,
       grade: profileDraft.grade,
       subjects: profileDraft.subjects,
+      current_subject: profileDraft.current_subject.trim(),
       favourite_subject: profileDraft.favourite_subject.trim(),
       future_career: profileDraft.future_career.trim(),
       school_name: profileDraft.school_name.trim(),
@@ -853,6 +856,7 @@ function App() {
       division: metadata.division || 'Junior School',
       grade: metadata.grade || 'Grade 7',
       subjects: Array.isArray(metadata.subjects) ? metadata.subjects : [],
+      current_subject: metadata.current_subject || '',
       favourite_subject: metadata.favourite_subject || '',
       future_career: metadata.future_career || '',
       school_name: metadata.school_name || '',
@@ -2825,6 +2829,10 @@ function App() {
                     <input type="text" value={profileSubjects} onChange={event => setProfileSubjects(event.target.value)} placeholder="e.g. Biology, Chemistry, Physics" maxLength="240" />
                   </label>
                   <label>
+                    Subject you are studying right now <span className="account-optional">(optional)</span>
+                    <input type="text" value={profileCurrentSubject} onChange={event => setProfileCurrentSubject(event.target.value)} placeholder="e.g. Biology" maxLength="80" />
+                  </label>
+                  <label>
                     Favourite subject <span className="account-optional">(optional)</span>
                     <input type="text" value={profileFavouriteSubject} onChange={event => setProfileFavouriteSubject(event.target.value)} placeholder="A subject you enjoy" maxLength="80" />
                   </label>
@@ -2938,6 +2946,7 @@ function App() {
                   <label>School division<select value={profile.division} onChange={event => setProfileDraft(current => ({ ...current, division: event.target.value, grade: event.target.value === 'Junior School' ? 'Grade 7' : 'Grade 10' }))}><option>Junior School</option><option>Senior School</option></select></label>
                   <label>Current grade<select value={profile.grade} onChange={event => setProfileDraft(current => ({ ...current, grade: event.target.value }))}>{(profile.division === 'Junior School' ? ['Grade 7','Grade 8','Grade 9'] : ['Grade 10','Grade 11','Grade 12']).map(grade => <option key={grade}>{grade}</option>)}</select></label>
                   <label>Subjects you study <span className="account-optional">(separate with commas)</span><input value={(profile.subjects || []).join(', ')} maxLength={240} onChange={event => setProfileDraft(current => ({ ...current, subjects: event.target.value.split(',').map(value => value.trim()).filter(Boolean).slice(0,12) }))} /></label>
+                  <label>Current subject<input value={profile.current_subject} maxLength={80} onChange={event => setProfileDraft(current => ({ ...current, current_subject: event.target.value }))} /></label>
                   <label>Favourite subject<input value={profile.favourite_subject} maxLength={80} onChange={event => setProfileDraft(current => ({ ...current, favourite_subject: event.target.value }))} /></label>
                   <label>Future career interest<input value={profile.future_career} maxLength={100} onChange={event => setProfileDraft(current => ({ ...current, future_career: event.target.value }))} /></label>
                   <label>School name <span className="account-optional">(private)</span><input value={profile.school_name} maxLength={120} onChange={event => setProfileDraft(current => ({ ...current, school_name: event.target.value }))} /></label>
@@ -2950,6 +2959,7 @@ function App() {
                   <div className="profile-name-row"><div><span className="eyebrow">LEARNER</span><h2>{metadata.display_name || authUser.email}</h2><p>{metadata.division || 'Learner'} · {metadata.grade || 'Grade not set'}</p></div><button className="secondary-button" onClick={beginProfileEdit}>Edit profile</button></div>
                   <div className="profile-facts-grid">
                     <div><span>SUBJECTS</span><strong>{Array.isArray(metadata.subjects) && metadata.subjects.length ? metadata.subjects.join(' · ') : 'Not added yet'}</strong></div>
+                    <div><span>CURRENT SUBJECT</span><strong>{metadata.current_subject || 'Not added yet'}</strong></div>
                     <div><span>FAVOURITE SUBJECT</span><strong>{metadata.favourite_subject || 'Not added yet'}</strong></div>
                     <div><span>CAREER INTEREST</span><strong>{metadata.future_career || 'Not added yet'}</strong></div>
                     <div><span>SCHOOL</span><strong>{metadata.school_name ? 'Saved privately' : 'Not provided'}</strong></div>
