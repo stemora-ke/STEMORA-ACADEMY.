@@ -523,6 +523,12 @@ function App() {
   const [authError, setAuthError] = useState('')
   const [authMessage, setAuthMessage] = useState('')
   const [displayName, setDisplayName] = useState('')
+  const [profileDivision, setProfileDivision] = useState('Junior School')
+  const [profileGrade, setProfileGrade] = useState('Grade 7')
+  const [profileSubjects, setProfileSubjects] = useState('')
+  const [profileFavouriteSubject, setProfileFavouriteSubject] = useState('')
+  const [profileFutureCareer, setProfileFutureCareer] = useState('')
+  const [profileSchool, setProfileSchool] = useState('')
   const [authEmail, setAuthEmail] = useState('')
   const [authPassword, setAuthPassword] = useState('')
   const [authNewPassword, setAuthNewPassword] = useState('')
@@ -759,7 +765,7 @@ function App() {
     const { data, error } = await supabase.auth.signUp({
       email: authEmail.trim(),
       password: authPassword,
-      options: { data: { display_name: displayName.trim() }, emailRedirectTo: window.location.origin }
+      options: { data: { display_name: displayName.trim(), division: profileDivision, grade: profileGrade, subjects: profileSubjects.split(',').map(value => value.trim()).filter(Boolean).slice(0, 12), favourite_subject: profileFavouriteSubject.trim(), future_career: profileFutureCareer.trim(), school_name: profileSchool.trim(), school_visibility: false }, emailRedirectTo: window.location.origin }
     })
     setAuthBusy(false)
     if (error) {
@@ -2791,13 +2797,49 @@ function App() {
           ) : (
             <form className="account-form" onSubmit={signup ? handleSignUp : handleSignIn}>
               {signup && (
-                <label>
-                  Display name
-                  <input type="text" value={displayName}
-                    onChange={event => setDisplayName(event.target.value)}
-                    placeholder="What should STEMORA call you?"
-                    autoComplete="name" minLength="2" maxLength="60" required />
-                </label>
+                <>
+                  <label>
+                    Display name
+                    <input type="text" value={displayName}
+                      onChange={event => setDisplayName(event.target.value)}
+                      placeholder="What should STEMORA call you?"
+                      autoComplete="nickname" minLength="2" maxLength="60" required />
+                  </label>
+                  <label>
+                    School division
+                    <select value={profileDivision} onChange={event => {
+                      const nextDivision = event.target.value
+                      setProfileDivision(nextDivision)
+                      setProfileGrade(nextDivision === 'Junior School' ? 'Grade 7' : 'Grade 10')
+                    }}>
+                      <option>Junior School</option>
+                      <option>Senior School</option>
+                    </select>
+                  </label>
+                  <label>
+                    Current grade
+                    <select value={profileGrade} onChange={event => setProfileGrade(event.target.value)}>
+                      {(profileDivision === 'Junior School' ? ['Grade 7', 'Grade 8', 'Grade 9'] : ['Grade 10', 'Grade 11', 'Grade 12']).map(value => <option key={value}>{value}</option>)}
+                    </select>
+                  </label>
+                  <label>
+                    Subjects you are studying <span className="account-optional">(optional; separate with commas)</span>
+                    <input type="text" value={profileSubjects} onChange={event => setProfileSubjects(event.target.value)} placeholder="e.g. Biology, Chemistry, Physics" maxLength="240" />
+                  </label>
+                  <label>
+                    Favourite subject <span className="account-optional">(optional)</span>
+                    <input type="text" value={profileFavouriteSubject} onChange={event => setProfileFavouriteSubject(event.target.value)} placeholder="A subject you enjoy" maxLength="80" />
+                  </label>
+                  <label>
+                    Future career interest <span className="account-optional">(optional)</span>
+                    <input type="text" value={profileFutureCareer} onChange={event => setProfileFutureCareer(event.target.value)} placeholder="What would you like to explore?" maxLength="100" />
+                  </label>
+                  <label>
+                    School name <span className="account-optional">(optional; private by default)</span>
+                    <input type="text" value={profileSchool} onChange={event => setProfileSchool(event.target.value)} placeholder="You can leave this blank" maxLength="120" />
+                  </label>
+                  <p className="account-privacy-note">Your school name and profile details are not displayed publicly by this registration form. Only share information you are comfortable storing in your account.</p>
+                </>
               )}
               <label>
                 Email address
