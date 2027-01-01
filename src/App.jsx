@@ -508,7 +508,7 @@ function PageShell({ children, screen, header }) {
 }
 
 function App() {
-  const [screen, setScreen] = useState('intro')
+  const [screen, setScreen] = useState(() => window.location.hash.includes('type=recovery') ? 'reset-password' : 'intro')
   const [division, setDivision] = useState('')
   const [grade, setGrade] = useState('')
   const [subject, setSubject] = useState(null)
@@ -525,6 +525,7 @@ function App() {
   const [displayName, setDisplayName] = useState('')
   const [authEmail, setAuthEmail] = useState('')
   const [authPassword, setAuthPassword] = useState('')
+  const [authNewPassword, setAuthNewPassword] = useState('')
   const [passwordVisible, setPasswordVisible] = useState(false)
   const [soloDivision, setSoloDivision] = useState(division || 'Junior School')
   const [soloGrade, setSoloGrade] = useState(grade || (division === 'Senior School' ? 'Grade 10' : 'Grade 7'))
@@ -791,6 +792,43 @@ function App() {
     }
     setAuthUser(data.user)
     setAuthPassword('')
+    navigate('curriculum')
+  }
+
+  async function handlePasswordRecovery(event) {
+    event.preventDefault()
+    setAuthError('')
+    setAuthMessage('')
+    setAuthBusy(true)
+    const { error } = await supabase.auth.resetPasswordForEmail(authEmail.trim(), {
+      redirectTo: window.location.origin
+    })
+    setAuthBusy(false)
+    if (error) {
+      setAuthError(error.message)
+      return
+    }
+    setAuthMessage('If an account exists for that email, a password reset link has been sent. Check your inbox.')
+  }
+
+  async function handlePasswordUpdate(event) {
+    event.preventDefault()
+    setAuthError('')
+    setAuthMessage('')
+    if (authNewPassword.length < 8) {
+      setAuthError('Use a new password with at least 8 characters.')
+      return
+    }
+    setAuthBusy(true)
+    const { data, error } = await supabase.auth.updateUser({ password: authNewPassword })
+    setAuthBusy(false)
+    if (error) {
+      setAuthError(error.message)
+      return
+    }
+    setAuthUser(data.user)
+    setAuthNewPassword('')
+    setAuthMessage('Your password has been updated. You can continue learning.')
     navigate('curriculum')
   }
 
@@ -2703,26 +2741,53 @@ function App() {
 
   function AccountScreen() {
     const signup = screen === 'signup'
+    const recovering = screen === 'recover'
+    const resetting = screen === 'reset-password'
 
     return (
       <PageShell screen={screen} header={Header()}>
         <div className="gateway-panel account-panel">
           <div className="gateway-mascot"><CharacterFigure variant="ivy" /></div>
           <span className="eyebrow">STEMORA LEARNER ACCOUNTS</span>
-          <h1>{signup ? 'Your journey begins.' : 'Welcome back.'}</h1>
+          <h1>{signup ? 'Your journey begins.' : recovering ? 'Recover your account.' : resetting ? 'Choose a new password.' : 'Welcome back.'}</h1>
           <p>{signup
             ? 'Create your learner account and begin building your learning journey.'
-            : 'Sign in to continue your learning journey.'}</p>
+            : recovering
+              ? 'Enter the email address connected to your account. We will send a reset link if the account exists.'
+              : resetting
+                ? 'Choose a new password to secure your STEMORA account.'
+                : 'Sign in to continue your learning journey.'}</p>
 
-          {authLoading ? (
+          {authLoading && !recovering ? (
             <div className="notice-panel"><p>Checking your account session…</p></div>
-          ) : authUser ? (
+          ) : authUser && !resetting ? (
             <div className="notice-panel">
               <strong>You’re signed in, {authUser.user_metadata?.display_name || 'learner'}.</strong>
               <p>Your STEMORA account is active on this device.</p>
               <button className="primary-button full-button" onClick={() => navigate('curriculum')}>Explore the curriculum →</button>
               <button className="secondary-button full-button" onClick={handleSignOut}>Sign out</button>
             </div>
+          ) : recovering ? (
+            <form className="account-form" onSubmit={handlePasswordRecovery}>
+              <label>
+                Email address
+                <input type="email" value={authEmail} onChange={event => setAuthEmail(event.target.value)} placeholder="you@example.com" autoComplete="email" required />
+              </label>
+              {authError && <p className="account-feedback account-error" role="alert">{authError}</p>}
+              {authMessage && <p className="account-feedback account-success" role="status">{authMessage}</p>}
+              <button className="primary-button full-button" type="submit" disabled={authBusy}>{authBusy ? 'Sending…' : 'Send password reset link'}</button>
+              <button className="secondary-button full-button" type="button" onClick={() => { setAuthError(''); setAuthMessage(''); navigate('signin') }}>Back to sign in</button>
+            </form>
+          ) : resetting ? (
+            <form className="account-form" onSubmit={handlePasswordUpdate}>
+              <label>
+                New password
+                <input type="password" value={authNewPassword} onChange={event => setAuthNewPassword(event.target.value)} placeholder="At least 8 characters" autoComplete="new-password" minLength="8" required />
+              </label>
+              {authError && <p className="account-feedback account-error" role="alert">{authError}</p>}
+              {authMessage && <p className="account-feedback account-success" role="status">{authMessage}</p>}
+              <button className="primary-button full-button" type="submit" disabled={authBusy}>{authBusy ? 'Updating…' : 'Update password'}</button>
+            </form>
           ) : (
             <form className="account-form" onSubmit={signup ? handleSignUp : handleSignIn}>
               {signup && (
@@ -2771,16 +2836,19 @@ function App() {
             </form>
           )}
 
-          {!authUser && !authLoading && (
-            <p className="account-switch">
-              {signup ? 'Already have an account?' : 'New to STEMORA?'}{' '}
-              <button type="button" onClick={() => {
-                setAuthError('')
-                setAuthMessage('')
-                setAuthPassword('')
-                navigate(signup ? 'signin' : 'signup')
-              }}>{signup ? 'Sign in' : 'Create an account'}</button>
-            </p>
+          {!authUser && !authLoading && !recovering && !resetting && (
+            <>
+              {!signup && <p className="account-switch"><button type="button" onClick={() => { setAuthError(''); setAuthMessage(''); navigate('recover') }}>Forgot your password?</button></p>}
+              <p className="account-switch">
+                {signup ? 'Already have an account?' : 'New to STEMORA?'}{' '}
+                <button type="button" onClick={() => {
+                  setAuthError('')
+                  setAuthMessage('')
+                  setAuthPassword('')
+                  navigate(signup ? 'signin' : 'signup')
+                }}>{signup ? 'Sign in' : 'Create an account'}</button>
+              </p>
+            </>
           )}
           <BackButton destination="gateway">← Back to options</BackButton>
         </div>
@@ -2821,7 +2889,7 @@ function App() {
   if (screen === 'about') return <AboutStemora onBack={() => navigate('welcome')} />
   if (screen === 'gateway') return GatewayScreen()
 
-  if (screen === 'signup' || screen === 'signin') {
+  if (screen === 'signup' || screen === 'signin' || screen === 'recover' || screen === 'reset-password') {
     return AccountScreen()
   }
 
