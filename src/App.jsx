@@ -523,6 +523,18 @@ function App() {
   const [authError, setAuthError] = useState('')
   const [authMessage, setAuthMessage] = useState('')
   const [displayName, setDisplayName] = useState('')
+  const [profileDivision, setProfileDivision] = useState('Junior School')
+  const [profileGrade, setProfileGrade] = useState('Grade 7')
+  const [profileSubjects, setProfileSubjects] = useState('')
+  const [profileCurrentSubject, setProfileCurrentSubject] = useState('')
+  const [profileFavouriteSubject, setProfileFavouriteSubject] = useState('')
+  const [profileFutureCareer, setProfileFutureCareer] = useState('')
+  const [profileSchool, setProfileSchool] = useState('')
+  const [profileAvatar, setProfileAvatar] = useState('nova')
+  const [profileDraft, setProfileDraft] = useState({ display_name: '', division: 'Junior School', grade: 'Grade 7', subjects: [], current_subject: '', favourite_subject: '', future_career: '', school_name: '', avatar: 'nova' })
+  const [profileEditing, setProfileEditing] = useState(false)
+  const [profileSaving, setProfileSaving] = useState(false)
+  const [profileFeedback, setProfileFeedback] = useState('')
   const [authEmail, setAuthEmail] = useState('')
   const [authPassword, setAuthPassword] = useState('')
   const [passwordVisible, setPasswordVisible] = useState(false)
@@ -617,6 +629,22 @@ function App() {
     return () => { active = false }
   }, [])
  
+  useEffect(() => {
+    if (!authUser?.id) return
+    const metadata = authUser.user_metadata || {}
+    setProfileDraft({
+      display_name: metadata.display_name || '',
+      division: metadata.division || 'Junior School',
+      grade: metadata.grade || 'Grade 7',
+      subjects: Array.isArray(metadata.subjects) ? metadata.subjects : [],
+      current_subject: metadata.current_subject || '',
+      favourite_subject: metadata.favourite_subject || '',
+      future_career: metadata.future_career || '',
+      school_name: metadata.school_name || '',
+      avatar: metadata.avatar || 'nova',
+    })
+  }, [authUser?.id])
+
   useEffect(() => {
     if (screen !== 'solo') return undefined
     let active = true
@@ -758,7 +786,7 @@ function App() {
     const { data, error } = await supabase.auth.signUp({
       email: authEmail.trim(),
       password: authPassword,
-      options: { data: { display_name: displayName.trim() }, emailRedirectTo: window.location.origin }
+      options: { data: { display_name: displayName.trim(), division: profileDivision, grade: profileGrade, subjects: profileSubjects.split(',').map(value => value.trim()).filter(Boolean).slice(0, 12), current_subject: profileCurrentSubject.trim(), favourite_subject: profileFavouriteSubject.trim(), future_career: profileFutureCareer.trim(), school_name: profileSchool.trim(), school_visibility: false, avatar: profileAvatar }, emailRedirectTo: window.location.origin }
     })
     setAuthBusy(false)
     if (error) {
@@ -792,6 +820,51 @@ function App() {
     setAuthUser(data.user)
     setAuthPassword('')
     navigate('curriculum')
+  }
+
+  async function saveLearnerProfile(event) {
+    event.preventDefault()
+    if (!authUser?.id) return
+    setProfileSaving(true)
+    setProfileFeedback('')
+    const { data, error } = await supabase.auth.updateUser({ data: {
+      display_name: profileDraft.display_name.trim(),
+      division: profileDraft.division,
+      grade: profileDraft.grade,
+      subjects: profileDraft.subjects,
+      current_subject: profileDraft.current_subject.trim(),
+      favourite_subject: profileDraft.favourite_subject.trim(),
+      future_career: profileDraft.future_career.trim(),
+      school_name: profileDraft.school_name.trim(),
+      school_visibility: false,
+      avatar: profileDraft.avatar,
+    } })
+    setProfileSaving(false)
+    if (error) {
+      setProfileFeedback(error.message)
+      return
+    }
+    setAuthUser(data.user)
+    setProfileEditing(false)
+    setProfileFeedback('Your learner profile has been saved.')
+  }
+
+  function beginProfileEdit() {
+    const metadata = authUser?.user_metadata || {}
+    setProfileDraft({
+      display_name: metadata.display_name || '',
+      division: metadata.division || 'Junior School',
+      grade: metadata.grade || 'Grade 7',
+      subjects: Array.isArray(metadata.subjects) ? metadata.subjects : [],
+      current_subject: metadata.current_subject || '',
+      favourite_subject: metadata.favourite_subject || '',
+      future_career: metadata.future_career || '',
+      school_name: metadata.school_name || '',
+      avatar: metadata.avatar || 'nova',
+    })
+    setProfileEditing(true)
+    setProfileFeedback('')
+    navigate('profile')
   }
 
   async function handleSignOut() {
@@ -1048,6 +1121,8 @@ function App() {
 
         {authUser ? (
           <div className="header-account">
+            <button className="header-enter" onClick={() => navigate('profile')}>My profile</button>
+            <button className="header-enter" onClick={() => navigate('study-discovery')}>Study circles</button>
             <span className="header-account-name">{authUser.user_metadata?.display_name || authUser.email}</span>
             <button className="header-enter" onClick={handleSignOut}>Sign out</button>
           </div>
@@ -2710,9 +2785,7 @@ function App() {
           <div className="gateway-mascot"><CharacterFigure variant="ivy" /></div>
           <span className="eyebrow">STEMORA LEARNER ACCOUNTS</span>
           <h1>{signup ? 'Your journey begins.' : 'Welcome back.'}</h1>
-          <p>{signup
-            ? 'Create your learner account and begin building your learning journey.'
-            : 'Sign in to continue your learning journey.'}</p>
+          <p>{signup ? 'Create your learner account and begin building your learning journey.' : 'Sign in to continue your learning journey.'}</p>
 
           {authLoading ? (
             <div className="notice-panel"><p>Checking your account session…</p></div>
@@ -2726,13 +2799,63 @@ function App() {
           ) : (
             <form className="account-form" onSubmit={signup ? handleSignUp : handleSignIn}>
               {signup && (
-                <label>
-                  Display name
-                  <input type="text" value={displayName}
-                    onChange={event => setDisplayName(event.target.value)}
-                    placeholder="What should STEMORA call you?"
-                    autoComplete="name" minLength="2" maxLength="60" required />
-                </label>
+                <>
+                  <label>
+                    Display name
+                    <input type="text" value={displayName}
+                      onChange={event => setDisplayName(event.target.value)}
+                      placeholder="What should STEMORA call you?"
+                      autoComplete="nickname" minLength="2" maxLength="60" required />
+                  </label>
+                  <label>
+                    School division
+                    <select value={profileDivision} onChange={event => {
+                      const nextDivision = event.target.value
+                      setProfileDivision(nextDivision)
+                      setProfileGrade(nextDivision === 'Junior School' ? 'Grade 7' : 'Grade 10')
+                    }}>
+                      <option>Junior School</option>
+                      <option>Senior School</option>
+                    </select>
+                  </label>
+                  <label>
+                    Current grade
+                    <select value={profileGrade} onChange={event => setProfileGrade(event.target.value)}>
+                      {(profileDivision === 'Junior School' ? ['Grade 7', 'Grade 8', 'Grade 9'] : ['Grade 10', 'Grade 11', 'Grade 12']).map(value => <option key={value}>{value}</option>)}
+                    </select>
+                  </label>
+                  <label>
+                    Subjects you are studying <span className="account-optional">(optional; separate with commas)</span>
+                    <input type="text" value={profileSubjects} onChange={event => setProfileSubjects(event.target.value)} placeholder="e.g. Biology, Chemistry, Physics" maxLength="240" />
+                  </label>
+                  <label>
+                    Subject you are studying right now <span className="account-optional">(optional)</span>
+                    <input type="text" value={profileCurrentSubject} onChange={event => setProfileCurrentSubject(event.target.value)} placeholder="e.g. Biology" maxLength="80" />
+                  </label>
+                  <label>
+                    Favourite subject <span className="account-optional">(optional)</span>
+                    <input type="text" value={profileFavouriteSubject} onChange={event => setProfileFavouriteSubject(event.target.value)} placeholder="A subject you enjoy" maxLength="80" />
+                  </label>
+                  <label>
+                    Future career interest <span className="account-optional">(optional)</span>
+                    <input type="text" value={profileFutureCareer} onChange={event => setProfileFutureCareer(event.target.value)} placeholder="What would you like to explore?" maxLength="100" />
+                  </label>
+                  <label>
+                    School name <span className="account-optional">(optional; private by default)</span>
+                    <input type="text" value={profileSchool} onChange={event => setProfileSchool(event.target.value)} placeholder="You can leave this blank" maxLength="120" />
+                  </label>
+                  <label>
+                    Choose your STEMORA avatar
+                    <select value={profileAvatar} onChange={event => setProfileAvatar(event.target.value)}>
+                      <option value="nova">Nova · Academy Guide</option>
+                      <option value="asha">Sumeiya · Biology Explorer</option>
+                      <option value="kito">Kito · Physics Adventurer</option>
+                      <option value="zuri">Zuri · Chemistry Inventor</option>
+                      <option value="ivy">Orioki · Academy Custodian</option>
+                    </select>
+                  </label>
+                  <p className="account-privacy-note">Your school name is private by default. Your profile details are only shown inside your signed-in account in this release.</p>
+                </>
               )}
               <label>
                 Email address
@@ -2772,18 +2895,109 @@ function App() {
           )}
 
           {!authUser && !authLoading && (
-            <p className="account-switch">
-              {signup ? 'Already have an account?' : 'New to STEMORA?'}{' '}
-              <button type="button" onClick={() => {
-                setAuthError('')
-                setAuthMessage('')
-                setAuthPassword('')
-                navigate(signup ? 'signin' : 'signup')
-              }}>{signup ? 'Sign in' : 'Create an account'}</button>
-            </p>
+            <>
+              <p className="account-switch">
+                {signup ? 'Already have an account?' : 'New to STEMORA?'}{' '}
+                <button type="button" onClick={() => {
+                  setAuthError('')
+                  setAuthMessage('')
+                  setAuthPassword('')
+                  navigate(signup ? 'signin' : 'signup')
+                }}>{signup ? 'Sign in' : 'Create an account'}</button>
+              </p>
+            </>
           )}
           <BackButton destination="gateway">← Back to options</BackButton>
         </div>
+      </PageShell>
+    )
+  }
+
+  function LearnerProfileScreen() {
+    const metadata = authUser?.user_metadata || {}
+    const profile = profileDraft
+    const avatar = profile.avatar || 'nova'
+    if (!authUser) return (
+      <PageShell screen={screen} header={Header()}>
+        <div className="profile-empty">
+          <h1>Your learner profile</h1>
+          <p>Sign in to view and manage your STEMORA learner profile.</p>
+          <button className="primary-button" onClick={() => navigate('signin')}>Sign in</button>
+        </div>
+      </PageShell>
+    )
+    return (
+      <PageShell screen={screen} header={Header()}>
+        <section className="learner-profile-page">
+          <div className="profile-heading">
+            <span className="eyebrow">YOUR STEMORA IDENTITY</span>
+            <h1>Your learner <span>profile.</span></h1>
+            <p>A space to celebrate what you are learning and what you hope to explore next.</p>
+          </div>
+          <div className="learner-profile-card">
+            <div className="profile-avatar-panel">
+              <div className="profile-avatar-art"><CharacterFigure variant={avatar} /></div>
+              <span className="profile-avatar-caption">{avatar === 'asha' ? 'Sumeiya' : avatar === 'ivy' ? 'Orioki' : avatar === 'zuri' ? 'Zuri' : avatar === 'kito' ? 'Kito' : 'Nova'}</span>
+            </div>
+            <div className="profile-details-panel">
+              {profileEditing ? (
+                <form className="profile-edit-form" onSubmit={saveLearnerProfile}>
+                  <label>Display name<input value={profile.display_name} maxLength={60} required onChange={event => setProfileDraft(current => ({ ...current, display_name: event.target.value }))} /></label>
+                  <label>School division<select value={profile.division} onChange={event => setProfileDraft(current => ({ ...current, division: event.target.value, grade: event.target.value === 'Junior School' ? 'Grade 7' : 'Grade 10' }))}><option>Junior School</option><option>Senior School</option></select></label>
+                  <label>Current grade<select value={profile.grade} onChange={event => setProfileDraft(current => ({ ...current, grade: event.target.value }))}>{(profile.division === 'Junior School' ? ['Grade 7','Grade 8','Grade 9'] : ['Grade 10','Grade 11','Grade 12']).map(grade => <option key={grade}>{grade}</option>)}</select></label>
+                  <label>Subjects you study <span className="account-optional">(separate with commas)</span><input value={(profile.subjects || []).join(', ')} maxLength={240} onChange={event => setProfileDraft(current => ({ ...current, subjects: event.target.value.split(',').map(value => value.trim()).filter(Boolean).slice(0,12) }))} /></label>
+                  <label>Current subject<input value={profile.current_subject} maxLength={80} onChange={event => setProfileDraft(current => ({ ...current, current_subject: event.target.value }))} /></label>
+                  <label>Favourite subject<input value={profile.favourite_subject} maxLength={80} onChange={event => setProfileDraft(current => ({ ...current, favourite_subject: event.target.value }))} /></label>
+                  <label>Future career interest<input value={profile.future_career} maxLength={100} onChange={event => setProfileDraft(current => ({ ...current, future_career: event.target.value }))} /></label>
+                  <label>School name <span className="account-optional">(private)</span><input value={profile.school_name} maxLength={120} onChange={event => setProfileDraft(current => ({ ...current, school_name: event.target.value }))} /></label>
+                  <label>Avatar<select value={profile.avatar} onChange={event => setProfileDraft(current => ({ ...current, avatar: event.target.value }))}><option value="nova">Nova</option><option value="asha">Sumeiya</option><option value="kito">Kito</option><option value="zuri">Zuri</option><option value="ivy">Orioki</option></select></label>
+                  <p className="account-privacy-note">Your school name stays private. Do not add phone numbers, exact addresses or other contact details to your profile.</p>
+                  <div className="profile-edit-actions"><button className="primary-button" type="submit" disabled={profileSaving}>{profileSaving ? 'Saving…' : 'Save profile'}</button><button className="secondary-button" type="button" onClick={() => setProfileEditing(false)}>Cancel</button></div>
+                </form>
+              ) : (
+                <>
+                  <div className="profile-name-row"><div><span className="eyebrow">LEARNER</span><h2>{metadata.display_name || authUser.email}</h2><p>{metadata.division || 'Learner'} · {metadata.grade || 'Grade not set'}</p></div><button className="secondary-button" onClick={beginProfileEdit}>Edit profile</button></div>
+                  <div className="profile-facts-grid">
+                    <div><span>SUBJECTS</span><strong>{Array.isArray(metadata.subjects) && metadata.subjects.length ? metadata.subjects.join(' · ') : 'Not added yet'}</strong></div>
+                    <div><span>CURRENT SUBJECT</span><strong>{metadata.current_subject || 'Not added yet'}</strong></div>
+                    <div><span>FAVOURITE SUBJECT</span><strong>{metadata.favourite_subject || 'Not added yet'}</strong></div>
+                    <div><span>CAREER INTEREST</span><strong>{metadata.future_career || 'Not added yet'}</strong></div>
+                    <div><span>SCHOOL</span><strong>{metadata.school_name ? 'Saved privately' : 'Not provided'}</strong></div>
+                  </div>
+                  <p className="profile-private-note">This is your private account profile. School name and profile details are not published to other learners.</p>
+                </>
+              )}
+              {profileFeedback && <p className="account-feedback account-success" role="status">{profileFeedback}</p>}
+            </div>
+          </div>
+          <div className="profile-next-actions"><button className="primary-button" onClick={() => navigate('study-discovery')}>Find study circles →</button><button className="secondary-button" onClick={() => navigate('community')}>Open Community Hub</button></div>
+        </section>
+      </PageShell>
+    )
+  }
+
+  function StudyDiscoveryScreen() {
+    const metadata = authUser?.user_metadata || {}
+    const interests = [...new Set([...(Array.isArray(metadata.subjects) ? metadata.subjects : []), metadata.favourite_subject].filter(Boolean))]
+    const circles = interests.length ? interests : ['Mathematics', 'Biology', 'Physics', 'Chemistry']
+    return (
+      <PageShell screen={screen} header={Header()}>
+        <section className="learner-profile-page">
+          <div className="profile-heading">
+            <span className="eyebrow">STUDY DISCOVERY</span>
+            <h1>Find your learning <span>circle.</span></h1>
+            <p>Discover subject spaces where learners can exchange questions and ideas around shared interests.</p>
+          </div>
+          {!authUser ? <div className="profile-empty"><h2>Sign in to discover study circles.</h2><button className="primary-button" onClick={() => navigate('signin')}>Sign in</button></div> : (
+            <>
+              <div className="discovery-intro-card"><span>✦</span><div><strong>Your interests help guide your recommendations.</strong><p>We use your subjects and favourite subject to suggest learning circles. We do not reveal your school name or create public learner-location lists.</p></div></div>
+              <div className="discovery-circle-grid">
+                {circles.map((name, index) => <article className="discovery-circle-card" key={name}><span className="discovery-circle-icon">{['🧬','📐','⚗️','🪐','💻'][index % 5]}</span><span className="eyebrow">INTEREST MATCH</span><h2>{name} circle</h2><p>Explore questions, compare ideas and learn with other STEMORA members interested in {name}.</p><button className="primary-button" onClick={() => navigate('community')}>Explore subject groups →</button></article>)}
+              </div>
+              <p className="profile-private-note">This first version recommends moderated subject groups rather than exposing individual learner profiles, school identities or private contact details. Direct messaging and stranger matching are not enabled.</p>
+            </>
+          )}
+        </section>
       </PageShell>
     )
   }
@@ -2818,6 +3032,8 @@ function App() {
   if (screen === 'subject') return SubjectScreen()
   if (screen === 'create') return CreateScreen()
   if (screen === 'community') return CommunityScreen()
+  if (screen === 'profile') return LearnerProfileScreen()
+  if (screen === 'study-discovery') return StudyDiscoveryScreen()
   if (screen === 'about') return <AboutStemora onBack={() => navigate('welcome')} />
   if (screen === 'gateway') return GatewayScreen()
 

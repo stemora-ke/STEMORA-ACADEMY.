@@ -149,6 +149,22 @@ export const supabase = {
       }
     },
 
+    async updateUser(attributes = {}) {
+      try {
+        const session = await getValidSession()
+        if (!session?.access_token) throw new Error('Please sign in again before updating your profile.')
+        const user = await request('/auth/v1/user', {
+          method: 'PUT',
+          body: attributes,
+          accessToken: session.access_token,
+        })
+        if (session) saveSession({ ...session, user })
+        return { data: { user }, error: null }
+      } catch (error) {
+        return { data: { user: null }, error }
+      }
+    },
+
     async signOut() {
       const session = readSession()
       saveSession(null)
