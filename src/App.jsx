@@ -523,6 +523,13 @@ function App() {
   const [authError, setAuthError] = useState('')
   const [authMessage, setAuthMessage] = useState('')
   const [displayName, setDisplayName] = useState('')
+  const [profileDivision, setProfileDivision] = useState('Junior School')
+  const [profileGrade, setProfileGrade] = useState('Grade 7')
+  const [profileSubjects, setProfileSubjects] = useState('')
+  const [profileFavouriteSubject, setProfileFavouriteSubject] = useState('')
+  const [profileFutureCareer, setProfileFutureCareer] = useState('')
+  const [profileSchool, setProfileSchool] = useState('')
+  const [profileAvatar, setProfileAvatar] = useState('nova')
   const [authEmail, setAuthEmail] = useState('')
   const [authPassword, setAuthPassword] = useState('')
   const [passwordVisible, setPasswordVisible] = useState(false)
@@ -758,7 +765,17 @@ function App() {
     const { data, error } = await supabase.auth.signUp({
       email: authEmail.trim(),
       password: authPassword,
-      options: { data: { display_name: displayName.trim() }, emailRedirectTo: window.location.origin }
+      options: { data: {
+        display_name: displayName.trim(),
+        division: profileDivision,
+        grade: profileGrade,
+        subjects: profileSubjects.split(',').map(value => value.trim()).filter(Boolean).slice(0, 12),
+        favourite_subject: profileFavouriteSubject.trim(),
+        future_career: profileFutureCareer.trim(),
+        school_name: profileSchool.trim(),
+        avatar: profileAvatar,
+        school_visibility: false
+      }, emailRedirectTo: window.location.origin }
     })
     setAuthBusy(false)
     if (error) {
@@ -1048,8 +1065,10 @@ function App() {
 
         {authUser ? (
           <div className="header-account">
-            <span className="header-account-name">{authUser.user_metadata?.display_name || authUser.email}</span>
+            <div className="header-account-actions">
+            <button className="header-enter" onClick={() => navigate('profile')}>My profile</button>
             <button className="header-enter" onClick={handleSignOut}>Sign out</button>
+          </div>
           </div>
         ) : (
           <button className="header-enter" onClick={() => navigate('gateway')}>
@@ -2701,6 +2720,38 @@ function App() {
     )
   }
 
+  function LearnerProfileScreen() {
+    const profile = authUser?.user_metadata || {}
+    const avatarMap = { nova: 'nova', kito: 'kito', asha: 'asha', zuri: 'zuri' }
+    const avatar = avatarMap[profile.avatar] || 'nova'
+    const subjects = Array.isArray(profile.subjects) ? profile.subjects : []
+    return (
+      <PageShell screen="profile" header={Header()}>
+        <section className="learner-profile-page">
+          <div className="learner-profile-hero">
+            <div className="learner-profile-avatar"><CharacterFigure variant={avatar} /></div>
+            <div>
+              <span className="eyebrow">YOUR STEMORA IDENTITY</span>
+              <h1>{profile.display_name || 'STEMORA learner'}</h1>
+              <p>{profile.division || 'Learner'} · {profile.grade || 'Grade not set'}</p>
+            </div>
+          </div>
+          <div className="learner-profile-grid">
+            <article><span>📚 Subjects</span><strong>{subjects.length ? subjects.join(' · ') : 'Not added yet'}</strong></article>
+            <article><span>⭐ Favourite subject</span><strong>{profile.favourite_subject || 'Not added yet'}</strong></article>
+            <article><span>🚀 Career interest</span><strong>{profile.future_career || 'Not added yet'}</strong></article>
+            <article><span>🏫 School</span><strong>{profile.school_name ? 'Saved privately' : 'Not provided'}</strong><small>School name is not shown on this profile.</small></article>
+          </div>
+          <div className="learner-profile-note">
+            <strong>Study interests are the beginning of a learning community.</strong>
+            <p>STEMORA is preparing moderated study spaces based on grade and subject interests. Learner-to-learner discovery is not enabled in this release, and personal contact details are not shared.</p>
+          </div>
+          <button className="secondary-button" onClick={() => navigate('curriculum')}>Explore the curriculum →</button>
+        </section>
+      </PageShell>
+    )
+  }
+
   function AccountScreen() {
     const signup = screen === 'signup'
 
@@ -2726,13 +2777,58 @@ function App() {
           ) : (
             <form className="account-form" onSubmit={signup ? handleSignUp : handleSignIn}>
               {signup && (
-                <label>
-                  Display name
-                  <input type="text" value={displayName}
-                    onChange={event => setDisplayName(event.target.value)}
-                    placeholder="What should STEMORA call you?"
-                    autoComplete="name" minLength="2" maxLength="60" required />
-                </label>
+                <>
+                  <label>
+                    Display name
+                    <input type="text" value={displayName}
+                      onChange={event => setDisplayName(event.target.value)}
+                      placeholder="What should STEMORA call you?"
+                      autoComplete="nickname" minLength="2" maxLength="60" required />
+                  </label>
+                  <label>
+                    Choose your STEMORA avatar
+                    <select value={profileAvatar} onChange={event => setProfileAvatar(event.target.value)}>
+                      <option value="nova">✦ Nova — Academy Guide</option>
+                      <option value="kito">🪐 Kito — Physics Adventurer</option>
+                      <option value="asha">🌿 Sumeiya — Biology Explorer</option>
+                      <option value="zuri">⚗️ Zuri — Chemistry Inventor</option>
+                    </select>
+                  </label>
+                  <label>
+                    School division
+                    <select value={profileDivision} onChange={event => {
+                      const nextDivision = event.target.value
+                      setProfileDivision(nextDivision)
+                      setProfileGrade(nextDivision === 'Junior School' ? 'Grade 7' : 'Grade 10')
+                    }}>
+                      <option>Junior School</option>
+                      <option>Senior School</option>
+                    </select>
+                  </label>
+                  <label>
+                    Current grade
+                    <select value={profileGrade} onChange={event => setProfileGrade(event.target.value)}>
+                      {(profileDivision === 'Junior School' ? ['Grade 7', 'Grade 8', 'Grade 9'] : ['Grade 10', 'Grade 11', 'Grade 12']).map(value => <option key={value}>{value}</option>)}
+                    </select>
+                  </label>
+                  <label>
+                    Subjects you are studying <span className="account-optional">(optional; separate with commas)</span>
+                    <input type="text" value={profileSubjects} onChange={event => setProfileSubjects(event.target.value)} placeholder="e.g. Biology, Chemistry, Physics" maxLength="240" />
+                  </label>
+                  <label>
+                    Favourite subject <span className="account-optional">(optional)</span>
+                    <input type="text" value={profileFavouriteSubject} onChange={event => setProfileFavouriteSubject(event.target.value)} placeholder="e.g. Mathematics" maxLength="80" />
+                  </label>
+                  <label>
+                    Future career interest <span className="account-optional">(optional)</span>
+                    <input type="text" value={profileFutureCareer} onChange={event => setProfileFutureCareer(event.target.value)} placeholder="What would you like to explore?" maxLength="100" />
+                  </label>
+                  <label>
+                    School name <span className="account-optional">(optional; private)</span>
+                    <input type="text" value={profileSchool} onChange={event => setProfileSchool(event.target.value)} placeholder="You can leave this blank" maxLength="120" />
+                  </label>
+                  <p className="account-privacy-note">Your school name is private and will not appear on a public learner profile. STEMORA will not display your email address.</p>
+                </>
               )}
               <label>
                 Email address
@@ -2820,6 +2916,7 @@ function App() {
   if (screen === 'community') return CommunityScreen()
   if (screen === 'about') return <AboutStemora onBack={() => navigate('welcome')} />
   if (screen === 'gateway') return GatewayScreen()
+  if (screen === 'profile') return authUser ? LearnerProfileScreen() : GatewayScreen()
 
   if (screen === 'signup' || screen === 'signin') {
     return AccountScreen()

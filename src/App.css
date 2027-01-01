@@ -3257,3 +3257,23 @@ button:active:not(:disabled), .primary-button:active:not(:disabled), .secondary-
 .senior-core-guide a{grid-column:1/-1;color:#83e8ff;font-size:.88rem;font-weight:700;text-decoration:none}
 .senior-core-guide a:hover{text-decoration:underline}
 @media(max-width:760px){.senior-core-guide{grid-template-columns:1fr;gap:14px}}
+
+
+/* Learner profile — private-by-default profile presentation */
+.account-optional{color:#afa7c7;font-size:.82em;font-weight:400}
+.account-privacy-note{margin:0;padding:12px 14px;border:1px solid rgba(150,125,210,.28);border-radius:12px;color:#c8c0de;background:rgba(95,72,145,.12);font-size:.82rem;line-height:1.5}
+.header-account-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.learner-profile-page{width:min(100%,980px);margin:0 auto;padding:clamp(22px,5vw,54px);border:1px solid rgba(185,154,255,.2);border-radius:28px;background:radial-gradient(circle at 8% 0%,rgba(167,139,250,.16),transparent 36%),linear-gradient(135deg,rgba(19,20,47,.94),rgba(9,14,32,.96));box-shadow:0 24px 80px rgba(0,0,0,.22)}
+.learner-profile-hero{display:flex;align-items:center;gap:26px;padding-bottom:26px;border-bottom:1px solid rgba(185,154,255,.18)}
+.learner-profile-avatar{display:grid;place-items:center;width:148px;height:148px;flex:0 0 148px;overflow:hidden;border:1px solid rgba(185,154,255,.35);border-radius:28px;background:radial-gradient(circle,rgba(167,139,250,.2),rgba(12,15,37,.92))}
+.learner-profile-avatar .stemora-figure{width:132px;height:145px}
+.learner-profile-hero h1{margin:8px 0;color:#f6f1ff;font-size:clamp(1.8rem,4vw,2.8rem)}
+.learner-profile-hero p{margin:0;color:#bcb5d4}
+.learner-profile-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:24px 0}
+.learner-profile-grid article{display:grid;gap:9px;min-width:0;padding:19px;border:1px solid rgba(185,154,255,.18);border-radius:16px;background:rgba(8,11,29,.58)}
+.learner-profile-grid article span{color:#a99be0;font-size:.84rem;font-weight:750}
+.learner-profile-grid article strong{color:#f1ecff;line-height:1.55;overflow-wrap:anywhere}
+.learner-profile-grid article small{color:#9d96b7;line-height:1.45}
+.learner-profile-note{margin:10px 0 22px;padding:18px;border-left:3px solid #72dff5;border-radius:0 14px 14px 0;background:rgba(60,160,190,.08)}
+.learner-profile-note strong{color:#e9f7ff}.learner-profile-note p{margin:8px 0 0;color:#bdbbd4;line-height:1.6}
+@media(max-width:640px){.learner-profile-hero{align-items:flex-start;gap:16px}.learner-profile-avatar{width:100px;height:110px;flex-basis:100px}.learner-profile-avatar .stemora-figure{width:96px;height:108px}.learner-profile-grid{grid-template-columns:1fr}.header-account-actions{justify-content:flex-end}}
