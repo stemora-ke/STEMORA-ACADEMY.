@@ -149,23 +149,10 @@ export const supabase = {
       }
     },
 
-    async resetPasswordForEmail(email, { redirectTo } = {}) {
-      try {
-        const redirectQuery = redirectTo ? `?redirect_to=${encodeURIComponent(redirectTo)}` : ''
-        await request(`/auth/v1/recover${redirectQuery}`, {
-          method: 'POST',
-          body: { email },
-        })
-        return { data: {}, error: null }
-      } catch (error) {
-        return { data: null, error }
-      }
-    },
-
     async updateUser(attributes = {}) {
       try {
         const session = await getValidSession()
-        if (!session?.access_token) throw new Error('Your reset link has expired. Request a new password reset email.')
+        if (!session?.access_token) throw new Error('Please sign in again before updating your profile.')
         const user = await request('/auth/v1/user', {
           method: 'PUT',
           body: attributes,
