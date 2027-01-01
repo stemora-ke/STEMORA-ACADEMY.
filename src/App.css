@@ -1778,7 +1778,8 @@ a {
   font-size: 12px;
   font-weight: 700;
 }
-.account-form input {
+.account-form input,
+.account-form select {
   width: 100%;
   font-size: 16px;
   scroll-margin-block: 24px;
@@ -1791,7 +1792,8 @@ a {
   color: #f7f2ff;
   font: inherit;
 }
-.account-form input:focus {
+.account-form input:focus,
+.account-form select:focus {
   border-color: #b58cff;
   box-shadow: 0 0 0 3px rgba(181, 140, 255, .13);
 }
@@ -3257,3 +3259,16 @@ button:active:not(:disabled), .primary-button:active:not(:disabled), .secondary-
 .senior-core-guide a{grid-column:1/-1;color:#83e8ff;font-size:.88rem;font-weight:700;text-decoration:none}
 .senior-core-guide a:hover{text-decoration:underline}
 @media(max-width:760px){.senior-core-guide{grid-template-columns:1fr;gap:14px}}
+
+
+.account-optional { color: #AFA7C7; font-size: .82em; font-weight: 400; }
+.account-privacy-note {
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid rgba(150, 125, 210, .28);
+  border-radius: 12px;
+  color: #C8C0DE;
+  background: rgba(95, 72, 145, .12);
+  font-size: .82rem;
+  line-height: 1.5;
+}
